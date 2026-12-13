@@ -1,0 +1,155 @@
+{
+ "produk": "HPPTOMATIS",
+ "durasi": 54.9,
+ "teks": {
+  "hook1": "Harga di ojol kamu",
+  "hook2": "udah bener belum?",
+  "hook3": "BANYAK YANG RUGI!",
+  "prob1": "Jualan es kopi susu?",
+  "prob2": "Harga ojol = harga toko?",
+  "prob3": "Kena potongan 20%...",
+  "prob4": "Untung HABIS",
+  "sol1": "Padahal caranya",
+  "sol2": "GAMPANG BANGET",
+  "sol3": "Cukup 3 langkah",
+  "hasil0": "Langsung ketemu!",
+  "hasil3": "Harga ojolnya?",
+  "upd1": "Susu naik?",
+  "upd2": "Tinggal ubah 1 angka",
+  "cta1": "Ternyata gampang, kan?",
+  "cta2": "Hitung harga jual yang bener",
+  "cta3": "3 langkah, harga jual langsung ketemu",
+  "bahan": [
+   [
+    "Ayam 2 kg",
+    90000
+   ],
+   [
+    "Tepung",
+    25000
+   ],
+   [
+    "Cabai",
+    20000
+   ],
+   [
+    "Minyak",
+    15000
+   ]
+  ],
+  "total": 300000,
+  "porsi": 50,
+  "hpp": 6000,
+  "margin": 0.4,
+  "ojol": 0.2,
+  "naik": 20000,
+  "menu": "Es Kopi Susu Aren",
+  "bahan_app": [
+   [
+    "Biji Kopi Espresso Blend",
+    "0,9 kg",
+    121500
+   ],
+   [
+    "Susu Segar Fresh Milk",
+    "5 liter",
+    120000
+   ],
+   [
+    "Gula Aren Cair Organik",
+    "1 liter",
+    35000
+   ],
+   [
+    "Cup Plastik + Tutup",
+    "50 pcs",
+    23500
+   ]
+  ],
+  "db": [
+   [
+    "Biji Kopi Espresso Blend",
+    135000,
+    0,
+    "kg"
+   ],
+   [
+    "Susu Segar Fresh Milk",
+    24000,
+    4000,
+    "liter"
+   ],
+   [
+    "Gula Aren Cair Organik",
+    35000,
+    0,
+    "liter"
+   ]
+  ],
+  "ikon": "gelas"
+ },
+ "adegan": [
+  {
+   "jenis": "hook",
+   "mulai": 0,
+   "selesai": 4.72
+  },
+  {
+   "jenis": "problem",
+   "mulai": 4.72,
+   "selesai": 13.67,
+   "titik": [
+    6.3,
+    9.59,
+    11.57
+   ]
+  },
+  {
+   "jenis": "solusi",
+   "mulai": 13.67,
+   "selesai": 19.99,
+   "titik": [
+    16.57,
+    18.37
+   ]
+  },
+  {
+   "jenis": "langkah",
+   "mulai": 19.99,
+   "selesai": 30.28,
+   "titik": [
+    22.08,
+    25.32,
+    27.67
+   ]
+  },
+  {
+   "jenis": "hasil",
+   "mulai": 30.28,
+   "selesai": 42.8,
+   "titik": [
+    31.8,
+    34.02,
+    36.45,
+    38.18
+   ]
+  },
+  {
+   "jenis": "update",
+   "mulai": 42.8,
+   "selesai": 47.98,
+   "titik": [
+    44.43,
+    45.44
+   ]
+  },
+  {
+   "jenis": "cta",
+   "mulai": 47.98,
+   "selesai": 54.9,
+   "titik": [
+    49.66
+   ]
+  }
+ ]
+}

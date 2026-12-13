@@ -64,7 +64,15 @@ def text(ctx, s, x, y, size, color=NAVY, bold=True, align="center", alpha=1.0):
     return ew
 
 
+def fit(ctx, s, size, maxw=960, bold=True):
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    ctx.set_font_size(size)
+    w = ctx.text_extents(s)[2]
+    return size if w <= maxw else size * maxw / w
+
+
 def pop_text(ctx, s, x, y, size, t, start, color=NAVY, bold=True):
+    size = fit(ctx, s, size, 960, bold)
     p = prog(t, start, 0.4)
     if p <= 0:
         return
@@ -128,8 +136,11 @@ def s_hook(ctx, t, c, t0, t1):
     if p2 > 0:
         sc = back(p2)
         ctx.save(); ctx.translate(540, 1330); ctx.scale(sc, sc)
-        rrect(ctx, -330, -95, 660, 150, 40); ctx.set_source_rgb(*ORANGE); ctx.fill()
-        text(ctx, c["hook3"], 0, 8, 86, WHITE)
+        fs = fit(ctx, c["hook3"], 86, 900)
+        ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(fs)
+        hw = ctx.text_extents(c["hook3"])[2] / 2 + 50
+        rrect(ctx, -hw, -95, 2 * hw, 150, 40); ctx.set_source_rgb(*ORANGE); ctx.fill()
+        text(ctx, c["hook3"], 0, 8, fs, WHITE)
         ctx.restore()
 
 
@@ -137,7 +148,19 @@ def s_problem(ctx, t, c, t0, t1, tm):
     lt = t - t0
     # mangkuk produk sederhana (gambar generik)
     p = back(prog(lt, 0, 0.5))
-    ctx.save(); ctx.translate(540, 600); ctx.scale(p, p)
+    if c.get("ikon") == "gelas":
+        ctx.save(); ctx.translate(540, 600); ctx.scale(max(p, 1e-4), max(p, 1e-4))
+        ctx.new_path(); ctx.move_to(-130, -230); ctx.line_to(130, -230); ctx.line_to(100, 230); ctx.line_to(-100, 230); ctx.close_path()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill_preserve(); ctx.set_source_rgb(*NAVY); ctx.set_line_width(10); ctx.stroke()
+        ctx.new_path(); ctx.move_to(-118, -120); ctx.line_to(118, -120); ctx.line_to(100, 222); ctx.line_to(-100, 222); ctx.close_path()
+        ctx.set_source_rgb(0.72, 0.50, 0.32); ctx.fill()
+        ctx.new_path(); ctx.move_to(-112, -60); ctx.line_to(112, -60); ctx.line_to(104, 60); ctx.line_to(-106, 60); ctx.close_path()
+        ctx.set_source_rgb(0.90, 0.80, 0.66); ctx.fill()
+        rrect(ctx, -150, -270, 300, 50, 20); ctx.set_source_rgb(*NAVY); ctx.fill()
+        ctx.set_line_width(14); ctx.set_source_rgb(*ORANGE); ctx.move_to(40, -270); ctx.line_to(90, -380); ctx.stroke()
+        ctx.restore()
+        p = -1
+    ctx.save(); ctx.translate(540, 600); ctx.scale(max(p, 1e-4), max(p, 1e-4))
     ctx.new_path(); ctx.arc(0, 0, 230, 0, math.pi); ctx.close_path(); ctx.set_source_rgb(*NAVY); ctx.fill()
     ctx.new_path(); ctx.save(); ctx.scale(1, 0.35); ctx.arc(0, 0, 230, 0, 2 * math.pi); ctx.restore()
     ctx.set_source_rgb(0.98, 0.78, 0.45); ctx.fill()
@@ -160,7 +183,7 @@ def s_problem(ctx, t, c, t0, t1, tm):
         if t >= tm[2]:
             p4 = back(prog(t, tm[2], 0.4))
             ctx.save(); ctx.translate(540, 1470); ctx.scale(p4, p4)
-            text(ctx, c["prob4"], 0, 0, 84, RED)
+            text(ctx, c["prob4"], 0, 0, fit(ctx, c["prob4"], 84, 740), RED)
             ctx.restore()
 
 
@@ -348,13 +371,15 @@ def s_update(ctx, t, c, t0, t1, tm):
     for lbl, xx, al in [("NAMA BAHAN", PX + 70, "left"), ("HARGA BELI", PX + 690, "right"), ("STATUS", PX + 930, "right")]:
         text(ctx, lbl, xx, hy + 35, 19, TXT2, True, al)
     p = ease(prog(t, tm[0], 0.6))
-    for i, (nm, hg, naik) in enumerate(c["db"]):
+    for i, row in enumerate(c["db"]):
+        nm, hg, naik = row[:3]
+        unit = row[3] if len(row) > 3 else "kg"
         ry = hy + 62 + i * 100
         hl = naik > 0 and t >= tm[0]
         if hl:
             rrect(ctx, PX + 50, ry + 6, PW - 100, 88, 12); ctx.set_source_rgb(1.0, 0.95, 0.95); ctx.fill()
         text(ctx, nm, PX + 70, ry + 60, 25, NAVY, False, "left")
-        text(ctx, rupiah(hg + naik * p) + " /kg", PX + 690, ry + 60, 25, RED if hl else NAVY, True, "right")
+        text(ctx, rupiah(hg + naik * p) + " /" + unit, PX + 690, ry + 60, 25, RED if hl else NAVY, True, "right")
         if hl:
             pill(ctx, PX + 780, ry + 28, 150, 46, (1.0, 0.89, 0.89), "    NAIK", 21, RED)
             ctx.new_path(); ctx.move_to(PX + 798, ry + 60); ctx.line_to(PX + 810, ry + 40); ctx.line_to(PX + 822, ry + 60); ctx.close_path()

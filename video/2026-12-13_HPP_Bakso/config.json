@@ -1,0 +1,151 @@
+{
+ "produk": "HPPTOMATIS",
+ "durasi": 50.4,
+ "teks": {
+  "hook1": "Jualan rame,",
+  "hook2": "tapi untungnya",
+  "hook3": "SEGITU-SEGITU AJA?",
+  "prob1": "Jualan bakso?",
+  "prob2": "Harga cuma ikut feeling?",
+  "prob3": "Pas dihitung...",
+  "prob4": "Cuma balik modal",
+  "sol1": "Padahal caranya",
+  "sol2": "GAMPANG BANGET",
+  "sol3": "Cukup 3 langkah",
+  "hasil0": "Langsung ketemu!",
+  "hasil3": "Mau jual di ojol?",
+  "upd1": "Daging naik?",
+  "upd2": "Tinggal ubah 1 angka",
+  "cta1": "Ternyata gampang, kan?",
+  "cta2": "Hitung harga jual yang bener",
+  "cta3": "3 langkah, harga jual langsung ketemu",
+  "bahan": [
+   [
+    "Ayam 2 kg",
+    90000
+   ],
+   [
+    "Tepung",
+    25000
+   ],
+   [
+    "Cabai",
+    20000
+   ],
+   [
+    "Minyak",
+    15000
+   ]
+  ],
+  "total": 270000,
+  "porsi": 30,
+  "hpp": 9000,
+  "margin": 0.4,
+  "ojol": 0.2,
+  "naik": 15000,
+  "menu": "Bakso Urat Sapi",
+  "bahan_app": [
+   [
+    "Daging Sapi Giling",
+    "1,5 kg",
+    195000
+   ],
+   [
+    "Tepung Tapioka",
+    "1 kg",
+    15000
+   ],
+   [
+    "Bawang Putih",
+    "0,5 kg",
+    25000
+   ],
+   [
+    "Mie Kuning",
+    "2 kg",
+    35000
+   ]
+  ],
+  "db": [
+   [
+    "Daging Sapi Giling",
+    130000,
+    10000
+   ],
+   [
+    "Tepung Tapioka",
+    15000,
+    0
+   ],
+   [
+    "Bawang Putih",
+    50000,
+    0
+   ]
+  ]
+ },
+ "adegan": [
+  {
+   "jenis": "hook",
+   "mulai": 0,
+   "selesai": 4.69
+  },
+  {
+   "jenis": "problem",
+   "mulai": 4.69,
+   "selesai": 10.3,
+   "titik": [
+    5.5,
+    7.92,
+    8.8
+   ]
+  },
+  {
+   "jenis": "solusi",
+   "mulai": 10.3,
+   "selesai": 15.54,
+   "titik": [
+    12.45,
+    14.06
+   ]
+  },
+  {
+   "jenis": "langkah",
+   "mulai": 15.54,
+   "selesai": 27.81,
+   "titik": [
+    17.66,
+    22.58,
+    25.16
+   ]
+  },
+  {
+   "jenis": "hasil",
+   "mulai": 27.81,
+   "selesai": 37.78,
+   "titik": [
+    29.08,
+    31.48,
+    34.01,
+    35.62
+   ]
+  },
+  {
+   "jenis": "update",
+   "mulai": 37.78,
+   "selesai": 43.03,
+   "titik": [
+    39.41,
+    40.37
+   ]
+  },
+  {
+   "jenis": "cta",
+   "mulai": 43.03,
+   "selesai": 50.4,
+   "titik": [
+    45.18
+   ]
+  }
+ ]
+}
