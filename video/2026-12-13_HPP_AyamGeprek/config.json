@@ -2,24 +2,150 @@
  "produk": "HPPTOMATIS",
  "durasi": 48.6,
  "teks": {
-  "hook1": "Menentukan harga jual", "hook2": "nggak harus", "hook3": "SERIBET INI!",
-  "prob1": "Jualan ayam geprek?", "prob2": "Harga jual masih nebak-nebak?",
-  "prob3": "Ikut harga tetangga...", "prob4": "Untung TIPIS",
-  "sol1": "Padahal caranya", "sol2": "GAMPANG BANGET", "sol3": "Cukup 3 langkah",
-  "hasil0": "Langsung ketemu!", "hasil3": "Mau jual di ojol?",
-  "upd1": "Bahan naik?", "upd2": "Tinggal ubah 1 angka",
-  "cta1": "Ternyata gampang, kan?", "cta2": "Hitung harga jual yang bener",
+  "hook1": "Menentukan harga jual",
+  "hook2": "nggak harus",
+  "hook3": "SERIBET INI!",
+  "prob1": "Jualan ayam geprek?",
+  "prob2": "Harga jual masih nebak-nebak?",
+  "prob3": "Ikut harga tetangga...",
+  "prob4": "Untung TIPIS",
+  "sol1": "Padahal caranya",
+  "sol2": "GAMPANG BANGET",
+  "sol3": "Cukup 3 langkah",
+  "hasil0": "Langsung ketemu!",
+  "hasil3": "Mau jual di ojol?",
+  "upd1": "Bahan naik?",
+  "upd2": "Tinggal ubah 1 angka",
+  "cta1": "Ternyata gampang, kan?",
+  "cta2": "Hitung harga jual yang bener",
   "cta3": "3 langkah, harga jual langsung ketemu",
-  "bahan": [["Ayam 2 kg", 90000], ["Tepung", 25000], ["Cabai", 20000], ["Minyak", 15000]],
-  "total": 150000, "porsi": 20, "hpp": 7500, "margin": 0.35, "ojol": 0.20, "naik": 8000
+  "bahan": [
+   [
+    "Ayam 2 kg",
+    90000
+   ],
+   [
+    "Tepung",
+    25000
+   ],
+   [
+    "Cabai",
+    20000
+   ],
+   [
+    "Minyak",
+    15000
+   ]
+  ],
+  "total": 150000,
+  "porsi": 20,
+  "hpp": 7500,
+  "margin": 0.35,
+  "ojol": 0.2,
+  "naik": 8000,
+  "menu": "Ayam Geprek Sambal",
+  "bahan_app": [
+   [
+    "Daging Ayam Fillet Dada",
+    "1,8 kg",
+    86400
+   ],
+   [
+    "Tepung Bumbu Renyah Krispi",
+    "1 kg",
+    18000
+   ],
+   [
+    "Cabai Rawit Merah Segar",
+    "0,5 kg",
+    30000
+   ],
+   [
+    "Minyak Goreng",
+    "1 liter",
+    15600
+   ]
+  ],
+  "db": [
+   [
+    "Daging Ayam Fillet Dada",
+    48000,
+    0
+   ],
+   [
+    "Tepung Bumbu Renyah Krispi",
+    18000,
+    0
+   ],
+   [
+    "Cabai Rawit Merah Segar",
+    60000,
+    16000
+   ]
+  ]
  },
  "adegan": [
-  {"jenis": "hook", "mulai": 0, "selesai": 4.25},
-  {"jenis": "problem", "mulai": 4.25, "selesai": 12.31, "titik": [5.83, 8.48, 10.18]},
-  {"jenis": "solusi", "mulai": 12.31, "selesai": 17.45, "titik": [14.42, 16.02]},
-  {"jenis": "langkah", "mulai": 17.45, "selesai": 27.25, "titik": [19.2, 22.32, 24.5]},
-  {"jenis": "hasil", "mulai": 27.25, "selesai": 38.7, "titik": [28.6, 31.58, 34.18, 35.72]},
-  {"jenis": "update", "mulai": 38.7, "selesai": 43.73, "titik": [39.84, 42.24]},
-  {"jenis": "cta", "mulai": 43.73, "selesai": 48.6, "titik": [44.98]}
+  {
+   "jenis": "hook",
+   "mulai": 0,
+   "selesai": 4.25
+  },
+  {
+   "jenis": "problem",
+   "mulai": 4.25,
+   "selesai": 12.31,
+   "titik": [
+    5.83,
+    8.48,
+    10.18
+   ]
+  },
+  {
+   "jenis": "solusi",
+   "mulai": 12.31,
+   "selesai": 17.45,
+   "titik": [
+    14.42,
+    16.02
+   ]
+  },
+  {
+   "jenis": "langkah",
+   "mulai": 17.45,
+   "selesai": 27.25,
+   "titik": [
+    19.2,
+    22.32,
+    24.5
+   ]
+  },
+  {
+   "jenis": "hasil",
+   "mulai": 27.25,
+   "selesai": 38.7,
+   "titik": [
+    28.6,
+    31.58,
+    34.18,
+    35.72
+   ]
+  },
+  {
+   "jenis": "update",
+   "mulai": 38.7,
+   "selesai": 43.73,
+   "titik": [
+    39.84,
+    42.24
+   ]
+  },
+  {
+   "jenis": "cta",
+   "mulai": 43.73,
+   "selesai": 48.6,
+   "titik": [
+    44.98
+   ]
+  }
  ]
 }
