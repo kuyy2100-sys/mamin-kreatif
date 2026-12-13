@@ -6,6 +6,13 @@ Jangan simpan data rahasia di sini.
 
 > **Pakai folder `template/` (v2, HTML + Playwright).** Folder `mesin/` adalah versi lama (cairo) — JANGAN dipakai lagi.
 
+## ATURAN UTAMA: TIRU IKLAN WINNING, JANGAN NGARANG
+Video baru selalu turunan iklan sumber (yang winning / capek):
+1. Download video iklan sumber dari Meta (ads_get_ad_videos → source URL fbcdn), ekstrak frame tiap ±1 detik dan lihat semuanya, transkrip VO-nya (template/kata.py).
+2. Tiru 100%: konsep, urutan adegan, desain/warna/font, teks layar, panjang & gaya VO, penutup. HANYA hook (kalimat + visual pembuka) yang diganti.
+3. Kalau iklan sumber punya adegan yang belum ada di template, TAMBAHKAN adegan itu ke template produknya (meniru iklan sumber) — jangan diganti adegan karangan.
+4. Cek STOK_VIDEO.md dulu: kalau ada stok dengan angle sama, pakai sebagai salah satu dari 3 iklan.
+
 ## Aturan kreatif (wajib)
 - Tanpa wajah asli, full grafis. Tanpa logo pihak ketiga. UI aplikasi harus sesuai aplikasi asli.
 - **TANPA MUSIK**, cuma efek suara (sudah otomatis di `mix.py`). VO jauh lebih keras dari SFX.
