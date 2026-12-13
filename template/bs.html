@@ -48,6 +48,10 @@ table.st{width:100%;border-collapse:collapse;font-size:38px;color:#111}
 .kp .lw{border-color:#f59e0b;box-shadow:0 0 0 6px rgba(245,158,11,.18)}
 .ch{background:#fff;margin:0 28px 28px;border-radius:22px;padding:24px 26px;height:420px;position:relative}
 .ch small{font-size:22px;font-weight:800;color:#3b4256;letter-spacing:1px}
+.st th.yl{background:#ffd93b}
+.bpill{position:absolute;left:50%;display:flex;align-items:center;gap:22px;background:#fff;color:#1d2b6b;font-weight:800;font-size:60px;padding:20px 48px 20px 22px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.35);white-space:nowrap}
+.bpill i{width:84px;height:84px;border-radius:50%;background:linear-gradient(160deg,#5b8cff,#2f5bea);display:flex;align-items:center;justify-content:center}
+.cta.bl{background:rgba(70,104,230,.88);color:#fff;font-size:64px;box-shadow:0 14px 40px rgba(47,91,234,.45)}
 .cta{position:absolute;left:50%;padding:30px 76px;border-radius:999px;background:linear-gradient(180deg,#ffe066,#ffc928);color:#111;font-weight:800;font-size:60px;white-space:nowrap;box-shadow:0 14px 40px rgba(255,201,40,.55)}
 </style></head><body><div id="stage"></div><div id="cap"></div>
 <script src="common.js"></script>
@@ -57,12 +61,17 @@ const ROWS = [['Buku Tulis', 20, 10, 8], ['Pulpen', 15, 5, 17], ['Pensil', 12, 8
 const BATAS = 5;
 function sheet(r, top, opt = {}) {
   const rows = opt.rows || ROWS;
+  const K = opt.kosong; // kosong: isi disimpan di data-v, dimunculkan dengan col(i,true)
+  const c = (tag, v, cls = '') => K === true || (K === 'angka' && tag === 'td' && cls === 'n') || (K === 'angka' && tag === 'th') ? `<${tag} class="${cls}" data-v="${v}"></${tag}>` : `<${tag} class="${cls}" data-v="${v}">${v}</${tag}>`;
   const w = add(r, 'div', 'win', `<div class="bar"><i></i>Laporan_Stok_Barang.xlsx</div><h2>LAPORAN STOK BARANG</h2>${opt.fx ? '<div class="fx"><b>fx</b><span class="fxv"></span></div>' : ''}
-  <table class="st"><tr><th>Produk</th><th>Stok Awal</th><th>Masuk</th><th>Keluar</th><th>Stok Akhir</th><th>Status</th></tr>
-  ${rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td class="ak"></td><td class="sts"></td></tr>`).join('')}</table>`, `top:${top}px`);
+  <table class="st"><tr>${['Produk', 'Stok Awal', 'Masuk', 'Keluar', 'Stok Akhir', 'Status'].map(x => c('th', x)).join('')}</tr>
+  ${rows.map(x => `<tr>${c('td', x[0], K === 'angka' ? 'p' : '')}${c('td', x[1], 'n')}${c('td', x[2], 'n')}${c('td', x[3], 'n')}<td class="ak"></td><td class="sts"></td></tr>`).join('')}</table>`, `top:${top}px`);
   const ak = [...w.querySelectorAll('td.ak')], sts = [...w.querySelectorAll('td.sts')];
   const fill = (i, v) => { const val = v != null ? v : rows[i][1] + rows[i][2] - rows[i][3]; ak[i].textContent = val; sts[i].innerHTML = val < BATAS ? '<span class="rs">RESTOCK</span>' : '<span class="ok">AMAN</span>'; };
-  return { w, ak, sts, fill, rows };
+  const trs = [...w.querySelectorAll('tr')];
+  const cell = (ri, ci) => trs[ri].children[ci];           // ri 0 = header
+  const col = (ci, on) => trs.forEach((t, ri) => { const e = t.children[ci]; if (e.dataset.v != null && e.className !== 'p' && !(ri > 0 && ci >= 4)) e.textContent = on ? e.dataset.v : ''; });
+  return { w, ak, sts, fill, rows, cell, col, trs };
 }
 function title(r, top) { return add(r, 'div', 'ttl', '', `top:${top}px`); }
 function setTitle(el, lines) { const k = JSON.stringify(lines); if (el.dataset.k !== k) { el.dataset.k = k; el.innerHTML = outline(lines); el.dataset.at = ''; } }
@@ -139,8 +148,8 @@ SCENES.bs_ratusan = (sc, r) => {
   return {
     update(lt) {
       s.w.style.transform = `translateY(${-lt * 900}px)`; fade(s.w, lt, 0, .2);
-      ttlSwitch(t, lt, [[.1, sc.judul1 || '*RATUSAN* | BARANG?']]);
-    }, events: [[.1, 'pop']]
+      ttlSwitch(t, lt, [[.1, sc.judul1 || '*RATUSAN* | BARANG?'], ...(sc.judul2 ? [[wt(sc, sc.kunci2 || 'gampang', sc.dur * .55), sc.judul2]] : [])]);
+    }, events: [[.1, 'pop'], ...(sc.judul2 ? [[wt(sc, sc.kunci2 || 'gampang', sc.dur * .55), 'pop']] : [])]
   };
 };
 // 5. salah ketik -> stok selisih
@@ -152,15 +161,16 @@ SCENES.bs_selisih = (sc, r) => {
   const t2 = wt(sc, 'stock', wt(sc, 'stok', sc.dur * .4));
   const keluar = s.w.querySelectorAll('tr')[3].children[3];
   const x = add(r, 'div', 'xc', ico('x', 120, '#e11d48', 3.2), 'left:445px;top:1440px;opacity:0');
+  const t3 = wt(sc, 'ketah', wt(sc, 'ketau', sc.dur * .8)), tx = sc.judul3 ? t3 : t2 + .2;
   return {
     update(lt) {
-      ttlSwitch(t, lt, [[0, sc.judul1 || '*SALAH* KETIK | SATU ANGKA'], [t2, sc.judul2 || '= *STOK* | SELISIH']]);
+      ttlSwitch(t, lt, [[0, sc.judul1 || '*SALAH* KETIK | SATU ANGKA'], [t2, sc.judul2 || '= *STOK* | SELISIH'], ...(sc.judul3 ? [[t3, sc.judul3]] : [])]);
       slide(s.w, lt, 0, 80, .35);
       const bad = lt >= .6;
       keluar.textContent = bad ? '40' : '4'; keluar.className = bad ? 'er' : '';
       s.ak[2].textContent = bad ? '-20' : '16'; s.ak[2].className = bad ? 'ak er' : 'ak';
-      pop(x, lt, t2 + .2, .35);
-    }, events: [[0, 'pop'], [.6, 'tap'], [t2 + .2, 'stamp']]
+      pop(x, lt, tx, .35);
+    }, events: [[0, 'pop'], [.6, 'tap'], ...(sc.judul3 ? [[t2, 'pop']] : []), [tx, 'stamp']]
   };
 };
 // 6. footage gudang + tangan pegang HP (rekaman app asli)
@@ -216,9 +226,10 @@ SCENES.bs_harga = (sc, r) => {
 // 9. penutup + tombol
 SCENES.bs_end = (sc, r) => {
   const f = foot(r);
-  const c = priceCard(r, 470);
-  const b = add(r, 'div', 'cta', 'LIHAT DETAIL <span class="emo" style="font-size:60px">👆</span>', 'top:1210px');
-  const ar = add(r, 'div', 'abs', '<div style="color:#fff;font-weight:800;font-size:100px;text-shadow:0 4px 12px rgba(0,0,0,.4)">↓</div>', 'left:510px;top:1400px');
+  const nk = sc.kartu === false; // gaya E2: cuma tombol biru di atas footage
+  const c = nk ? add(r, 'div') : priceCard(r, 470);
+  const b = nk ? add(r, 'div', 'cta bl', 'LIHAT DETAIL', 'top:1100px') : add(r, 'div', 'cta', 'LIHAT DETAIL <span class="emo" style="font-size:60px">👆</span>', 'top:1210px');
+  const ar = add(r, 'div', 'abs', '<div style="color:#fff;font-weight:800;font-size:100px;text-shadow:0 4px 12px rgba(0,0,0,.4)">↓</div>', `left:510px;top:${nk ? 1270 : 1400}px`);
   return {
     update(lt) {
       seqSet(f, lt + 6, true);
@@ -227,6 +238,109 @@ SCENES.bs_end = (sc, r) => {
       if (lt > .6) b.style.transform = `translateX(-50%) scale(${1 + .04 * Math.sin((lt - .6) * 7)})`;
       fade(ar, lt, .4); ar.style.transform = `translateY(${Math.sin(lt * 6) * 16}px)`;
     }, events: [[.15, 'pop']]
+  };
+};
+
+// ===== adegan tambahan meniru video E2 "Rumus Stok Akhir" =====
+// E2-1. hook: judul + sheet kosong (judul1 -> judul2 saat kunci2)
+SCENES.bs_judul = (sc, r) => {
+  bg(r);
+  const t = title(r, 330);
+  const s = sheet(r, 680, { kosong: true });
+  const t2 = sc.judul2 ? wt(sc, sc.kunci2, sc.dur * .5) : null;
+  return {
+    update(lt) {
+      ttlSwitch(t, lt, [[0, sc.judul1 || '*RUMUS STOK* | SIMPEL'], ...(t2 != null ? [[t2, sc.judul2]] : [])]);
+      slide(s.w, lt, .05, 120, .45);
+    }, events: [[0, 'pop'], ...(t2 != null ? [[t2, 'pop']] : [])]
+  };
+};
+// E2-2. 6 kolom saja: nama barang sudah ada, judul kolom & angka muncul satu-satu (sorot kuning)
+SCENES.bs_kolom = (sc, r) => {
+  bg(r);
+  const t = title(r, 330);
+  const s = sheet(r, 680, { kosong: 'angka' });
+  const keys = ['nama', 'awal', 'masuk', 'keluar', 'akhir', 'status'];
+  const T = []; keys.forEach((k, i) => { const fb = sc.dur * (.25 + i * .12); let v = wt(sc, k, fb); if (i && v <= T[i - 1]) v = T[i - 1] + .3; T.push(v); });
+  return {
+    update(lt) {
+      ttlSwitch(t, lt, [[0, sc.judul1 || '*6 KOLOM* SAJA']]);
+      slide(s.w, lt, .05, 120, .45);
+      keys.forEach((_, i) => { const on = lt >= T[i]; s.col(i, on); s.cell(0, i).className = on && (i === 5 || lt < T[i + 1]) && lt < T[i] + .9 ? 'yl' : ''; });
+    }, events: [[0, 'pop'], ...T.map(x => [x, 'tap'])]
+  };
+};
+// E2-3. STOK AKHIR = | AWAL + MASUK | − KELUAR (judul bertambah per kata), kolom stok akhir masih kosong
+SCENES.bs_formula = (sc, r) => {
+  bg(r);
+  const t = title(r, 290);
+  const s = sheet(r, 650);
+  const ta = wt(sc, 'tambah', wt(sc, 'awal', sc.dur * .35)) - .2, tk = wt(sc, 'kurang', sc.dur * .7) - .1;
+  return {
+    update(lt) {
+      t.style.fontSize = '92px';
+      ttlSwitch(t, lt, [[0, '*STOK AKHIR =*'], [ta, '*STOK AKHIR =* | AWAL + MASUK'], [tk, '*STOK AKHIR =* | AWAL + MASUK | − KELUAR']]);
+      slide(s.w, lt, .05, 120, .45);
+    }, events: [[0, 'pop'], [ta, 'pop'], [tk, 'pop']]
+  };
+};
+// E2-4. contoh: buku tulis 20 + 10 − 8 = 22 (sorot sel satu-satu)
+SCENES.bs_contoh = (sc, r) => {
+  bg(r);
+  const t = title(r, 290);
+  const s = sheet(r, 650);
+  const ks = [0, wt(sc, 'awal', sc.dur * .3), wt(sc, 'masuk', sc.dur * .45), wt(sc, 'keluar', sc.dur * .6), wt(sc, 'akhir', sc.dur * .78)];
+  return {
+    update(lt) {
+      t.style.fontSize = '92px';
+      ttlSwitch(t, lt, [[-1, '*STOK AKHIR =* | AWAL + MASUK | − KELUAR']]); t.style.opacity = 1; t.style.transform = '';
+      s.w.style.opacity = 1;
+      let k = 0; ks.forEach((x, i) => { if (lt >= x) k = i; });
+      [0, 1, 2, 3].forEach(ci => s.cell(1, ci).className = (k === ci) ? 'yl' : '');
+      if (k === 4) { s.ak[0].textContent = s.rows[0][1] + s.rows[0][2] - s.rows[0][3]; s.ak[0].className = 'ak yl'; } else { s.ak[0].textContent = ''; s.ak[0].className = 'ak'; }
+    }, events: ks.map(x => [x, x === ks[4] ? 'ding' : 'tap'])
+  };
+};
+// E2-5. di bawah batas? -> STATUS: RESTOCK (stok akhir terisi semua, status muncul)
+SCENES.bs_status = (sc, r) => {
+  bg(r);
+  const t = title(r, 330);
+  const s = sheet(r, 650);
+  const ts = wt(sc, 'status', sc.dur * .6) - .1;
+  return {
+    update(lt) {
+      ttlSwitch(t, lt, [[0, sc.judul1 || '*DI BAWAH* BATAS?'], [ts, sc.judul2 || '*STATUS:* | RESTOCK']]);
+      s.w.style.opacity = 1;
+      s.ak.forEach((c, i) => { if (lt >= i * .12) s.fill(i); if (lt < ts) s.sts[i].innerHTML = ''; });
+    }, events: [[0, 'pop'], [ts, 'ding']]
+  };
+};
+// E2-6. footage gudang + pill BeresStock + JALAN SENDIRI
+SCENES.bs_jalan = (sc, r) => {
+  const f = foot(r);
+  const p = add(r, 'div', 'bpill', `<i>${BS_LOGO(48)}</i>BeresStock`, 'top:760px');
+  const t = title(r, 1330);
+  const tj = wt(sc, sc.kunci || 'jalan', sc.dur * .5) - .1;
+  return {
+    update(lt) {
+      seqSet(f, lt + 8, true); pop(p, lt, .05, .4, 'translateX(-50%)');
+      if (lt >= tj) ttlSwitch(t, lt, [[tj, sc.judul1 || 'JALAN | SENDIRI']]); else t.style.opacity = 0;
+    }, events: [[.05, 'pop'], [tj, 'pop']]
+  };
+};
+// E2-7. nggak perlu rumus / nggak takut ketimpa (sheet + tanda X)
+SCENES.bs_takut = (sc, r) => {
+  bg(r);
+  const t = title(r, 330);
+  const s = sheet(r, 650);
+  s.ak.forEach((_, i) => s.fill(i));
+  const x = add(r, 'div', 'xc', ico('x', 120, '#e11d48', 3.2), 'left:445px;top:880px;width:230px;height:230px;opacity:0');
+  const t2 = wt(sc, 'takut', sc.dur * .5) - .1;
+  return {
+    update(lt) {
+      ttlSwitch(t, lt, [[0, sc.judul1 || '*NGGAK PERLU* | RUMUS'], [t2, sc.judul2 || '*NGGAK TAKUT* | KETIMPA']]);
+      slide(s.w, lt, 0, 100, .4); pop(x, lt, .25, .35);
+    }, events: [[0, 'pop'], [.25, 'stamp'], [t2, 'pop']]
   };
 };
 </script></body></html>

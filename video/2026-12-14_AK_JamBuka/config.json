@@ -1,0 +1,92 @@
+{
+"produk": "ak",
+"vo": "vo.mp3",
+"words": "vo_words.json",
+"sumber": "K | Jam 07.15 Cek Karyawan Telat",
+"adegan": [
+{
+"tipe": "ak_jam",
+"jam": "08.00",
+"badge": "UDAH DATENG|SEMUA?",
+"kunciBadge": "karyawan",
+"teks": [
+"Jam delapan... toko udah harus buka.",
+"Karyawan udah *dateng* semua belum?"
+]
+},
+{
+"tipe": "ak_tangan",
+"mulai": "saya",
+"judul": "CEK DARI RUMAH",
+"sub": "begini caranya ↓",
+"teks": [
+"Saya cek dari *rumah*.",
+"Begini caranya."
+]
+},
+{
+"tipe": "ak_hp",
+"mulai": "buka",
+"pill": "BUKA ABSENKLIK",
+"teks": "Buka *AbsenKlik* di HP."
+},
+{
+"tipe": "ak_hp",
+"mulai": "masuk",
+"layar": "admin",
+"pill": "1. ADMIN → REKAP ABSEN",
+"teks": "Masuk Admin, pilih *Rekap Absen*."
+},
+{
+"tipe": "ak_cetak",
+"mulai": "cetak",
+"pill": "CETAK PDF REKAP",
+"teks": "*Cetak PDF*."
+},
+{
+"tipe": "ak_rekap",
+"mulai": "jam",
+"pill": "2. REKAP LANGSUNG JADI",
+"teks": "Jam masuk tiap karyawan langsung kelihatan,"
+},
+{
+"tipe": "ak_telat",
+"mulai": "yang",
+"pill": "2. JAM MASUK KELIHATAN",
+"teks": "yang *telat* ketahuan."
+},
+{
+"tipe": "ak_selfie",
+"mulai": [
+"absen",
+"ubsan"
+],
+"pill": "3. WAJIB SELFIE + GPS",
+"stempel": "NGGAK BISA TITIP ABSEN",
+"kunciStempel": "jadi",
+"teks": [
+"Absennya wajib *selfie* dan cuma bisa di lokasi kerja.",
+"Jadi *nggak bisa dititipin*."
+]
+},
+{
+"tipe": "ak_mesin",
+"mulai": [
+"nggak perlu",
+"gak perlu",
+"enggak perlu"
+],
+"teks": "Nggak perlu mesin absen, cukup HP."
+},
+{
+"tipe": "ak_harga",
+"mulai": "cuma",
+"teks": "Cuma *85 ribu*, sekali bayar."
+},
+{
+"tipe": "ak_end",
+"mulai": "klik",
+"teks": "Klik *Lihat Detail* sekarang."
+}
+]
+}

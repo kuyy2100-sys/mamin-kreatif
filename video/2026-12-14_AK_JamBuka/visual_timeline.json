@@ -1,0 +1,251 @@
+{
+ "total": 30.2,
+ "delay": 0.15,
+ "events": [
+  [
+   0.05,
+   "pop"
+  ],
+  [
+   3.19,
+   "pop"
+  ],
+  [
+   4.99,
+   "whoosh"
+  ],
+  [
+   4.99,
+   "pop"
+  ],
+  [
+   7.41,
+   "whoosh"
+  ],
+  [
+   7.41,
+   "pop"
+  ],
+  [
+   9.23,
+   "whoosh"
+  ],
+  [
+   9.23,
+   "pop"
+  ],
+  [
+   10.75,
+   "tap"
+  ],
+  [
+   11.71,
+   "whoosh"
+  ],
+  [
+   11.71,
+   "pop"
+  ],
+  [
+   12.502,
+   "tap"
+  ],
+  [
+   13.030000000000001,
+   "whoosh"
+  ],
+  [
+   13.030000000000001,
+   "pop"
+  ],
+  [
+   14.23,
+   "pop"
+  ],
+  [
+   15.47,
+   "whoosh"
+  ],
+  [
+   15.47,
+   "pop"
+  ],
+  [
+   15.69,
+   "stamp"
+  ],
+  [
+   17.009999999999998,
+   "whoosh"
+  ],
+  [
+   17.009999999999998,
+   "pop"
+  ],
+  [
+   19.479999999999997,
+   "whoosh"
+  ],
+  [
+   20.58,
+   "stamp"
+  ],
+  [
+   22.349999999999998,
+   "whoosh"
+  ],
+  [
+   22.349999999999998,
+   "pop"
+  ],
+  [
+   23.869999999999997,
+   "stamp"
+  ],
+  [
+   24.95,
+   "whoosh"
+  ],
+  [
+   25.3,
+   "ding"
+  ],
+  [
+   27.549999999999997,
+   "whoosh"
+  ],
+  [
+   27.999999999999996,
+   "pop"
+  ]
+ ],
+ "scenes": [
+  {
+   "tipe": "ak_jam",
+   "start": 0,
+   "end": 4.99
+  },
+  {
+   "tipe": "ak_tangan",
+   "start": 4.99,
+   "end": 7.41
+  },
+  {
+   "tipe": "ak_hp",
+   "start": 7.41,
+   "end": 9.23
+  },
+  {
+   "tipe": "ak_hp",
+   "start": 9.23,
+   "end": 11.71
+  },
+  {
+   "tipe": "ak_cetak",
+   "start": 11.71,
+   "end": 13.030000000000001
+  },
+  {
+   "tipe": "ak_rekap",
+   "start": 13.030000000000001,
+   "end": 15.47
+  },
+  {
+   "tipe": "ak_telat",
+   "start": 15.47,
+   "end": 17.009999999999998
+  },
+  {
+   "tipe": "ak_selfie",
+   "start": 17.009999999999998,
+   "end": 22.349999999999998
+  },
+  {
+   "tipe": "ak_mesin",
+   "start": 22.349999999999998,
+   "end": 24.95
+  },
+  {
+   "tipe": "ak_harga",
+   "start": 24.95,
+   "end": 27.549999999999997
+  },
+  {
+   "tipe": "ak_end",
+   "start": 27.549999999999997,
+   "end": 30.2
+  }
+ ],
+ "captions": [
+  {
+   "text": "Jam delapan... toko udah harus buka.",
+   "start": 0,
+   "end": 3.24
+  },
+  {
+   "text": "Karyawan udah *dateng* semua belum?",
+   "start": 3.24,
+   "end": 4.99
+  },
+  {
+   "text": "Saya cek dari *rumah*.",
+   "start": 4.99,
+   "end": 6.36
+  },
+  {
+   "text": "Begini caranya.",
+   "start": 6.36,
+   "end": 7.41
+  },
+  {
+   "text": "Buka *AbsenKlik* di HP.",
+   "start": 7.41,
+   "end": 9.23
+  },
+  {
+   "text": "Masuk Admin, pilih *Rekap Absen*.",
+   "start": 9.23,
+   "end": 11.71
+  },
+  {
+   "text": "*Cetak PDF*.",
+   "start": 11.71,
+   "end": 13.030000000000001
+  },
+  {
+   "text": "Jam masuk tiap karyawan langsung kelihatan,",
+   "start": 13.030000000000001,
+   "end": 15.47
+  },
+  {
+   "text": "yang *telat* ketahuan.",
+   "start": 15.47,
+   "end": 17.009999999999998
+  },
+  {
+   "text": "Absennya wajib *selfie* dan cuma bisa di lokasi kerja.",
+   "start": 17.009999999999998,
+   "end": 20.58
+  },
+  {
+   "text": "Jadi *nggak bisa dititipin*.",
+   "start": 20.58,
+   "end": 22.349999999999998
+  },
+  {
+   "text": "Nggak perlu mesin absen, cukup HP.",
+   "start": 22.349999999999998,
+   "end": 24.95
+  },
+  {
+   "text": "Cuma *85 ribu*, sekali bayar.",
+   "start": 24.95,
+   "end": 27.549999999999997
+  },
+  {
+   "text": "Klik *Lihat Detail* sekarang.",
+   "start": 27.549999999999997,
+   "end": 30.2
+  }
+ ]
+}

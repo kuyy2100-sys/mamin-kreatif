@@ -45,11 +45,13 @@ Panjang VO ideal 22–35 detik. Kalimat terakhir selalu "Klik Lihat Detail sekar
 `ak_telat` (Riwayat Absen + cap TELAT saat kata "telat") → `ak_selfie` (kartu Absen & Selfie → Geofencing saat kata "lokasi") →
 `ak_mesin` (NGGAK PERLU MESIN ABSEN) → `ak_harga` (Rp95rb coret → Rp85rb sekali bayar) → `ak_end` (KLIK LIHAT DETAIL).
 Semua adegan opsional / bisa diulang; `pill` bisa diganti. Contoh: `video/2026-12-13_AK_CekTelat_v2/config.json`.
+Tambahan (tiru video K persis, 14 Des): `ak_jam` + `badge`/`kunciBadge` (badge hijau "KARYAWAN UDAH DATENG?"), `ak_cetak` (layar Rekap Absen, tap Cetak PDF Rekap), `ak_selfie` + `stempel`/`kunciStempel` (cap NGGAK BISA TITIP ABSEN). Contoh urutan K lengkap: `video/2026-12-14_AK_JamBuka/config.json`.
 ### BERES STOCK — `"produk":"bs"` (gaya video E1/E2: abu terang, Laporan_Stok_Barang.xlsx, judul kuning-putih outline; lalu footage gudang blur + tangan HP)
 `bs_hook` (judul1→judul2 saat `kunci2`, tag DI RAK) → `bs_ketimpa` (formula bar ketimpa) → `bs_rumus` (STOK AKHIR = AWAL + MASUK − KELUAR, kolom terisi) →
 `bs_ratusan` (daftar ratusan barang bergulir) → `bs_selisih` (40 / -20 merah + ✕) → `bs_hp` (rekaman form asli di HP, "LANGSUNG UPDATE" saat kata "akhirnya") →
 `bs_dash` (dashboard LOW STOCK SKU, OTOMATIS DITANDAI) → `bs_harga` (kartu Rp79.000) → `bs_end` (kartu + tombol LIHAT DETAIL).
 Judul pakai `judul1`/`judul2`, `*kata*` = kuning, `|` = baris baru. Contoh: `video/2026-12-13_BS_SelisihStok_v2/config.json`.
+Tambahan (tiru video E2 persis, 14 Des): `bs_judul` (hook: judul + sheet kosong) → `bs_kolom` (6 KOLOM SAJA, kolom muncul satu-satu) → `bs_formula` (STOK AKHIR = / AWAL + MASUK / − KELUAR) → `bs_contoh` (buku tulis 20+10−8=22) → `bs_status` (DI BAWAH BATAS? → STATUS: RESTOCK) → `bs_ratusan` (+`judul2` GAMPANG KETIMPA) → `bs_selisih` (+`judul3` NGGAK KETAHUAN) → `bs_jalan` (footage + pill BeresStock, JALAN SENDIRI) → `bs_hp` → `bs_dash` → `bs_takut` (NGGAK PERLU RUMUS / NGGAK TAKUT KETIMPA) → `bs_harga` → `bs_end` dengan `"kartu":false` (tombol biru saja). Contoh: `video/2026-12-14_BS_NggakRibet/config.json`.
 ### HPPTOMATIS — `"produk":"hpp"` (gaya video H1: kertas grid krem, label HPPtomatis, takarir hitam kiri atas)
 `hpp_hero` (emoji dalam lingkaran + "Nggak harus" + badge saat `kunciBadge`) → `hpp_vs` (Warung sebelah vs Warungmu, IKUT TETANGGA?) →
 `hpp_bahan` (kotak bahan muncul pas katanya disebut: `bahan` [[emoji, label, kata]]) → `hpp_coret` (dicoret, NGGAK DIHITUNG) →
