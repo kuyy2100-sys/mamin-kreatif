@@ -1,0 +1,10 @@
+{"produk":"hpp","vo":"vo.mp3","words":"vo_words.json","menu":"Ayam Geprek","adegan":[
+{"tipe":"hpp_hero","emoji":"🍗","teks":"Nentuin harga jual ayam geprek itu sebenarnya nggak harus seribet ini!"},
+{"tipe":"hpp_vs","mulai":"sebelah","emoji":"🍗","menu":"Ayam Geprek","harga":"Rp12.000","teks":"Sebelah jual 12 ribu, ikut 12 ribu."},
+{"tipe":"hpp_bahan","mulai":"padahal","teks":"Padahal ada ayam, nasi, sambal, minyak, gas... sampai kotak buat bungkus."},
+{"tipe":"hpp_coret","mulai":["ah","ujung"],"teks":"Ujung-ujungnya nggak dihitung sama sekali."},
+{"tipe":"hpp_app1","mulai":"di hpp","menu":"Ayam Geprek","teks":"Di HPPtomatis, masukin bahan dan harga belinya."},
+{"tipe":"hpp_app2","mulai":"harga jual","menu":"Ayam Geprek","teks":"Harga jual idealnya langsung muncul."},
+{"tipe":"hpp_untung","mulai":"jadi","emoji":"🍗","atas":"Untung tiap porsi","teks":"Jadi tahu tiap porsi yang kejual, untungnya berapa."},
+{"tipe":"hpp_end","mulai":"klik","teks":"Klik Lihat Detail sekarang."}
+]}

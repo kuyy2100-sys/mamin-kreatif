@@ -1,0 +1,227 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== HPPtomatis — gaya video H1 (kertas grid krem, ilustrasi emoji, app asli, takarir hitam kiri atas) ===== */
+.bg{position:absolute;inset:0;background-color:#f6f4ee;background-image:linear-gradient(#e6e2d8 2px,transparent 2px),linear-gradient(90deg,#e6e2d8 2px,transparent 2px);background-size:46px 46px}
+.bga{position:absolute;inset:0;background:#f1f3f7}
+.lbl{position:absolute;left:58px;top:54px;font-weight:800;font-size:34px;color:#1b2440;border-left:7px solid #f26a21;padding-left:14px;line-height:1.05;z-index:60}
+.lbl span{color:#f26a21}
+#cap{left:60px;right:120px;top:122px;text-align:left;font-weight:600;font-size:40px;line-height:1.5;color:#fff}
+#cap .cb{background:#111;padding:4px 14px}
+#cap .hl{color:#ffb347}
+.end #cap .cb{background:#111}
+.circ{position:absolute;width:580px;height:580px;border-radius:50%;background:#fff;border:12px solid #13254a;box-shadow:14px 16px 0 #13254a;display:flex;align-items:center;justify-content:center}
+.circ .emo{font-size:330px}
+.nav1{position:absolute;left:0;right:0;text-align:center;color:#13254a;font-weight:800;font-size:70px}
+.badge{position:absolute;left:50%;white-space:nowrap;font-weight:800;color:#fff;background:#f2542d;font-size:92px;padding:10px 40px;border-radius:18px;box-shadow:0 12px 28px rgba(242,84,45,.35)}
+.navb{position:absolute;left:50%;white-space:nowrap;font-weight:800;color:#13254a;background:#fff;border:8px solid #13254a;box-shadow:0 10px 0 #13254a;font-size:84px;padding:14px 44px;border-radius:22px}
+.stamp{position:absolute;left:50%;text-align:center;font-weight:800;color:#e25a5a;border:9px solid #e25a5a;background:rgba(255,255,255,.7);font-size:86px;line-height:1.05;padding:26px 60px;border-radius:14px}
+.redb{position:absolute;left:50%;white-space:nowrap;font-weight:800;color:#fff;background:#e5312f;font-size:84px;padding:18px 44px;border-radius:12px;box-shadow:0 12px 30px rgba(229,49,47,.35)}
+.kc{position:absolute;width:440px;height:490px;background:#fff;border:6px solid #13254a;border-radius:22px;box-shadow:0 12px 0 #13254a;text-align:center;padding-top:36px}
+.kc small{display:block;font-size:32px;color:#6b7280;font-weight:600}
+.kc .emo{font-size:190px;margin:14px 0 6px}
+.kc b{display:block;font-size:46px;color:#13254a;font-weight:800}
+.kc .pt{display:inline-block;margin-top:16px;background:#f7931e;color:#fff;font-weight:800;font-size:66px;padding:6px 26px;border-radius:14px}
+.kc .pt.r{background:#e25a5a}
+.tile{position:absolute;width:300px;height:320px;background:#fff;border:6px solid #13254a;border-radius:20px;box-shadow:0 10px 0 #13254a;text-align:center;padding-top:30px}
+.tile .emo{font-size:170px}
+.tile b{display:block;font-size:46px;color:#13254a;font-weight:800;margin-top:14px}
+/* app */
+.ahd{position:absolute;left:44px;width:992px;height:170px;border-radius:34px;background:linear-gradient(90deg,#f9b233,#f39a1e);box-shadow:0 14px 34px rgba(243,154,30,.35);display:flex;align-items:center;gap:26px;padding:0 34px}
+.ahd i{width:104px;height:104px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center}
+.ahd b{font-size:56px;font-weight:800;color:#1b2440;display:block;line-height:1}
+.ahd small{font-size:24px;color:#1b2440;font-weight:600;display:block;margin-top:8px}
+.tabs{position:absolute;left:44px;right:0;display:flex;gap:14px}
+.tabs div{font-size:29px;font-weight:600;color:#1f2937;background:#fff;border-radius:999px;padding:16px 22px;white-space:nowrap}
+.tabs .on{background:#f26a21;color:#fff}
+.rc{position:absolute;left:44px;width:992px;background:#fff;border-radius:26px;box-shadow:0 4px 16px rgba(0,0,0,.05);padding:36px 32px}
+.rc h3{font-size:44px;font-weight:800;color:#1b2440}
+.rc .sb{font-size:26px;color:#9ca3af;margin-top:4px}
+.rc table{width:100%;border-collapse:collapse;margin-top:18px;font-size:28px;color:#374151}
+.rc th{font-size:24px;font-weight:800;color:#1b2440;text-align:left;padding:16px 10px;background:#f7f8fa}
+.rc td{padding:0 10px;height:82px;border-bottom:2px solid #f0f1f4}
+.rc td:last-child,.rc th:last-child{text-align:right}
+.rc tr.hl td{background:#fff3df}
+.hcard{position:absolute;left:44px;width:992px;background:#13254a;border-radius:26px;padding:34px 38px 40px;color:#fff;box-shadow:0 18px 40px rgba(19,37,74,.35)}
+.hcard small{font-size:31px;font-weight:800;color:#f9b233;letter-spacing:.5px}
+.hcard .v{font-size:124px;font-weight:800;line-height:1.1;letter-spacing:-2px}
+.hcard .s2{font-size:30px;opacity:.9}
+.hcard .bar{height:18px;border-radius:9px;background:#fff;margin-top:26px;overflow:hidden}
+.hcard .bar i{display:block;height:100%;background:linear-gradient(90deg,#f9b233,#f26a21)}
+.cj{position:absolute;left:44px;width:992px;background:#fff;border-radius:22px;padding:28px 32px}
+.cj b{font-size:40px;font-weight:800;color:#1b2440}.cj small{display:block;font-size:28px;color:#9ca3af;margin-top:6px}.cj small span{color:#f26a21;font-weight:800}
+.oc{position:absolute;width:484px;background:#fff;border-radius:22px;padding:24px 26px;border:4px solid #f0f1f4}
+.oc.on{border-color:#f9b233}
+.oc .t{font-size:26px;font-weight:700;color:#1b2440;display:flex;justify-content:space-between}
+.oc .t span{font-size:18px;color:#16a34a;font-weight:800}.oc .t span.k{color:#f26a21}
+.oc .v{font-size:60px;font-weight:800;color:#1b2440;margin-top:6px}
+.oc .f{display:flex;justify-content:space-between;font-size:20px;color:#9ca3af}.oc .f span{color:#16a34a;font-weight:700}
+.step{position:absolute;left:50%;white-space:nowrap;background:#13254a;color:#fff;font-weight:800;font-size:46px;padding:22px 46px 22px 26px;border-radius:999px;display:flex;align-items:center;gap:20px;box-shadow:0 14px 30px rgba(19,37,74,.35)}
+.step i{width:64px;height:64px;border-radius:50%;background:#f7931e;color:#fff;font-style:normal;font-size:38px;display:flex;align-items:center;justify-content:center}
+.unt{position:absolute;left:0;right:0;text-align:center}
+.endbg{position:absolute;inset:0;background:#6f747d}
+.ecard{position:absolute;left:90px;width:900px;background:#fff;border-radius:40px;text-align:center;padding:50px 30px 54px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.ecard .lg{display:inline-flex;align-items:center;gap:20px;font-size:66px;font-weight:800;color:#1b2440}
+.ecard .lg i{width:94px;height:94px;border-radius:24px;border:4px solid #f39a1e;display:flex;align-items:center;justify-content:center}
+.ecard .s{font-size:34px;color:#4b5563;margin-top:14px;font-weight:500}
+.ecard .rp{font-size:156px;font-weight:800;color:#13254a;letter-spacing:-4px;line-height:1.1}
+.ecard .gp{display:inline-block;background:#e6f6ec;color:#15803d;font-weight:800;font-size:36px;padding:10px 30px;border-radius:999px}
+.ebtn{position:absolute;left:50%;width:560px;height:140px;margin-left:-280px;border-radius:999px;background:linear-gradient(180deg,#fbb13c,#f39a1e);box-shadow:0 18px 40px rgba(243,154,30,.45);color:#1b2440;font-weight:800;font-size:68px;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="stage"></div><div id="cap"></div><div class="lbl">HPP<span>tomatis</span></div>
+<script src="common.js"></script>
+<script>
+const HPP_LOGO = (s = 64) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#f26a21" stroke-width="5"/><circle cx="32" cy="32" r="13" fill="#f26a21" opacity=".18"/><text x="32" y="37" text-anchor="middle" font-family="PJS" font-weight="800" font-size="13" fill="#f26a21">HPP</text></svg>`;
+const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const bg = r => add(r, 'div', 'bg');
+function D(sc) { return sc.data || {}; }
+
+// 1. hero — emoji dalam lingkaran + "Nggak harus SERIBET INI!"
+SCENES.hpp_hero = (sc, r) => {
+  bg(r);
+  const c = add(r, 'div', 'circ', `<div class="emo">${sc.emoji || '🍗'}</div>`, 'left:250px;top:420px');
+  const t = add(r, 'div', 'nav1', sc.atas || 'Nggak harus', 'top:1150px');
+  const b = add(r, 'div', 'badge', sc.badge || 'SERIBET INI!', 'top:1250px');
+  const at = wt(sc, sc.kunciBadge || 'seribet', sc.dur * .6) - .1;
+  return { update(lt) { pop(c, lt, 0, .45); zoom(c.firstChild, lt, sc.dur, 1, 1.06); slide(t, lt, .6); pop(b, lt, at, .35, 'translateX(-50%) rotate(-4deg)'); }, events: [[0, 'pop'], [at, 'stamp']] };
+};
+// 2. warung sebelah vs warungmu
+SCENES.hpp_vs = (sc, r) => {
+  bg(r);
+  const e = sc.emoji || '🍗', m = sc.menu || 'Ayam Geprek', h = sc.harga || 'Rp12.000';
+  const a = add(r, 'div', 'kc', `<small>Warung sebelah</small><div class="emo">${e}</div><b>${m}</b><div class="pt">${h}</div>`, 'left:60px;top:520px');
+  const ar = add(r, 'div', 'abs', '<div style="font-size:110px;color:#f26a21;font-weight:800">→</div>', 'left:500px;top:720px;opacity:0');
+  const b = add(r, 'div', 'kc', `<small>Warungmu</small><div class="emo">${e}</div><b>${m}</b><div class="pt r">${h}</div>`, 'left:580px;top:520px');
+  const q = add(r, 'div', 'abs', '<div style="font-size:150px;color:#e25a5a;font-weight:800">?</div>', 'left:960px;top:420px;opacity:0');
+  const nb = add(r, 'div', 'navb', sc.badge || 'IKUT TETANGGA?', 'top:1240px');
+  const t2 = wt(sc, 'ikut', sc.dur * .5);
+  return {
+    update(lt) {
+      pop(a, lt, 0, .4, 'rotate(-3deg)'); fade(ar, lt, t2 - .1, .2); pop(b, lt, t2, .4, 'rotate(2deg)'); pop(q, lt, t2 + .4, .3, 'rotate(8deg)');
+      pop(nb, lt, t2 + .2, .35, 'translateX(-50%)');
+    }, events: [[0, 'pop'], [t2, 'pop'], [t2 + .2, 'pop']]
+  };
+};
+// 3. bahan-bahan muncul satu-satu (sinkron dengan kata)
+function tiles(r, list) {
+  const pos = (i) => [60 + (i % 3) * 330, 480 + Math.floor(i / 3) * 360];
+  return list.map((x, i) => { const [l, t] = pos(i); return add(r, 'div', 'tile', `<div class="emo">${x[0]}</div><b>${x[1]}</b>`, `left:${l}px;top:${t}px`); });
+}
+const DEF_BAHAN = [['🍗', 'Ayam', 'ayam'], ['🍚', 'Nasi', 'nasi'], ['🌶️', 'Sambal', 'sambal'], ['🫗', 'Minyak', 'minyak'], ['🔥', 'Gas', 'gas'], ['📦', 'Kotak', 'kotak']];
+SCENES.hpp_bahan = (sc, r) => {
+  bg(r);
+  const L = sc.bahan || DEF_BAHAN;
+  const ts = tiles(r, L);
+  const at = L.map((x, i) => wt(sc, x[2] || x[1], .3 + i * .5));
+  return { update(lt) { ts.forEach((t, i) => pop(t, lt, at[i] - .05, .35, `rotate(${(i % 2 ? 2 : -2)}deg)`)); }, events: at.map(t => [t - .05, 'pop']) };
+};
+// 4. dicoret — nggak dihitung
+SCENES.hpp_coret = (sc, r) => {
+  bg(r);
+  const L = sc.bahan || DEF_BAHAN;
+  const ts = tiles(r, L);
+  ts.forEach((t, i) => t.style.transform = `rotate(${(i % 2 ? 2 : -2)}deg)`);
+  // coretan acak (deterministik)
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const paths = [];
+  for (let k = 0; k < 26; k++) {
+    let d = `M${60 + rnd() * 960} ${480 + rnd() * 700}`;
+    for (let q = 0; q < 4; q++) d += ` L${40 + rnd() * 1000} ${460 + rnd() * 740}`;
+    paths.push(`<path d="${d}" stroke="${k % 3 ? '#e25a5a' : '#8a93a6'}" stroke-width="${3 + rnd() * 3}" fill="none" stroke-linecap="round" opacity=".85" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`);
+  }
+  const svg = add(r, 'div', 'abs', `<svg width="1080" height="1920">${paths.join('')}</svg>`, 'left:0;top:0');
+  const ps = [...svg.querySelectorAll('path')];
+  const b = add(r, 'div', 'redb', sc.badge || 'NGGAK DIHITUNG', 'top:1330px');
+  const at = wt(sc, 'nggak', wt(sc, 'dihitung', sc.dur * .5));
+  return {
+    update(lt) {
+      ps.forEach((p, k) => p.style.strokeDashoffset = 1 - ease.out(cl((lt - .15 - k * .04) / .4)));
+      pop(b, lt, at, .35, 'translateX(-50%) rotate(-3deg)');
+    }, events: [[.15, 'whoosh'], [at, 'stamp']]
+  };
+};
+// komponen app
+function appHead(r, tab = 1) {
+  add(r, 'div', 'bga');
+  add(r, 'div', 'ahd', `<i>${HPP_LOGO(84)}</i><div><b>HPPtomatis</b><small>Kalkulator HPP &amp; Monitoring Margin Presisi Kuliner</small></div>`, 'top:290px');
+  add(r, 'div', 'tabs', ['Daftar Menu &amp; Untung', 'Hitung HPP Baru', 'Belanjaan &amp; Bahan Baku'].map((t, i) => `<div class="${i === tab ? 'on' : ''}">${t}</div>`).join(''), 'top:490px');
+}
+const DEF_RACIK = [['Ayam Potong (paha)', '1 pcs', '0%', 4500], ['Nasi Putih', '150 g', '0%', 1000], ['Sambal Bawang', '30 g', '5%', 800], ['Tepung Bumbu', '30 g', '5%', 400], ['Minyak Goreng', '20 ml', '0%', 400], ['Gas', '1 porsi', '0%', 300], ['Kotak Bungkus', '1 pcs', '0%', 200]];
+function calc(sc) {
+  const R = sc.racik || DEF_RACIK, hpp = R.reduce((a, x) => a + x[3], 0), m = sc.margin || 38, kom = sc.komisi || 20;
+  const off = Math.round(hpp / (1 - m / 100)), ojol = Math.round(off / (1 - kom / 100));
+  return { R, hpp, m, kom, off, ojol, untung: off - hpp };
+}
+// 5. langkah 1 — input bahan
+SCENES.hpp_app1 = (sc, r) => {
+  appHead(r);
+  const c = calc(sc);
+  const card = add(r, 'div', 'rc', `<h3>Racikan Bahan Baku</h3><div class="sb">${sc.menu || 'Ayam Geprek'} · per porsi</div><table><tr><th>BAHAN</th><th>TAKARAN</th><th>SUSUT</th><th>SUBTOTAL</th></tr>
+  ${c.R.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${rp(x[3]).replace('Rp', 'Rp ')}</td></tr>`).join('')}</table>`, 'top:620px');
+  const trs = [...card.querySelectorAll('tr')].slice(1);
+  const st = add(r, 'div', 'step', `<i>1</i>LANGKAH 1 · INPUT BAHAN`, 'top:1690px');
+  const step = Math.min(.35, (sc.dur - .8) / trs.length);
+  return {
+    update(lt) {
+      slide(card, lt, 0, 60, .35); pop(st, lt, .1, .35, 'translateX(-50%)');
+      trs.forEach((t, i) => { fade(t, lt, .4 + i * step, .15); t.className = (lt >= .4 + i * step && lt < .4 + (i + 1) * step) ? 'hl' : ''; });
+    }, events: [[.1, 'pop'], ...trs.map((_, i) => [.4 + i * step, 'tap'])]
+  };
+};
+// 6. langkah 3 — harga jual muncul
+SCENES.hpp_app2 = (sc, r) => {
+  appHead(r);
+  const c = calc(sc);
+  const hc = add(r, 'div', 'hcard', `<small>TOTAL MODAL PRODUKSI (HPP)</small><div class="v">Rp <span class="n">0</span></div><div class="s2">${sc.menu || 'Ayam Geprek'} · per porsi</div><div class="bar"><i style="width:0"></i></div>`, 'top:620px');
+  const cj = add(r, 'div', 'cj', `<b>4. Cek Harga Jual &amp; Untung Bersih</b><small>Target margin keuntungan: <span>${c.m}%</span></small>`, 'top:970px');
+  const o1 = add(r, 'div', 'oc on', `<div class="t">Offline / Dine-in<span>0% KOMISI</span></div><div class="v">${rp(c.off).replace('Rp', 'Rp ')}</div><div class="f">Harga jual aman<span>${c.m}%</span></div>`, 'left:44px;top:1160px');
+  const o2 = add(r, 'div', 'oc', `<div class="t">Online Food (Ojol)<span class="k">KOMISI ${c.kom}%</span></div><div class="v">${rp(c.ojol).replace('Rp', 'Rp ')}</div><div class="f">Penerimaan bersih<span>Sama dg Offline</span></div>`, 'left:552px;top:1160px');
+  const st = add(r, 'div', 'step', `<i>3</i>LANGKAH 3 · HARGA JUAL MUNCUL`, 'top:1690px');
+  const n = hc.querySelector('.n'), bar = hc.querySelector('.bar i');
+  const at = wt(sc, 'langsung', sc.dur * .45);
+  return {
+    update(lt) {
+      slide(hc, lt, 0, 60, .35);
+      const p = ease.out(cl((lt - .15) / .7)); n.textContent = Math.round(c.hpp * p).toLocaleString('id-ID'); bar.style.width = (78 * p) + '%';
+      slide(cj, lt, .4); pop(o1, lt, at, .4); pop(o2, lt, at + .2, .4); pop(st, lt, .2, .35, 'translateX(-50%)');
+    }, events: [[.2, 'pop'], [at, 'ding']]
+  };
+};
+// 7. untung tiap porsi
+SCENES.hpp_untung = (sc, r) => {
+  bg(r);
+  const c = calc(sc);
+  const ci = add(r, 'div', 'circ', `<div class="emo">${sc.emoji || '🍗'}</div>`, 'left:250px;top:330px');
+  const t1 = add(r, 'div', 'unt', `<div style="font-size:56px;font-weight:800;color:#13254a">${sc.atas || 'Untung tiap porsi'}</div>`, 'top:1050px');
+  const t2 = add(r, 'div', 'unt', `<div style="font-size:150px;font-weight:800;color:#16a34a;letter-spacing:-3px;line-height:1.1" class="v">Rp0</div>`, 'top:1120px');
+  const t3 = add(r, 'div', 'unt', `<div style="font-size:38px;font-weight:600;color:#4b5563">harga jual ${rp(c.off)} – HPP ${rp(c.hpp)}</div>`, 'top:1300px');
+  const pl = add(r, 'div', 'step', sc.pill || 'Nggak pakai kira-kira lagi', 'top:1420px;padding:20px 44px;font-size:42px');
+  const v = t2.querySelector('.v');
+  return {
+    update(lt) {
+      pop(ci, lt, 0, .4); slide(t1, lt, .2); fade(t2, lt, .3, .2);
+      v.textContent = rp(c.untung * ease.out(cl((lt - .3) / .8)));
+      slide(t3, lt, .7); pop(pl, lt, 1.0, .35, 'translateX(-50%)');
+    }, events: [[0, 'pop'], [1.1, 'ding']]
+  };
+};
+// 8. penutup
+SCENES.hpp_end = (sc, r) => {
+  add(r, 'div', 'endbg');
+  const c = add(r, 'div', 'ecard', `<div class="lg"><i>${HPP_LOGO(74)}</i>HPPtomatis</div><div class="s">Kalkulator HPP &amp; harga jual otomatis</div><div class="rp">${sc.harga || 'Rp89.000'}</div><div class="gp">${sc.pill || '3 langkah, harga jual langsung ketemu'}</div>`, 'top:560px');
+  const b = add(r, 'div', 'ebtn', 'LIHAT DETAIL', 'top:1320px');
+  const hd = add(r, 'div', 'abs', '<div class="emo" style="font-size:170px">👆</div>', 'left:640px;top:1400px;opacity:0');
+  const ar = add(r, 'div', 'abs', '<div style="font-size:84px;color:#f3f4f6;font-weight:800">↓</div>', 'left:516px;top:1500px');
+  return {
+    update(lt) {
+      document.querySelector('.lbl').style.display = 'none';
+      pop(c, lt, 0, .4); pop(b, lt, .3, .4);
+      if (lt > .8) b.style.transform = `scale(${1 + .035 * Math.sin((lt - .8) * 7)})`;
+      fade(hd, lt, .6, .2); hd.style.transform = `translate(${Math.sin(lt * 5) * 10}px,${Math.cos(lt * 5) * 10}px)`;
+      fade(ar, lt, .6); ar.style.transform = `translateY(${Math.sin(lt * 6) * 14}px)`;
+    }, events: [[.3, 'pop']]
+  };
+};
+// label tampil lagi di adegan lain
+const _seek = window.seek;
+window.seek = async t => { document.querySelector('.lbl').style.display = ''; return _seek(t); };
+</script></body></html>

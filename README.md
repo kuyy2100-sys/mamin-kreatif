@@ -4,33 +4,49 @@ Bank kreatif + mesin video grafis untuk iklan Meta (ABSENKLIK, HPPTOMATIS, BERES
 Video di folder `video/` diambil Meta lewat link raw GitHub, jadi repo ini publik.
 Jangan simpan data rahasia di sini.
 
+> **Pakai folder `template/` (v2, HTML + Playwright).** Folder `mesin/` adalah versi lama (cairo) — JANGAN dipakai lagi.
+
+## Aturan kreatif (wajib)
+- Tanpa wajah asli, full grafis. Tanpa logo pihak ketiga. UI aplikasi harus sesuai aplikasi asli.
+- **TANPA MUSIK**, cuma efek suara (sudah otomatis di `mix.py`). VO jauh lebih keras dari SFX.
+- Tiap produk punya template sendiri — **jangan** pakai template produk lain.
+- 1 kampanye TES = 2–3 iklan, angle sama, hook beda.
+
+## VO (ElevenLabs) — WAJIB model `eleven_v4`, 1 take (generations_count 1)
+Pakai tag ekspresi di naskah supaya nada tidak datar, mis. `[curious]`, `[confident]`, `[excited]`, `[warm]`, `[serious]`, `[playful]`, `[sighs]`, dan jeda `...`.
+- ABSENKLIK: Bagas – Deep & Relaxed `aJiaMo73BheNakP6EPev`
+- HPPTOMATIS: Maya – Warm Calm and Soft `U3dExJoUNcmTY5H6GMuG`
+- BERES STOCK: Pratama – Clear, Confident and Warm `q8qwd1jY2jS3AWOBeq25`
+Unduh mp3 dari `preview_url` (elevenlabsusercontent.com) → simpan sebagai `video/<tgl>_<PRODUK>_<angle>/vo.mp3`.
+Panjang VO ideal 22–35 detik. Kalimat terakhir selalu "Klik Lihat Detail sekarang."
+
 ## Alur 1 video
-1. Tulis naskah VO (±45 detik, hook di kalimat pertama).
-2. VO di ElevenLabs, model `eleven_multilingual_v2`, 1 take:
-   - ABSENKLIK: Bagas `aJiaMo73BheNakP6EPev`
-   - HPPTOMATIS: Maya `U3dExJoUNcmTY5H6GMuG`
-   - BERES STOCK: Pratama `q8qwd1jY2jS3AWOBeq25`
-   Unduh mp3 dari `full_res_url` / `preview_url` (domain elevenlabsusercontent.com).
-3. Cari jeda VO: `ffmpeg -i vo.mp3 -af silencedetect=noise=-32dB:d=0.25 -f null -`
-   lalu isi `video/<tanggal>_<produk>_<angle>/config.json` (lihat contoh HPP Ayam Geprek).
-4. `pip install --break-system-packages cairocffi`
-   `python3 mesin/render.py config.json visual.mp4` (cek frame: tambah argumen `3.5,12,25`)
-5. Tanpa musik (permintaan Mamin). Efek suara: `python3 mesin/sfx.py config.json fx.wav`
-6. `sh mesin/mix_sfx.sh visual.mp4 vo.mp3 fx.wav <folder>/<NAMA>.mp4`
-7. Commit + push ke `main`, lalu upload ke Meta:
-   `ads_creative_upload_media` upload_source=URL, media_url=
-   `https://raw.githubusercontent.com/kuyy2100-sys/mamin-kreatif/main/video/...mp4`
+1. Buat folder `video/<tgl>_<AK|BS|HPP>_<Angle>/`, taruh `vo.mp3`.
+2. Tulis `config.json` (contoh lengkap per produk di bawah). Tiap adegan punya `mulai` = kata pertama kalimatnya di VO
+   (boleh frasa "barang yang", atau daftar ["absen","ubsan"] kalau transkrip salah eja). Waktu diambil otomatis dari transkrip kata (faster-whisper).
+3. `sh template/buat.sh video/<folder> <Produk>_<Angle>_v1.mp4`
+   (cek still dulu kalau perlu: `node template/render.mjs video/<folder>/config.json /tmp/x.mp4 --frames 2,8,15`)
+4. Cek hasil (lihat beberapa frame), commit + push ke `main`, upload ke Meta:
+   `ads_creative_upload_media` upload_source=URL, media_url=`https://raw.githubusercontent.com/kuyy2100-sys/mamin-kreatif/main/video/<folder>/<file>.mp4`
 
-Aturan kreatif: tanpa wajah asli, full grafis, VO lebih keras dari musik,
-tanpa musik (cukup efek suara), tanpa logo pihak ketiga. 1 kampanye TES = 2-3 iklan dengan hook beda.
-Catatan: `mesin/render.py` v1 baru punya adegan untuk HPPtomatis.
+`buat.sh` otomatis: transkrip kata → render frame (Playwright/Chrome) → mix VO + SFX (gain statis, VO tidak pernah kepotong, ada jeda ±1 detik di akhir).
 
-## Template per produk (config.json → "produk" + urutan "adegan")
-Semua: hook → problem → solusi → (3 adegan aplikasi) → cta. Adegan generik pakai teks hook1-3 (hook3_t opsional), prob1-4, sol1-3, cta1-3, ikon.
-- HPPTOMATIS (voice Maya `U3dExJoUNcmTY5H6GMuG`): langkah [bahan, porsi, margin] → hasil [hpp, jual, "ojol?", ojol] → update [bahan naik, semua update].
-  Contoh: video/2026-12-13_HPP_Bakso/config.json. Ikon: mangkuk (default) / gelas.
-- ABSENKLIK (voice Bagas `aJiaMo73BheNakP6EPev`): ak_absen [klik Clock In, selfie+lokasi, riwayat] → ak_rekap [baris muncul, sorot telat] → ak_pdf [tekan cetak, PDF muncul].
-  Teks: nama_karyawan, jam_absen, jam_shift, gps_label, karyawan [[nama, jam, tepat?]], ak_cap1-5. Contoh: video/2026-12-13_AK_CekTelat/config.json. Ikon: jam.
-- BERES STOCK (voice Pratama `q8qwd1jY2jS3AWOBeq25`): bs_catat [pilih produk, isi qty, posting] → bs_stok [rumus muncul, stok update] → bs_alert [waspada, kritis].
-  Teks: produk_bs, stok_awal, qty_keluar, qty_masuk, katalog, n_total/aman/waspada/kritis, alert_list, bs_cap1-6. Contoh: video/2026-12-13_BS_SelisihStok/config.json. Ikon: kardus.
-Struktur naskah VO harus mengikuti urutan adegan itu supaya waktu tiap adegan bisa dipetakan (pakai mesin/waktu.py + silencedetect).
+## Template per produk (urutan adegan = urutan naskah)
+### ABSENKLIK — `"produk":"ak"` (gaya video K/S: hijau gelap grid, pill putih, takarir bawah)
+`ak_jam` (layar hitam, jam besar `jam`) → `ak_tangan` (judul + tangan pegang HP: `judul`, `sub`) → `ak_hp` (pill + HP beranda) →
+`ak_hp` dengan `"layar":"admin"` (tap tab Rekap Absen saat kata "rekap") → `ak_rekap` (PDF rekap, sorot kolom Clock In) →
+`ak_telat` (Riwayat Absen + cap TELAT saat kata "telat") → `ak_selfie` (kartu Absen & Selfie → Geofencing saat kata "lokasi") →
+`ak_mesin` (NGGAK PERLU MESIN ABSEN) → `ak_harga` (Rp95rb coret → Rp85rb sekali bayar) → `ak_end` (KLIK LIHAT DETAIL).
+Semua adegan opsional / bisa diulang; `pill` bisa diganti. Contoh: `video/2026-12-13_AK_CekTelat_v2/config.json`.
+### BERES STOCK — `"produk":"bs"` (gaya video E1/E2: abu terang, Laporan_Stok_Barang.xlsx, judul kuning-putih outline; lalu footage gudang blur + tangan HP)
+`bs_hook` (judul1→judul2 saat `kunci2`, tag DI RAK) → `bs_ketimpa` (formula bar ketimpa) → `bs_rumus` (STOK AKHIR = AWAL + MASUK − KELUAR, kolom terisi) →
+`bs_ratusan` (daftar ratusan barang bergulir) → `bs_selisih` (40 / -20 merah + ✕) → `bs_hp` (rekaman form asli di HP, "LANGSUNG UPDATE" saat kata "akhirnya") →
+`bs_dash` (dashboard LOW STOCK SKU, OTOMATIS DITANDAI) → `bs_harga` (kartu Rp79.000) → `bs_end` (kartu + tombol LIHAT DETAIL).
+Judul pakai `judul1`/`judul2`, `*kata*` = kuning, `|` = baris baru. Contoh: `video/2026-12-13_BS_SelisihStok_v2/config.json`.
+### HPPTOMATIS — `"produk":"hpp"` (gaya video H1: kertas grid krem, label HPPtomatis, takarir hitam kiri atas)
+`hpp_hero` (emoji dalam lingkaran + "Nggak harus" + badge saat `kunciBadge`) → `hpp_vs` (Warung sebelah vs Warungmu, IKUT TETANGGA?) →
+`hpp_bahan` (kotak bahan muncul pas katanya disebut: `bahan` [[emoji, label, kata]]) → `hpp_coret` (dicoret, NGGAK DIHITUNG) →
+`hpp_app1` (Racikan Bahan Baku, LANGKAH 1) → `hpp_app2` (HPP + harga Offline/Ojol, LANGKAH 3) → `hpp_untung` (untung tiap porsi) → `hpp_end` (Rp89.000 + LIHAT DETAIL).
+Angka dihitung dari `racik` [[bahan, takaran, susut, subtotal]], `margin` (38), `komisi` (20). Contoh: `video/2026-12-13_HPP_AyamGeprek_v4/config.json`.
+
+`teks` = takarir (string atau daftar potongan), `*kata*` = sorot warna.

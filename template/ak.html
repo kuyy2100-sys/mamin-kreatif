@@ -1,0 +1,262 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== ABSENKLIK — gaya video K / S (hijau gelap, pill putih, takarir bawah) ===== */
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 45%,#1a6b47 0%,#0f4d33 45%,#0a3524 100%)}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:64px 64px}
+.bgteal{position:absolute;inset:0;background:linear-gradient(180deg,#0f2f45 0%,#1d5a5a 45%,#3a8f72 100%)}
+#cap{left:60px;right:60px;top:1595px;text-align:center;font-weight:700;font-size:52px;line-height:1.5;color:#fff}
+#cap .cb{background:rgba(22,22,22,.82);padding:4px 16px;border-radius:10px}
+#cap .hl{color:#4ade80;font-weight:800}
+.blk #cap .cb{background:transparent}
+.pill{position:absolute;top:82px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1b6b45;font-weight:800;font-size:58px;letter-spacing:-.5px;padding:14px 46px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.head{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:112px;line-height:1.02;letter-spacing:-1px;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.sub{position:absolute;left:0;right:0;text-align:center;color:#86efac;font-weight:800;font-size:56px}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+/* app AbsenKlik (desain 390px) */
+.ak{font-family:PJS;color:#1f2937;background:#f4f6f8;height:860px;position:relative}
+.ak .hdr{margin:10px 10px 0;background:linear-gradient(90deg,#1f9a61,#25ad6c);border-radius:16px;padding:14px;color:#fff;display:flex;align-items:center;gap:10px}
+.ak .lg{width:24px;height:24px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.ak .hdr small{display:block;font-size:8.5px;opacity:.9;font-weight:500}
+.ak .hdr b{font-size:13.5px;font-weight:800}
+.ak .out{margin-left:auto;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.ak .row{display:flex;gap:10px;margin:12px 12px 0}
+.ak .c{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:10px}
+.ak .kp{flex:1;text-align:center;padding:12px 6px}
+.ak .ic{width:28px;height:28px;border-radius:50%;background:#e3f6ec;color:#1f9a61;display:inline-flex;align-items:center;justify-content:center}
+.ak .kp small{display:block;font-size:7.5px;color:#8b95a1;margin-top:6px}
+.ak .kp b{font-size:12.5px;font-weight:800}
+.ak .sh{margin:12px 12px 0;display:flex;align-items:center;gap:10px}
+.ak .sq{width:26px;height:26px;border-radius:7px;background:#e3f6ec;color:#1f9a61;display:flex;align-items:center;justify-content:center}
+.ak .sh small{display:block;font-size:7px;color:#8b95a1}
+.ak .sh b{font-size:9.5px;font-weight:800}
+.ak .absn{margin:12px 12px 0;padding:14px}
+.ak .tt{font-size:10.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.ak .bt{display:flex;gap:10px;margin-top:12px}
+.ak .bt div{flex:1;height:56px;border-radius:9px;color:#fff;font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ak .in{background:#1bb57a}.ak .ou{background:#ea4560}
+.ak .fn{font-size:6px;color:#9aa3ad;text-align:center;margin-top:10px}
+.ak .rw{margin:12px 12px 0;padding:14px}
+.ak .rw .t2{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700}
+.ak .rw .t2 span{color:#1f9a61;font-size:8px;font-weight:600}
+.ak .it{display:flex;align-items:center;gap:10px;border:1px solid #eef0f2;border-radius:10px;padding:9px 10px;margin-top:9px}
+.ak .it .ia{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:#e3f6ec;color:#1f9a61}
+.ak .it .ia.r{background:#fde8ec;color:#e5485f}
+.ak .it b{font-size:10px;font-weight:700;display:flex;align-items:center;gap:4px}
+.ak .it small{display:block;font-size:7.5px;color:#8b95a1}
+.ak .it .tm{margin-left:auto;font-size:10.5px;font-weight:800}
+.ak .nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #edf0f2;display:flex;justify-content:space-around;align-items:center}
+.ak .nav div{display:flex;flex-direction:column;align-items:center;font-size:7px;color:#9aa3ad;gap:3px}
+.ak .nav .on{color:#1f9a61;font-weight:700}
+.ak .nav .on:after{content:"";width:30px;height:2px;background:#1f9a61;border-radius:2px;margin-top:2px}
+.ak .tabs{display:flex;gap:7px;margin:12px 0 0 -22px;white-space:nowrap}
+.ak .tabs div{font-size:8.5px;font-weight:600;padding:7px 11px;border-radius:8px;background:#fff;border:1px solid #e6e9ec;color:#374151}
+.ak .tabs .on{background:#e3f6ec;color:#1f9a61;border-color:#bfe8d3}
+.ak .form{margin:14px 12px 0;padding:16px}
+.ak .form label{display:block;font-size:7.5px;color:#4b5563;margin:10px 0 4px}
+.ak .form .ip{border:1px solid #e3e6ea;border-radius:7px;padding:8px 9px;font-size:9px}
+.ak .btn{margin-top:14px;background:#1f9a61;color:#fff;font-size:9.5px;font-weight:700;border-radius:8px;height:32px;display:flex;align-items:center;justify-content:center;gap:6px}
+/* PDF rekap */
+.pdf{position:absolute;left:0;width:1080px;background:#fff;padding:90px 50px 60px;box-shadow:0 30px 80px rgba(0,0,0,.45);font-family:PJS;color:#222}
+.pdf h1{text-align:center;color:#1b8a55;font-size:46px;font-weight:800}
+.pdf .s1{text-align:center;font-size:26px;color:#444;margin-top:12px}
+.pdf .s2{text-align:center;font-size:27px;font-weight:700;margin-top:8px}
+.pdf hr{border:0;border-top:5px solid #1b8a55;margin:30px 0}
+.pdf table{width:100%;border-collapse:collapse;font-size:25px}
+.pdf th{background:#e6f5ec;font-weight:700;text-align:left;padding:14px 12px;border:1.5px solid #c9d6ce}
+.pdf td{padding:14px 12px;border:1.5px solid #d6dcd8}
+.pdf .ft{text-align:right;font-size:22px;color:#333;margin-top:34px;line-height:1.5}
+.hlbox{position:absolute;border:7px solid #f5c518;border-radius:16px;box-shadow:0 0 0 6px rgba(245,197,24,.25)}
+.telat{position:absolute;background:#e53950;color:#fff;font-weight:800;font-size:56px;padding:6px 26px;border-radius:12px;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(229,57,80,.4)}
+.big .ak{transform-origin:0 0}
+.dev{position:absolute;width:300px;height:370px;background:linear-gradient(180deg,#d9e0e8,#c4cdd8);border-radius:44px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.dev .lcd{position:absolute;left:34px;right:34px;top:34px;height:96px;background:#29333d;border-radius:16px;color:#5fe0b0;font-weight:800;font-size:60px;display:flex;align-items:center;justify-content:center;letter-spacing:2px}
+.rp1{position:absolute;left:0;right:0;text-align:center;color:#f4a3b3;font-weight:800;font-size:64px;text-decoration:line-through;text-decoration-thickness:6px}
+.rp2{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:200px;letter-spacing:-6px;line-height:1}
+.rp3{position:absolute;left:0;right:0;text-align:center;color:#86efac;font-weight:800;font-size:58px}
+.cta{position:absolute;left:50%;padding:30px 70px;border-radius:999px;background:#22c55e;color:#fff;font-weight:800;font-size:62px;white-space:nowrap;box-shadow:0 0 50px rgba(34,197,94,.75),0 0 0 6px rgba(34,197,94,.25)}
+.lgc{position:absolute;left:50%;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.map{position:relative;height:260px;border-radius:14px;overflow:hidden;background:#eef0ea;margin-top:14px}
+</style></head><body><div id="stage"></div><div id="cap"></div>
+<script src="common.js"></script>
+<script>
+// ---------- komponen app ----------
+const AK_LOGO = (s = 120) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect x="8" y="6" width="44" height="50" rx="10" fill="none" stroke="#1f9a61" stroke-width="5"/><circle cx="27" cy="25" r="7" fill="#1f9a61"/><path d="M15 46c1-8 6-12 12-12s9 2 11 6" fill="none" stroke="#1f9a61" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="46" r="11" fill="#fff"/><path d="M40 46l4 4 8-9" fill="none" stroke="#1f9a61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function akHdr() {
+  return `<div class="hdr"><div class="lg">${AK_LOGO(16)}</div><div><small>Selamat datang kembali,</small><b>Administrator</b></div><div class="out">${ico('logout', 13, '#fff', 2.4)}</div></div>`;
+}
+function akNav(on) {
+  const it = [['home', 'Home'], ['cal', 'Cuti'], ['clock', 'Lembur'], ['wallet', 'Slip'], ['shield', 'Admin']];
+  return `<div class="nav">${it.map(([i, n]) => `<div class="${n === on ? 'on' : ''}">${ico(i, 15, 'currentColor', 1.8)}${n}</div>`).join('')}</div>`;
+}
+function akRow(kind, tgl, jam, telat) {
+  return `<div class="it"><div class="ia ${kind === 'out' ? 'r' : ''}">${ico(kind === 'out' ? 'ur' : 'dl', 13, 'currentColor', 2.2)}</div><div><b>${kind === 'out' ? 'Clock Out' : 'Clock In'} ${ico('img', 10, '#1f9a61', 2)}</b><small>${tgl}</small></div><div class="tm">${jam}</div></div>`;
+}
+function akAbsenCard() {
+  return `<div class="tt">${ico('finger', 13, '#1f9a61', 2)} Absen &amp; Selfie</div><div class="bt"><div class="in">${ico('cam', 15, '#fff', 2)}Clock In</div><div class="ou">${ico('cam', 15, '#fff', 2)}Clock Out</div></div><div class="fn">*Sistem mewajibkan foto kamera langsung dan deteksi GPS aktif.</div>`;
+}
+function akHome() {
+  return `<div class="ak">${akHdr()}
+  <div class="row"><div class="c kp"><span class="ic">${ico('clock', 14, '#1f9a61')}</span><small>Waktu Saat Ini</small><b>08.20</b></div><div class="c kp"><span class="ic">${ico('cal', 14, '#1f9a61')}</span><small>Sisa Cuti</small><b>12 Hari</b></div></div>
+  <div class="c sh"><div class="sq">${ico('cal', 13, '#1f9a61')}</div><div><small>Jadwal Shift Hari Ini</small><b>Shift Pagi · 08.00 – 17.00</b></div></div>
+  <div class="c absn">${akAbsenCard()}</div>
+  <div class="c rw"><div class="t2">Riwayat Absen<span>Bulan Ini</span></div>${akRow('in', '13 Des 2026', '07:52:10')}${akRow('out', '12 Des 2026', '17:03:22')}</div>
+  ${akNav('Home')}</div>`;
+}
+function akAdmin() {
+  return `<div class="ak">${akHdr()}
+  <div class="tabs"><div>Persetujuan Cuti</div><div>Persetujuan Lembur</div><div class="tg">Update Gaji</div><div class="tr">Rekap Absen</div></div>
+  <div class="c form"><div class="tt">${ico('wallet', 13, '#1f9a61')} Update Gaji</div>
+  <label>Pilih Karyawan</label><div class="ip">Budi Santoso (10001)</div>
+  <label>Gaji Pokok (Rp)</label><div class="ip">4000000</div>
+  <div style="display:flex;gap:10px"><div style="flex:1"><label>Tunjangan (Rp)</label><div class="ip">1000000</div></div><div style="flex:1"><label>Potongan BPJS (Rp)</label><div class="ip">150000</div></div></div>
+  <div class="btn">${ico('save', 11, '#fff')} Simpan Perubahan</div></div>
+  ${akNav('Admin')}</div>`;
+}
+function phone(root, x, y, w, appHtml) {
+  const sw = w - 36, sc = sw / 390, ph = Math.round(844 * sc) + 36;
+  const p = add(root, 'div', 'phone', `<div class="cam"></div><div class="scr"><div class="app" style="transform:scale(${sc})">${appHtml}</div></div>`, `left:${x}px;top:${y}px;width:${w}px;height:${ph}px`);
+  return p;
+}
+function handPhone(root, x, y, appHtml) {
+  const hd = add(root, 'div', 'hand', `<div class="scr"><div class="app" style="transform:scale(${400 / 390})">${appHtml}</div></div><img class="png" src="aset/hand.png">`, `left:${x}px;top:${y}px`);
+  return hd;
+}
+const bg = r => add(r, 'div', 'bg');
+const pill = (r, t) => add(r, 'div', 'pill', t);
+
+// ---------- adegan ----------
+// 1. jam (layar hitam + jam besar + jam dinding)
+SCENES.ak_jam = (sc, r) => {
+  r.style.background = '#000';
+  const tm = add(r, 'div', 'head', sc.jam || '08.20', 'top:150px;font-size:300px;letter-spacing:-8px;text-shadow:none');
+  const ck = seqImg(r, 'clock', '', 'left:40px;top:640px;width:1000px;height:1000px');
+  return { update(lt) { pop(tm, lt, 0.05, .45); seqSet(ck, lt + 1, false); document.body.classList.add('blk'); }, events: [[0.05, 'pop']] };
+};
+// 2. judul besar + tangan memegang HP
+SCENES.ak_tangan = (sc, r) => {
+  add(r, 'div', 'bgteal');
+  const hd = add(r, 'div', 'head', sc.judul || 'CEK DARI RUMAH', 'top:120px;font-size:104px');
+  const sb = add(r, 'div', 'sub', sc.sub || 'begini caranya ↓', 'top:248px');
+  const hp = handPhone(r, 150, 470, akHome()); hp.style.transformOrigin='0 0';
+  return { update(lt) { document.body.classList.remove('blk'); pop(hd, lt, 0, .4); slide(sb, lt, .25); slide(hp, lt, .1, 260, .55, 'scale(1.27)'); }, events: [[0, 'pop']] };
+};
+// 3. pill + HP (beranda / admin)
+SCENES.ak_hp = (sc, r) => {
+  bg(r);
+  const pl = pill(r, sc.pill || 'BUKA ABSENKLIK');
+  const admin = sc.layar === 'admin';
+  const p = phone(r, 230, 250, 620, admin ? akAdmin() : akHome());
+  let cur = null, tr = null;
+  if (admin) {
+    tr = p.querySelector('.tr');
+    cur = add(r, 'div', 'abs', '<div class="emo" style="font-size:90px">👆</div>', 'left:800px;top:600px;opacity:0');
+  }
+  const tap = admin ? wt(sc, 'rekap', sc.dur * .55) : 0;
+  return {
+    update(lt) {
+      document.body.classList.remove('blk');
+      pop(pl, lt, 0, .35, 'translateX(-50%)'); slide(p, lt, .05, 140, .5);
+      if (admin) {
+        const m = ease.inout(cl((lt - (tap - .7)) / .6));
+        cur.style.opacity = cl((lt - (tap - .9)) / .2);
+        cur.style.left = (900 - 110 * m) + 'px'; cur.style.top = (760 - 300 * m) + 'px';
+        const press = lt > tap && lt < tap + .18;
+        cur.style.transform = press ? 'scale(.88)' : 'scale(1)';
+        tr.classList.toggle('on', lt >= tap);
+        p.querySelector('.tg').classList.toggle('on', lt < tap);
+      }
+    }, events: admin ? [[0, 'pop'], [tap, 'tap']] : [[0, 'pop']]
+  };
+};
+// 4. PDF rekap langsung jadi
+SCENES.ak_rekap = (sc, r) => {
+  bg(r);
+  const pl = pill(r, sc.pill || '2. REKAP LANGSUNG JADI');
+  const rows = sc.rows || [['10001', 'Budi Santoso', '10x', '10x', '1x', '0 hari'], ['10002', 'Siti Rahma', '10x', '9x', '0x', '0 hari'], ['10003', 'Andi Pratama', '9x', '9x', '2x', '1 hari'], ['10004', 'Dewi Lestari', '10x', '10x', '0x', '0 hari'], ['10005', 'Rizky Maulana', '8x', '8x', '0x', '2 hari']];
+  const pdf = add(r, 'div', 'pdf', `<h1>ABSENKLIK</h1><div class="s1">Laporan Rekapitulasi Absensi Karyawan</div><div class="s2">Periode: 01 Des 2026 s/d 13 Des 2026</div><hr>
+  <table><tr><th style="width:12%">NIP</th><th>Nama Karyawan</th><th style="width:13%">Clock In</th><th style="width:14%">Clock Out</th><th style="width:12%">Lembur</th><th style="width:12%">Cuti</th></tr>
+  ${rows.map(x => `<tr>${x.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table>
+  <div class="ft">Dicetak secara otomatis pada sistem.<br>13 Des 2026, 08.21 WIB</div>`, 'top:330px');
+  const trs = [...pdf.querySelectorAll('tr')].slice(1);
+  const box = add(r, 'div', 'hlbox', null, 'left:626px;top:690px;width:150px;height:440px;opacity:0');
+  return {
+    update(lt) {
+      pop(pl, lt, 0, .35, 'translateX(-50%)'); slide(pdf, lt, .05, 160, .5);
+      trs.forEach((t, i) => fade(t, lt, .35 + i * .12, .2));
+      const tb = pdf.querySelector('table').getBoundingClientRect();
+      const th = pdf.querySelectorAll('th')[2].getBoundingClientRect();
+      box.style.left = (th.left - 10) + 'px'; box.style.top = (th.top - 10) + 'px';
+      box.style.width = (th.width + 20) + 'px'; box.style.height = (tb.bottom - th.top + 20) + 'px';
+      pop(box, lt, Math.min(1.2, sc.dur * .5), .35);
+    }, events: [[0, 'pop'], [Math.min(1.2, sc.dur * .5), 'pop']]
+  };
+};
+// 5. riwayat absen + cap TELAT
+SCENES.ak_telat = (sc, r) => {
+  bg(r);
+  const pl = pill(r, sc.pill || '2. JAM MASUK KELIHATAN');
+  const card = add(r, 'div', 'card big', `<div class="ak" style="height:auto;background:#fff;border-radius:34px;padding-bottom:10px;width:390px;transform:scale(2.45)"><div class="rw" style="margin:0;padding:14px"><div class="t2">Riwayat Absen<span>Bulan Ini</span></div>
+  ${akRow('in', '13 Des 2026', '07:52:10')}${akRow('in', '13 Des 2026', sc.jamTelat || '08:21:37')}${akRow('out', '12 Des 2026', '17:03:22')}${akRow('in', '12 Des 2026', '07:48:05')}</div></div>`, 'left:62px;top:560px;width:956px;height:640px;overflow:hidden');
+  const st = add(r, 'div', 'telat', 'TELAT', 'left:530px;top:790px;opacity:0');
+  const at = wt(sc, 'telat', wt(sc, 'kelat', sc.dur * .3));
+  return { update(lt) { pop(pl, lt, 0, .35, 'translateX(-50%)'); slide(card, lt, .05, 160, .5); pop(st, lt, at, .3, 'rotate(-8deg)'); }, events: [[0, 'pop'], [at, 'stamp']] };
+};
+// 6. wajib selfie + GPS (kartu absen lalu geofencing)
+SCENES.ak_selfie = (sc, r) => {
+  bg(r);
+  const pl = pill(r, sc.pill || '3. WAJIB SELFIE + GPS');
+  const c1 = add(r, 'div', 'card', `<div class="ak" style="height:auto;background:#fff;width:390px;padding:16px;transform:scale(2.3);transform-origin:0 0">${akAbsenCard()}</div>`, 'left:80px;top:720px;width:920px;height:330px;overflow:hidden');
+  const map = `<svg width="100%" height="100%" viewBox="0 0 340 260"><rect width="340" height="260" fill="#eef0ea"/><g stroke="#fff" stroke-width="9" fill="none"><path d="M-10 70 L360 40"/><path d="M60 -10 L110 280"/><path d="M-10 190 L360 170"/><path d="M230 -10 L250 280"/><path d="M150 100 C200 130 260 120 360 130"/></g><g stroke="#dfe3db" stroke-width="3" fill="none"><path d="M0 120 L340 105"/><path d="M170 0 L180 260"/><path d="M290 0 L300 260"/></g><path d="M0 230 C80 210 120 250 200 225 S300 240 340 220" stroke="#a9cfe8" stroke-width="10" fill="none"/><circle cx="175" cy="128" r="58" fill="rgba(34,181,115,.18)" stroke="#1f9a61" stroke-width="3"/><path d="M175 128s-16-15-16-27a16 16 0 0 1 32 0c0 12-16 27-16 27z" fill="#e5485f" transform="translate(0,-6)"/><circle cx="175" cy="94" r="5.5" fill="#fff"/></svg>`;
+  const c2 = add(r, 'div', 'card', `<div class="ak" style="height:auto;background:#fff;width:390px;padding:16px;transform:scale(2.3);transform-origin:0 0">
+   <div class="tt">${ico('pin', 13, '#1f9a61')} Geofencing (Batasan Lokasi)</div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;border:1px solid #eef0f2;border-radius:9px;padding:9px 10px"><div><b style="font-size:9.5px">Status Pembatasan</b><small style="display:block;font-size:7px;color:#8b95a1">Karyawan wajib absen di kantor</small></div><div style="width:30px;height:17px;border-radius:9px;background:#1f9a61;position:relative"><div style="position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff"></div></div></div>
+   <div style="display:flex;gap:6px;margin-top:10px"><div style="flex:1;border:1px solid #e3e6ea;border-radius:7px;padding:7px 9px;font-size:8px;color:#9aa3ad">Cari gedung/alamat kantor...</div><div style="background:#e3f6ec;color:#1f9a61;font-size:8px;font-weight:700;border-radius:7px;padding:7px 10px">Cari</div></div>
+   <div style="font-size:6px;color:#9aa3ad;margin-top:6px">*Pindahkan Pin Merah untuk set titik koordinat.</div>
+   <div class="map">${map}</div></div>`, 'left:80px;top:470px;width:920px;height:1050px;overflow:hidden;opacity:0');
+  const sw = wt(sc, 'lokasi', sc.dur * .55) - .25;
+  return {
+    update(lt) {
+      pop(pl, lt, 0, .35, 'translateX(-50%)');
+      slide(c1, lt, .05, 160, .5); if (lt >= sw) c1.style.opacity = 1 - cl((lt - sw) / .2);
+      if (lt >= sw) slidex(c2, lt, sw, 500, .4); else c2.style.opacity = 0;
+    }, events: [[0, 'pop'], [sw, 'whoosh']]
+  };
+};
+// 7. nggak perlu mesin absen
+SCENES.ak_mesin = (sc, r) => {
+  bg(r);
+  const hd = add(r, 'div', 'head', sc.judul || 'NGGAK PERLU<br>MESIN ABSEN', 'top:150px;font-size:110px');
+  const dv = add(r, 'div', 'dev', `<div class="lcd">08:00</div><svg style="position:absolute;left:35px;top:140px" width="230" height="230" viewBox="0 0 24 24" fill="none" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round">${IC.finger}</svg>`, 'left:390px;top:720px');
+  const x = add(r, 'div', 'abs', `<div style="width:170px;height:170px;border-radius:50%;background:#e53950;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35)">${ico('x', 110, '#fff', 3)}</div>`, 'left:620px;top:980px;opacity:0');
+  const at = wt(sc, 'cukup', sc.dur * .55);
+  return { update(lt) { pop(hd, lt, 0, .4); slide(dv, lt, .15, 120, .5); pop(x, lt, at - .1, .3); }, events: [[0, 'pop'], [at - .1, 'stamp']] };
+};
+// 8. harga
+SCENES.ak_harga = (sc, r) => {
+  bg(r);
+  const p = phone(r, 395, 170, 290, akHome());
+  const a = add(r, 'div', 'rp1', sc.coret || 'Rp95rb', 'top:830px');
+  const b = add(r, 'div', 'rp2', sc.harga || 'Rp85rb', 'top:920px');
+  const c = add(r, 'div', 'rp3', sc.ket || 'sekali bayar', 'top:1140px');
+  return { update(lt) { slide(p, lt, 0, 100, .45); fade(a, lt, .2); pop(b, lt, .35, .45); slide(c, lt, .6); }, events: [[.35, 'ding']] };
+};
+// 9. penutup
+SCENES.ak_end = (sc, r) => {
+  bg(r);
+  const lg = add(r, 'div', 'lgc', AK_LOGO(130), 'top:430px');
+  const t = add(r, 'div', 'head', 'AbsenKlik', 'top:690px;font-size:140px;letter-spacing:-3px');
+  const s = add(r, 'div', 'sub', sc.sub || 'Absen selfie + GPS • Rekap PDF', 'top:860px;font-size:54px;color:#6ee7a8;font-weight:700');
+  const b = add(r, 'div', 'cta', 'KLIK LIHAT DETAIL', 'top:1010px');
+  const ar = add(r, 'div', 'head', '↓', 'top:1240px;font-size:110px');
+  return {
+    update(lt) {
+      pop(lg, lt, 0, .4); slide(t, lt, .15); slide(s, lt, .3);
+      pop(b, lt, .45, .4, 'translateX(-50%)');
+      const pulse = lt > .9 ? 1 + .035 * Math.sin((lt - .9) * 7) : 1;
+      if (lt > .85) b.style.transform = `translateX(-50%) scale(${pulse})`;
+      fade(ar, lt, .7); ar.style.transform = `translateY(${Math.sin(lt * 6) * 16}px)`;
+    }, events: [[.45, 'pop']]
+  };
+};
+</script></body></html>

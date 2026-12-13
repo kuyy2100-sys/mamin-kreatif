@@ -1,0 +1,11 @@
+{"produk":"bs","vo":"vo.mp3","words":"vo_words.json","adegan":[
+{"tipe":"bs_hook","catatan":20,"rak":12,"teks":["Di catatan stoknya 20...","di rak cuma 12."]},
+{"tipe":"bs_ketimpa","mulai":"kok","teks":["Kok bisa?","Biasanya gara-gara rumusnya ketimpa."]},
+{"tipe":"bs_rumus","mulai":"padahal","teks":["Padahal rumusnya simpel:","stok akhir sama dengan stok awal, tambah masuk, kurang keluar."]},
+{"tipe":"bs_ratusan","mulai":"tapi","teks":"Tapi kalau barangnya udah ratusan..."},
+{"tipe":"bs_selisih","mulai":"salah ketik","teks":"Salah ketik satu angka, stoknya selisih dan nggak ketahuan."},
+{"tipe":"bs_hp","mulai":"pake","teks":["Pakai BeresStock, kamu cukup isi barang masuk dan barang keluar,","stok akhirnya langsung ke-update."]},
+{"tipe":"bs_dash","mulai":"barang yang","teks":"Barang yang mau habis otomatis ditandai."},
+{"tipe":"bs_harga","mulai":"cuma","teks":"Rp79.000, sekali bayar."},
+{"tipe":"bs_end","mulai":"klik","teks":"Klik Lihat Detail sekarang."}
+]}

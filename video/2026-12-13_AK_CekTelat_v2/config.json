@@ -1,0 +1,12 @@
+{"produk":"ak","vo":"vo.mp3","words":"vo_words.json","adegan":[
+{"tipe":"ak_jam","jam":"08.20","teks":"Udah jam delapan lewat dua puluh..."},
+{"tipe":"ak_tangan","mulai":"siapa","judul":"SIAPA YANG TELAT?","sub":"cek dari HP ↓","teks":"Siapa aja yang *telat* hari ini?"},
+{"tipe":"ak_hp","mulai":"buka","pill":"BUKA ABSENKLIK","teks":"Buka *AbsenKlik* di HP."},
+{"tipe":"ak_hp","mulai":"masuk","layar":"admin","pill":"1. ADMIN → REKAP ABSEN","teks":"Masuk Admin, pilih *Rekap Absen*."},
+{"tipe":"ak_rekap","mulai":"jam","pill":"2. REKAP LANGSUNG JADI","teks":"Jam masuk tiap karyawan langsung kelihatan,"},
+{"tipe":"ak_telat","mulai":"yang","pill":"2. JAM MASUK KELIHATAN","teks":"yang *telat* ketahuan."},
+{"tipe":"ak_selfie","mulai":["absen","ubsan"],"pill":"3. WAJIB SELFIE + GPS","teks":"Absennya wajib *selfie* dan cuma bisa di lokasi kerja."},
+{"tipe":"ak_mesin","mulai":["nggak","gak"],"teks":"Nggak perlu mesin absen, cukup HP."},
+{"tipe":"ak_harga","mulai":"cuma","teks":"Cuma *85 ribu*, sekali bayar."},
+{"tipe":"ak_end","mulai":"klik","teks":"Klik *Lihat Detail* sekarang."}
+]}

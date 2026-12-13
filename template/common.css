@@ -1,0 +1,25 @@
+@font-face{font-family:PJS;font-weight:500;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2)}
+@font-face{font-family:PJS;font-weight:600;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2)}
+@font-face{font-family:PJS;font-weight:700;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2)}
+@font-face{font-family:PJS;font-weight:800;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:MONT;font-weight:100 900;src:url(fonts/Montserrat.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:PJS,'Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.cx{position:absolute;left:50%;transform:translateX(-50%)}
+.seq{position:absolute;display:block}
+#cap{position:absolute;z-index:50;pointer-events:none}
+#cap .cb{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.emo{font-family:'Noto Color Emoji';line-height:1}
+/* tangan memegang HP: gambar 1080x1150, layar di (86,13) ukuran 404x882 */
+.hand{position:absolute;width:1080px;height:1150px}
+.hand .scr{position:absolute;left:88px;top:15px;width:400px;height:878px;border-radius:44px;overflow:hidden;background:#fff}
+.hand .png{position:absolute;inset:0;width:1080px;height:1150px}
+/* mockup HP */
+.phone{position:absolute;background:#16181b;border-radius:72px;padding:18px;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 3px #2c2f33}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#f6f7f9}
+.phone .cam{position:absolute;top:9px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#0b0c0e;z-index:3}
+.app{position:absolute;left:0;top:0;width:390px;transform-origin:0 0}

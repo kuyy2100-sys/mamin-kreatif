@@ -1,0 +1,206 @@
+{
+ "total": 24.2,
+ "delay": 0.15,
+ "events": [
+  [
+   0.05,
+   "pop"
+  ],
+  [
+   2.27,
+   "whoosh"
+  ],
+  [
+   2.27,
+   "pop"
+  ],
+  [
+   4.21,
+   "whoosh"
+  ],
+  [
+   4.21,
+   "pop"
+  ],
+  [
+   5.87,
+   "whoosh"
+  ],
+  [
+   5.87,
+   "pop"
+  ],
+  [
+   7.430000000000001,
+   "tap"
+  ],
+  [
+   8.31,
+   "whoosh"
+  ],
+  [
+   8.31,
+   "pop"
+  ],
+  [
+   9.51,
+   "pop"
+  ],
+  [
+   10.850000000000001,
+   "whoosh"
+  ],
+  [
+   10.850000000000001,
+   "pop"
+  ],
+  [
+   11.09,
+   "stamp"
+  ],
+  [
+   12.55,
+   "whoosh"
+  ],
+  [
+   12.55,
+   "pop"
+  ],
+  [
+   14.8,
+   "whoosh"
+  ],
+  [
+   16.009999999999998,
+   "whoosh"
+  ],
+  [
+   16.009999999999998,
+   "pop"
+  ],
+  [
+   17.609999999999996,
+   "stamp"
+  ],
+  [
+   18.749999999999996,
+   "whoosh"
+  ],
+  [
+   19.099999999999998,
+   "ding"
+  ],
+  [
+   21.549999999999997,
+   "whoosh"
+  ],
+  [
+   21.999999999999996,
+   "pop"
+  ]
+ ],
+ "scenes": [
+  {
+   "tipe": "ak_jam",
+   "start": 0,
+   "end": 2.27
+  },
+  {
+   "tipe": "ak_tangan",
+   "start": 2.27,
+   "end": 4.21
+  },
+  {
+   "tipe": "ak_hp",
+   "start": 4.21,
+   "end": 5.87
+  },
+  {
+   "tipe": "ak_hp",
+   "start": 5.87,
+   "end": 8.31
+  },
+  {
+   "tipe": "ak_rekap",
+   "start": 8.31,
+   "end": 10.850000000000001
+  },
+  {
+   "tipe": "ak_telat",
+   "start": 10.850000000000001,
+   "end": 12.55
+  },
+  {
+   "tipe": "ak_selfie",
+   "start": 12.55,
+   "end": 16.009999999999998
+  },
+  {
+   "tipe": "ak_mesin",
+   "start": 16.009999999999998,
+   "end": 18.749999999999996
+  },
+  {
+   "tipe": "ak_harga",
+   "start": 18.749999999999996,
+   "end": 21.549999999999997
+  },
+  {
+   "tipe": "ak_end",
+   "start": 21.549999999999997,
+   "end": 24.2
+  }
+ ],
+ "captions": [
+  {
+   "text": "Udah jam delapan lewat dua puluh...",
+   "start": 0,
+   "end": 2.27
+  },
+  {
+   "text": "Siapa aja yang *telat* hari ini?",
+   "start": 2.27,
+   "end": 4.21
+  },
+  {
+   "text": "Buka *AbsenKlik* di HP.",
+   "start": 4.21,
+   "end": 5.87
+  },
+  {
+   "text": "Masuk Admin, pilih *Rekap Absen*.",
+   "start": 5.87,
+   "end": 8.31
+  },
+  {
+   "text": "Jam masuk tiap karyawan langsung kelihatan,",
+   "start": 8.31,
+   "end": 10.850000000000001
+  },
+  {
+   "text": "yang *telat* ketahuan.",
+   "start": 10.850000000000001,
+   "end": 12.55
+  },
+  {
+   "text": "Absennya wajib *selfie* dan cuma bisa di lokasi kerja.",
+   "start": 12.55,
+   "end": 16.009999999999998
+  },
+  {
+   "text": "Nggak perlu mesin absen, cukup HP.",
+   "start": 16.009999999999998,
+   "end": 18.749999999999996
+  },
+  {
+   "text": "Cuma *85 ribu*, sekali bayar.",
+   "start": 18.749999999999996,
+   "end": 21.549999999999997
+  },
+  {
+   "text": "Klik *Lihat Detail* sekarang.",
+   "start": 21.549999999999997,
+   "end": 24.2
+  }
+ ]
+}

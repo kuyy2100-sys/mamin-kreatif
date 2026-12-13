@@ -1,0 +1,240 @@
+{
+ "total": 30.233333333333334,
+ "delay": 0.15,
+ "events": [
+  [
+   0,
+   "pop"
+  ],
+  [
+   2.19,
+   "stamp"
+  ],
+  [
+   3.65,
+   "whoosh"
+  ],
+  [
+   3.65,
+   "pop"
+  ],
+  [
+   4.79,
+   "pop"
+  ],
+  [
+   6.03,
+   "stamp"
+  ],
+  [
+   6.75,
+   "whoosh"
+  ],
+  [
+   6.75,
+   "pop"
+  ],
+  [
+   8.610000000000001,
+   "pop"
+  ],
+  [
+   8.91,
+   "tap"
+  ],
+  [
+   9.558000000000002,
+   "tap"
+  ],
+  [
+   10.206000000000001,
+   "tap"
+  ],
+  [
+   10.854000000000001,
+   "tap"
+  ],
+  [
+   11.502000000000002,
+   "tap"
+  ],
+  [
+   12.250000000000002,
+   "whoosh"
+  ],
+  [
+   12.350000000000001,
+   "pop"
+  ],
+  [
+   14.39,
+   "whoosh"
+  ],
+  [
+   14.39,
+   "pop"
+  ],
+  [
+   14.99,
+   "tap"
+  ],
+  [
+   16.17,
+   "stamp"
+  ],
+  [
+   17.849999999999998,
+   "whoosh"
+  ],
+  [
+   18.099999999999998,
+   "pop"
+  ],
+  [
+   21.15,
+   "ding"
+  ],
+  [
+   22.849999999999998,
+   "whoosh"
+  ],
+  [
+   23.15,
+   "pop"
+  ],
+  [
+   23.45,
+   "ding"
+  ],
+  [
+   25.109999999999996,
+   "whoosh"
+  ],
+  [
+   25.209999999999997,
+   "ding"
+  ],
+  [
+   27.689999999999998,
+   "whoosh"
+  ],
+  [
+   27.839999999999996,
+   "pop"
+  ]
+ ],
+ "scenes": [
+  {
+   "tipe": "bs_hook",
+   "start": 0,
+   "end": 3.65
+  },
+  {
+   "tipe": "bs_ketimpa",
+   "start": 3.65,
+   "end": 6.75
+  },
+  {
+   "tipe": "bs_rumus",
+   "start": 6.75,
+   "end": 12.250000000000002
+  },
+  {
+   "tipe": "bs_ratusan",
+   "start": 12.250000000000002,
+   "end": 14.39
+  },
+  {
+   "tipe": "bs_selisih",
+   "start": 14.39,
+   "end": 17.849999999999998
+  },
+  {
+   "tipe": "bs_hp",
+   "start": 17.849999999999998,
+   "end": 22.849999999999998
+  },
+  {
+   "tipe": "bs_dash",
+   "start": 22.849999999999998,
+   "end": 25.109999999999996
+  },
+  {
+   "tipe": "bs_harga",
+   "start": 25.109999999999996,
+   "end": 27.689999999999998
+  },
+  {
+   "tipe": "bs_end",
+   "start": 27.689999999999998,
+   "end": 30.233333333333334
+  }
+ ],
+ "captions": [
+  {
+   "text": "Di catatan stoknya 20...",
+   "start": 0,
+   "end": 2.14
+  },
+  {
+   "text": "di rak cuma 12.",
+   "start": 2.14,
+   "end": 3.65
+  },
+  {
+   "text": "Kok bisa?",
+   "start": 3.65,
+   "end": 4.74
+  },
+  {
+   "text": "Biasanya gara-gara rumusnya ketimpa.",
+   "start": 4.74,
+   "end": 6.75
+  },
+  {
+   "text": "Padahal rumusnya simpel:",
+   "start": 6.75,
+   "end": 8.56
+  },
+  {
+   "text": "stok akhir sama dengan stok awal, tambah masuk, kurang keluar.",
+   "start": 8.56,
+   "end": 12.250000000000002
+  },
+  {
+   "text": "Tapi kalau barangnya udah ratusan...",
+   "start": 12.250000000000002,
+   "end": 14.39
+  },
+  {
+   "text": "Salah ketik satu angka, stoknya selisih dan nggak ketahuan.",
+   "start": 14.39,
+   "end": 17.849999999999998
+  },
+  {
+   "text": "Pakai BeresStock, kamu cukup isi barang masuk dan barang keluar,",
+   "start": 17.849999999999998,
+   "end": 21.159999999999997
+  },
+  {
+   "text": "stok akhirnya langsung ke-update.",
+   "start": 21.159999999999997,
+   "end": 22.849999999999998
+  },
+  {
+   "text": "Barang yang mau habis otomatis ditandai.",
+   "start": 22.849999999999998,
+   "end": 25.109999999999996
+  },
+  {
+   "text": "Rp79.000, sekali bayar.",
+   "start": 25.109999999999996,
+   "end": 27.689999999999998
+  },
+  {
+   "text": "Klik Lihat Detail sekarang.",
+   "start": 27.689999999999998,
+   "end": 30.233333333333334
+  }
+ ]
+}

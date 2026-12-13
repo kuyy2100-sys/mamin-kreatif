@@ -1,0 +1,222 @@
+{
+ "total": 30.6,
+ "delay": 0.15,
+ "events": [
+  [
+   0,
+   "pop"
+  ],
+  [
+   3.71,
+   "stamp"
+  ],
+  [
+   4.73,
+   "whoosh"
+  ],
+  [
+   4.73,
+   "pop"
+  ],
+  [
+   6.83,
+   "pop"
+  ],
+  [
+   7.03,
+   "pop"
+  ],
+  [
+   8.13,
+   "whoosh"
+  ],
+  [
+   9.16,
+   "pop"
+  ],
+  [
+   10.1,
+   "pop"
+  ],
+  [
+   10.920000000000002,
+   "pop"
+  ],
+  [
+   11.68,
+   "pop"
+  ],
+  [
+   12.34,
+   "pop"
+  ],
+  [
+   13.34,
+   "pop"
+  ],
+  [
+   15.07,
+   "whoosh"
+  ],
+  [
+   15.22,
+   "whoosh"
+  ],
+  [
+   16.59,
+   "stamp"
+  ],
+  [
+   18.609999999999996,
+   "whoosh"
+  ],
+  [
+   18.709999999999997,
+   "pop"
+  ],
+  [
+   19.009999999999994,
+   "tap"
+  ],
+  [
+   19.359999999999996,
+   "tap"
+  ],
+  [
+   19.709999999999997,
+   "tap"
+  ],
+  [
+   20.059999999999995,
+   "tap"
+  ],
+  [
+   20.409999999999997,
+   "tap"
+  ],
+  [
+   20.759999999999994,
+   "tap"
+  ],
+  [
+   21.109999999999996,
+   "tap"
+  ],
+  [
+   22.189999999999998,
+   "whoosh"
+  ],
+  [
+   22.389999999999997,
+   "pop"
+  ],
+  [
+   23.369999999999997,
+   "ding"
+  ],
+  [
+   24.65,
+   "whoosh"
+  ],
+  [
+   24.65,
+   "pop"
+  ],
+  [
+   25.75,
+   "ding"
+  ],
+  [
+   27.97,
+   "whoosh"
+  ],
+  [
+   28.27,
+   "pop"
+  ]
+ ],
+ "scenes": [
+  {
+   "tipe": "hpp_hero",
+   "start": 0,
+   "end": 4.73
+  },
+  {
+   "tipe": "hpp_vs",
+   "start": 4.73,
+   "end": 8.13
+  },
+  {
+   "tipe": "hpp_bahan",
+   "start": 8.13,
+   "end": 15.07
+  },
+  {
+   "tipe": "hpp_coret",
+   "start": 15.07,
+   "end": 18.609999999999996
+  },
+  {
+   "tipe": "hpp_app1",
+   "start": 18.609999999999996,
+   "end": 22.189999999999998
+  },
+  {
+   "tipe": "hpp_app2",
+   "start": 22.189999999999998,
+   "end": 24.65
+  },
+  {
+   "tipe": "hpp_untung",
+   "start": 24.65,
+   "end": 27.97
+  },
+  {
+   "tipe": "hpp_end",
+   "start": 27.97,
+   "end": 30.6
+  }
+ ],
+ "captions": [
+  {
+   "text": "Nentuin harga jual ayam geprek itu sebenarnya nggak harus seribet ini!",
+   "start": 0,
+   "end": 4.73
+  },
+  {
+   "text": "Sebelah jual 12 ribu, ikut 12 ribu.",
+   "start": 4.73,
+   "end": 8.13
+  },
+  {
+   "text": "Padahal ada ayam, nasi, sambal, minyak, gas... sampai kotak buat bungkus.",
+   "start": 8.13,
+   "end": 15.07
+  },
+  {
+   "text": "Ujung-ujungnya nggak dihitung sama sekali.",
+   "start": 15.07,
+   "end": 18.609999999999996
+  },
+  {
+   "text": "Di HPPtomatis, masukin bahan dan harga belinya.",
+   "start": 18.609999999999996,
+   "end": 22.189999999999998
+  },
+  {
+   "text": "Harga jual idealnya langsung muncul.",
+   "start": 22.189999999999998,
+   "end": 24.65
+  },
+  {
+   "text": "Jadi tahu tiap porsi yang kejual, untungnya berapa.",
+   "start": 24.65,
+   "end": 27.97
+  },
+  {
+   "text": "Klik Lihat Detail sekarang.",
+   "start": 27.97,
+   "end": 30.6
+  }
+ ]
+}

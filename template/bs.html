@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== BERESSTOCK — gaya video E1/E2 (abu terang + spreadsheet + teks kuning outline; footage gudang blur + HP) ===== */
+.bg{position:absolute;inset:0;background:#f3f4f7}
+#cap{left:70px;right:70px;top:150px;text-align:center;font-weight:500;font-size:36px;line-height:1.42;color:#fff}
+#cap .cb{background:rgba(44,44,46,.92);padding:2px 12px}
+#cap .hl{color:#ffd93b;font-weight:700}
+.ttl{position:absolute;left:0;right:0;text-align:center;font-family:MONT;font-weight:900;font-size:112px;line-height:.98;letter-spacing:-1px}
+.ol{-webkit-text-stroke:18px #111;paint-order:stroke fill;text-shadow:0 6px 0 #111}
+.ol.y{color:#ffd93b}.ol.w{color:#fff}
+.win{position:absolute;left:24px;width:1032px;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.14);overflow:hidden}
+.win .bar{height:58px;background:#eef0f4;display:flex;align-items:center;gap:14px;padding:0 22px;font-size:26px;color:#444;font-weight:500}
+.win .bar i{width:22px;height:22px;border-radius:5px;background:#2f6bff;display:block}
+.win h2{text-align:center;font-size:42px;font-weight:800;color:#111;margin:26px 0 22px}
+.fx{margin:0 26px 18px;border:2px solid #e3e6eb;border-radius:10px;height:62px;display:flex;align-items:center;font-size:30px;color:#333}
+.fx b{width:80px;text-align:center;color:#2f6bff;font-style:italic;border-right:2px solid #e3e6eb;height:100%;display:flex;align-items:center;justify-content:center}
+.fx span{padding-left:20px;font-family:monospace;font-size:32px}
+table.st{width:100%;border-collapse:collapse;font-size:38px;color:#111}
+.st th{background:#eef0f4;font-size:28px;font-weight:700;height:70px;border:2px solid #e3e6eb}
+.st td{height:112px;text-align:center;border:2px solid #e9ebef;position:relative}
+.st td:first-child{text-align:left;padding-left:22px;width:250px}
+.st .ok{display:inline-block;background:#e7f7ec;color:#16a34a;font-weight:800;font-size:26px;padding:6px 12px;border-radius:6px}
+.st .rs{display:inline-block;background:#fdecee;color:#dc2626;font-weight:800;font-size:26px;padding:6px 12px;border-radius:6px}
+.st td.yl{background:#fff4b8;outline:5px solid #f5c518;outline-offset:-5px}
+.st td.er{background:#fdecee;color:#dc2626;outline:5px solid #ef4444;outline-offset:-5px}
+.tag{position:absolute;background:#ef4444;color:#fff;font-weight:800;font-size:44px;padding:10px 24px;border-radius:14px;box-shadow:0 10px 24px rgba(239,68,68,.35);white-space:nowrap}
+.xc{position:absolute;width:190px;height:190px;border-radius:50%;background:#fff;border:12px solid #111;display:flex;align-items:center;justify-content:center}
+.foot{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.18)}
+.card{position:absolute;left:70px;width:940px;border-radius:40px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.price{background:radial-gradient(ellipse at 30% 20%,#2c56d9 0%,#1d3aa8 55%,#162d86 100%);border:3px solid rgba(255,255,255,.18);text-align:center;color:#fff;padding:56px 40px 54px}
+.lgx{display:inline-flex;align-items:center;gap:20px;font-weight:800;font-size:58px}
+.lgx i{width:84px;height:84px;border-radius:22px;background:linear-gradient(160deg,#5b8cff,#2f5bea);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.price .s{font-size:34px;color:#d4dcff;margin-top:14px;font-weight:600}
+.price .rp{font-size:170px;font-weight:800;letter-spacing:-6px;line-height:1.05;margin-top:6px}
+.price .yp{display:inline-block;background:#ffd93b;color:#111;font-weight:800;font-size:38px;padding:12px 34px;border-radius:999px;margin-top:4px}
+.price .bn{font-size:30px;color:#dbe3ff;margin-top:22px;font-weight:600}
+.dash{background:#f4f6fb}
+.dash .hd{background:linear-gradient(90deg,#141b3d,#1f2a5c);color:#fff;display:flex;align-items:center;gap:18px;padding:30px 34px}
+.dash .hd i{width:62px;height:62px;border-radius:16px;background:linear-gradient(160deg,#5b8cff,#2f5bea);display:flex;align-items:center;justify-content:center}
+.dash .hd b{font-size:36px;font-weight:800;letter-spacing:1px}.dash .hd small{display:block;font-size:20px;opacity:.6;letter-spacing:2px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:28px}
+.kp>div{background:#fff;border-radius:22px;padding:24px 26px;position:relative;border:3px solid #eef0f5}
+.kp small{font-size:20px;font-weight:800;color:#7b8396;letter-spacing:1px}
+.kp b{display:block;font-size:66px;font-weight:800;color:#111;margin-top:8px}.kp b em{font-size:26px;font-style:normal;color:#7b8396;font-weight:600}
+.kp .ic{position:absolute;right:22px;top:22px;width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.kp .lw{border-color:#f59e0b;box-shadow:0 0 0 6px rgba(245,158,11,.18)}
+.ch{background:#fff;margin:0 28px 28px;border-radius:22px;padding:24px 26px;height:420px;position:relative}
+.ch small{font-size:22px;font-weight:800;color:#3b4256;letter-spacing:1px}
+.cta{position:absolute;left:50%;padding:30px 76px;border-radius:999px;background:linear-gradient(180deg,#ffe066,#ffc928);color:#111;font-weight:800;font-size:60px;white-space:nowrap;box-shadow:0 14px 40px rgba(255,201,40,.55)}
+</style></head><body><div id="stage"></div><div id="cap"></div>
+<script src="common.js"></script>
+<script>
+const BS_LOGO = (s = 46) => ico('cube', s, '#fff', 2.2);
+const ROWS = [['Buku Tulis', 20, 10, 8], ['Pulpen', 15, 5, 17], ['Pensil', 12, 8, 4], ['Penghapus', 10, 6, 3], ['Map', 8, 5, 2]];
+const BATAS = 5;
+function sheet(r, top, opt = {}) {
+  const rows = opt.rows || ROWS;
+  const w = add(r, 'div', 'win', `<div class="bar"><i></i>Laporan_Stok_Barang.xlsx</div><h2>LAPORAN STOK BARANG</h2>${opt.fx ? '<div class="fx"><b>fx</b><span class="fxv"></span></div>' : ''}
+  <table class="st"><tr><th>Produk</th><th>Stok Awal</th><th>Masuk</th><th>Keluar</th><th>Stok Akhir</th><th>Status</th></tr>
+  ${rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td class="ak"></td><td class="sts"></td></tr>`).join('')}</table>`, `top:${top}px`);
+  const ak = [...w.querySelectorAll('td.ak')], sts = [...w.querySelectorAll('td.sts')];
+  const fill = (i, v) => { const val = v != null ? v : rows[i][1] + rows[i][2] - rows[i][3]; ak[i].textContent = val; sts[i].innerHTML = val < BATAS ? '<span class="rs">RESTOCK</span>' : '<span class="ok">AMAN</span>'; };
+  return { w, ak, sts, fill, rows };
+}
+function title(r, top) { return add(r, 'div', 'ttl', '', `top:${top}px`); }
+function setTitle(el, lines) { const k = JSON.stringify(lines); if (el.dataset.k !== k) { el.dataset.k = k; el.innerHTML = outline(lines); el.dataset.at = ''; } }
+// teks judul: "DI CATATAN *20*" -> baris dipisah | , kata *kuning*
+function parseT(s) { let on = false; return s.split('|').map(l => l.trim().split(/\s+/).map(w => { const st = w.startsWith('*') ? (on = true) : on; const c = st ? 'y' : 'w'; if (w.endsWith('*')) on = false; return [w.replace(/\*/g, ''), c]; })); }
+function ttlSwitch(el, lt, list) { // list: [[t, "teks"], ...]
+  let cur = list[0], ix = 0;
+  list.forEach((x, i) => { if (lt >= x[0]) { cur = x; ix = i; } });
+  setTitle(el, parseT(cur[1])); pop(el, lt, cur[0], .32);
+}
+const bg = r => add(r, 'div', 'bg');
+function foot(r) { const f = seqImg(r, 'gudang', 'foot'); add(r, 'div', 'dim'); return f; }
+
+// 1. hook: catatan vs rak
+SCENES.bs_hook = (sc, r) => {
+  bg(r);
+  const t = title(r, 330);
+  const s = sheet(r, 720);
+  s.ak.forEach((_, i) => s.fill(i, i === 0 ? (sc.catatan || 20) : null));
+  const t2 = wt(sc, sc.kunci2 || 'dirak', sc.dur * .5);
+  const tag = add(r, 'div', 'tag', `DI RAK: ${sc.rak || 12}`, 'left:600px;top:575px;opacity:0');
+  return {
+    update(lt) {
+      ttlSwitch(t, lt, [[0, sc.judul1 || `DI CATATAN *${sc.catatan || 20}*`], [t2, sc.judul2 || `DI RAK *${sc.rak || 12}*?`]]);
+      slide(s.w, lt, .05, 120, .45);
+      s.ak[0].className = lt >= t2 ? 'ak er' : 'ak yl';
+      pop(tag, lt, t2 + .1, .3, 'rotate(-4deg)');
+    }, events: [[0, 'pop'], [t2, 'stamp']]
+  };
+};
+// 2. rumus ketimpa (formula bar)
+SCENES.bs_ketimpa = (sc, r) => {
+  bg(r);
+  const t = title(r, 330);
+  const s = sheet(r, 560, { fx: true });
+  s.ak.forEach((_, i) => s.fill(i));
+  const fx = s.w.querySelector('.fxv');
+  const t2 = wt(sc, 'biasanya', sc.dur * .3), t3 = wt(sc, 'ketimpa', sc.dur * .7);
+  return {
+    update(lt) {
+      ttlSwitch(t, lt, [[0, sc.judul1 || 'KOK BISA?'], [t2, sc.judul2 || 'RUMUS *KETIMPA*']]);
+      slide(s.w, lt, .05, 120, .45);
+      const typed = lt >= t3;
+      fx.innerHTML = typed ? '<span style="color:#dc2626;font-weight:700">20</span>' : '=B3+C3-D3';
+      s.ak[0].className = typed ? 'ak er' : (lt >= t2 ? 'ak yl' : 'ak');
+      s.ak[0].textContent = typed ? '20' : '22';
+    }, events: [[0, 'pop'], [t2, 'pop'], [t3, 'stamp']]
+  };
+};
+// 3. rumus simpel — kolom stok akhir terisi
+SCENES.bs_rumus = (sc, r) => {
+  bg(r);
+  const t = title(r, 300);
+  const s = sheet(r, 600);
+  const t2 = wt(sc, 'stock', wt(sc, 'stok', sc.dur * .25));
+  const step = Math.max(.25, (sc.dur - t2 - .4) / s.rows.length);
+  return {
+    update(lt) {
+      ttlSwitch(t, lt, [[0, sc.judul1 || 'RUMUSNYA *SIMPEL*'], [t2, sc.judul2 || '*STOK AKHIR =* | AWAL + MASUK | − KELUAR']]);
+      t.style.fontSize = lt >= t2 ? '92px' : '112px'; t.style.top = lt >= t2 ? '290px' : '300px';
+      slide(s.w, lt, .05, 120, .45);
+      s.ak.forEach((c, i) => { if (lt >= t2 + .3 + i * step) { if (!c.textContent) s.fill(i); } else { c.textContent = ''; s.sts[i].innerHTML = ''; } c.className = (lt >= t2 + .3 + i * step && lt < t2 + .3 + (i + 1) * step) ? 'ak yl' : 'ak'; });
+    }, events: [[0, 'pop'], [t2, 'pop'], ...s.rows.map((_, i) => [t2 + .3 + i * step, 'tap'])]
+  };
+};
+// 4. ratusan barang — daftar panjang bergulir
+SCENES.bs_ratusan = (sc, r) => {
+  bg(r);
+  const names = ['Map Plastik', 'Spidol', 'Penggaris', 'Lem Kertas', 'Kertas HVS', 'Amplop', 'Staples', 'Isi Staples', 'Tipe-X', 'Krayon', 'Cat Air', 'Buku Gambar', 'Pensil 2B', 'Rautan', 'Binder', 'Sticky Note'];
+  const rows = []; for (let k = 0; k < 48; k++) { const a = 8 + (k * 7) % 30, m = (k * 5) % 10, o = (k * 3) % 9; rows.push([names[k % names.length] + ' ' + (1 + Math.floor(k / names.length)), a, m, o]); }
+  const s = sheet(r, 380, { rows });
+  s.ak.forEach((_, i) => s.fill(i));
+  const t = title(r, 560);
+  return {
+    update(lt) {
+      s.w.style.transform = `translateY(${-lt * 900}px)`; fade(s.w, lt, 0, .2);
+      ttlSwitch(t, lt, [[.1, sc.judul1 || '*RATUSAN* | BARANG?']]);
+    }, events: [[.1, 'pop']]
+  };
+};
+// 5. salah ketik -> stok selisih
+SCENES.bs_selisih = (sc, r) => {
+  bg(r);
+  const t = title(r, 300);
+  const s = sheet(r, 560);
+  s.ak.forEach((_, i) => s.fill(i));
+  const t2 = wt(sc, 'stock', wt(sc, 'stok', sc.dur * .4));
+  const keluar = s.w.querySelectorAll('tr')[3].children[3];
+  const x = add(r, 'div', 'xc', ico('x', 120, '#e11d48', 3.2), 'left:445px;top:1440px;opacity:0');
+  return {
+    update(lt) {
+      ttlSwitch(t, lt, [[0, sc.judul1 || '*SALAH* KETIK | SATU ANGKA'], [t2, sc.judul2 || '= *STOK* | SELISIH']]);
+      slide(s.w, lt, 0, 80, .35);
+      const bad = lt >= .6;
+      keluar.textContent = bad ? '40' : '4'; keluar.className = bad ? 'er' : '';
+      s.ak[2].textContent = bad ? '-20' : '16'; s.ak[2].className = bad ? 'ak er' : 'ak';
+      pop(x, lt, t2 + .2, .35);
+    }, events: [[0, 'pop'], [.6, 'tap'], [t2 + .2, 'stamp']]
+  };
+};
+// 6. footage gudang + tangan pegang HP (rekaman app asli)
+SCENES.bs_hp = (sc, r) => {
+  const f = foot(r);
+  const hd = add(r, 'div', 'hand', `<div class="scr" style="background:#f4f5f7"></div><img class="png" src="aset/hand.png">`, 'left:185px;top:205px;transform-origin:0 0;transform:scale(1.5)');
+  const scr = seqImg(hd.querySelector('.scr'), 'bs_form', '', 'left:0;top:0;width:400px');
+  const t = title(r, 1480);
+  const t2 = wt(sc, 'akhirnya', sc.dur * .6) - .2;
+  const off = 10 - t2;          // frame ~300 (notifikasi sukses) tepat saat "stok akhirnya"
+  return {
+    update(lt) {
+      seqSet(f, lt, true); seqSet(scr, lt, false, off);
+      slide(hd, lt, 0, 300, .5, 'scale(1.5)');
+      ttlSwitch(t, lt, [[.25, sc.judul1 || '*ISI* MASUK | & KELUAR'], [t2, sc.judul2 || '*LANGSUNG* | UPDATE']]);
+    }, events: [[.25, 'pop'], [t2, 'ding']]
+  };
+};
+// 7. dashboard — barang mau habis ditandai
+SCENES.bs_dash = (sc, r) => {
+  const f = foot(r);
+  const bars = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [5, 0], [92, 4], [12, 8], [0, 0], [6, 3], [10, 5]];
+  const card = add(r, 'div', 'card dash', `<div class="hd"><i>${BS_LOGO(36)}</i><div><b>BERESSTOCK</b><small>15 SHEETS MODULES</small></div></div>
+  <div class="kp"><div><small>UNIT KELUAR</small><b>59 <em>Unit</em></b><span class="ic" style="background:#fdecee;color:#e11d48">${ico('ur', 28, '#e11d48')}</span></div>
+  <div><small>NET CHANGE</small><b>254 <em>Unit</em></b><span class="ic" style="background:#efeafd;color:#7c3aed">${ico('ur', 28, '#7c3aed')}</span></div>
+  <div class="lw"><small>LOW STOCK SKU</small><b style="color:#d97706">3</b><span class="ic" style="background:#fff4dc">⚠️</span></div>
+  <div><small>AUDIT ACCURACY</small><b>100.0<em>%</em></b><span class="ic" style="background:#e7f7ec">${ico('check', 28, '#16a34a', 2.6)}</span></div></div>
+  <div class="ch"><small>▦ STOCK IN &amp; OUT BY MONTH</small><div style="position:absolute;left:26px;right:26px;bottom:50px;height:300px;display:flex;align-items:flex-end;justify-content:space-between">
+  ${bars.map(([a, b]) => `<div style="display:flex;gap:4px;align-items:flex-end;height:100%"><div class="bi" data-h="${a}" style="width:16px;background:#22c55e;border-radius:3px 3px 0 0"></div><div class="bi" data-h="${b}" style="width:16px;background:#ef4444;border-radius:3px 3px 0 0"></div></div>`).join('')}</div>
+  <div style="position:absolute;left:26px;right:26px;bottom:14px;display:flex;justify-content:space-between;font-size:17px;color:#9aa1b2">${['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'].map(m => `<span>${m}</span>`).join('')}</div></div>`, 'top:230px');
+  const bi = [...card.querySelectorAll('.bi')];
+  const lw = card.querySelector('.lw');
+  const t = title(r, 1480);
+  return {
+    update(lt) {
+      seqSet(f, lt + 2, true);
+      slide(card, lt, 0, 160, .45);
+      bi.forEach(b => b.style.height = (b.dataset.h * 3 * ease.out(cl((lt - .3) / .6))) + 'px');
+      lw.style.transform = `scale(${1 + .05 * Math.max(0, Math.sin(cl((lt - .5) / .8) * Math.PI * 2))})`;
+      ttlSwitch(t, lt, [[.3, sc.judul1 || '*OTOMATIS* | DITANDAI']]);
+    }, events: [[.3, 'pop'], [.6, 'ding']]
+  };
+};
+function priceCard(r, top) {
+  return add(r, 'div', 'card price', `<div class="lgx"><i>${BS_LOGO(50)}</i>BeresStock</div><div class="s">Catat masuk–keluar, stok otomatis</div><div class="rp">Rp79.000</div><div class="yp">Sekali bayar • tanpa biaya bulanan</div><div class="bn">+ Video tutorial • 10 bonus template</div>`, `top:${top}px`);
+}
+// 8. harga
+SCENES.bs_harga = (sc, r) => {
+  const f = foot(r);
+  const c = priceCard(r, 600);
+  return { update(lt) { seqSet(f, lt + 4, true); pop(c, lt, .05, .45); }, events: [[.1, 'ding']] };
+};
+// 9. penutup + tombol
+SCENES.bs_end = (sc, r) => {
+  const f = foot(r);
+  const c = priceCard(r, 470);
+  const b = add(r, 'div', 'cta', 'LIHAT DETAIL <span class="emo" style="font-size:60px">👆</span>', 'top:1210px');
+  const ar = add(r, 'div', 'abs', '<div style="color:#fff;font-weight:800;font-size:100px;text-shadow:0 4px 12px rgba(0,0,0,.4)">↓</div>', 'left:510px;top:1400px');
+  return {
+    update(lt) {
+      seqSet(f, lt + 6, true);
+      c.style.opacity = 1;
+      pop(b, lt, .15, .4, 'translateX(-50%)');
+      if (lt > .6) b.style.transform = `translateX(-50%) scale(${1 + .04 * Math.sin((lt - .6) * 7)})`;
+      fade(ar, lt, .4); ar.style.transform = `translateY(${Math.sin(lt * 6) * 16}px)`;
+    }, events: [[.15, 'pop']]
+  };
+};
+</script></body></html>
