@@ -15,12 +15,12 @@ Jangan simpan data rahasia di sini.
    lalu isi `video/<tanggal>_<produk>_<angle>/config.json` (lihat contoh HPP Ayam Geprek).
 4. `pip install --break-system-packages cairocffi`
    `python3 mesin/render.py config.json visual.mp4` (cek frame: tambah argumen `3.5,12,25`)
-5. `python3 mesin/musik.py mus.wav <durasi> <seed beda tiap video>`
-6. `sh mesin/mix.sh visual.mp4 vo.mp3 mus.wav <folder>/<NAMA>.mp4`
+5. Tanpa musik (permintaan Mamin). Efek suara: `python3 mesin/sfx.py config.json fx.wav`
+6. `sh mesin/mix_sfx.sh visual.mp4 vo.mp3 fx.wav <folder>/<NAMA>.mp4`
 7. Commit + push ke `main`, lalu upload ke Meta:
    `ads_creative_upload_media` upload_source=URL, media_url=
    `https://raw.githubusercontent.com/kuyy2100-sys/mamin-kreatif/main/video/...mp4`
 
 Aturan kreatif: tanpa wajah asli, full grafis, VO lebih keras dari musik,
-musik beda tiap iklan, tanpa logo pihak ketiga.
+tanpa musik (cukup efek suara), tanpa logo pihak ketiga. 1 kampanye TES = 2-3 iklan dengan hook beda.
 Catatan: `mesin/render.py` v1 baru punya adegan untuk HPPtomatis.
