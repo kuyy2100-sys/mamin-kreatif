@@ -22,6 +22,10 @@ BRAND_COL = (0.06, 0.16, 0.29)
 THEMES = {"HPPTOMATIS": ("HPPtomatis", (0.06, 0.16, 0.29)), "ABSENKLIK": ("AbsenKlik", (0.26, 0.58, 0.42)), "BERES STOCK": ("BeresStock", (0.05, 0.09, 0.15))}
 
 
+def sscale(ctx, sx, sy):
+    ctx.scale(sx if abs(sx) > 1e-4 else 1e-4, sy if abs(sy) > 1e-4 else 1e-4)
+
+
 def clamp(x, a=0.0, b=1.0):
     return max(a, min(b, x))
 
@@ -82,7 +86,7 @@ def pop_text(ctx, s, x, y, size, t, start, color=NAVY, bold=True):
     sc = back(p)
     ctx.save()
     ctx.translate(x, y)
-    ctx.scale(sc, sc)
+    sscale(ctx, sc, sc)
     text(ctx, s, 0, 0, size, color, bold, alpha=clamp(p * 2))
     ctx.restore()
 
@@ -138,7 +142,7 @@ def s_hook(ctx, t, c, t0, t1):
     p2 = prog(lt, c.get("hook3_t", 1.6), 0.5)
     if p2 > 0:
         sc = back(p2)
-        ctx.save(); ctx.translate(540, 1330); ctx.scale(sc, sc)
+        ctx.save(); ctx.translate(540, 1330); sscale(ctx, sc, sc)
         fs = fit(ctx, c["hook3"], 86, 900)
         ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(fs)
         hw = ctx.text_extents(c["hook3"])[2] / 2 + 50
@@ -153,7 +157,7 @@ def s_problem(ctx, t, c, t0, t1, tm):
     p = back(prog(lt, 0, 0.5))
     if c.get("ikon") == "jam":
         q = max(p, 1e-4)
-        ctx.save(); ctx.translate(540, 600); ctx.scale(q, q)
+        ctx.save(); ctx.translate(540, 600); sscale(ctx, q, q)
         rrect(ctx, -250, -40, 230, 290, 18); ctx.set_source_rgb(0.98, 0.92, 0.80); ctx.fill_preserve()
         ctx.set_source_rgb(*NAVY); ctx.set_line_width(8); ctx.stroke()
         for k in range(6):
@@ -168,7 +172,7 @@ def s_problem(ctx, t, c, t0, t1, tm):
         p = -1
     elif c.get("ikon") == "kardus":
         q = max(p, 1e-4)
-        ctx.save(); ctx.translate(540, 640); ctx.scale(q, q)
+        ctx.save(); ctx.translate(540, 640); sscale(ctx, q, q)
         for (bx, by, bw, bh) in [(-260, 0, 240, 200), (20, 0, 240, 200), (-120, -200, 240, 200)]:
             rrect(ctx, bx, by, bw, bh, 12); ctx.set_source_rgb(0.85, 0.65, 0.42); ctx.fill_preserve()
             ctx.set_source_rgb(*NAVY); ctx.set_line_width(7); ctx.stroke()
@@ -176,7 +180,7 @@ def s_problem(ctx, t, c, t0, t1, tm):
         ctx.restore()
         p = -1
     elif c.get("ikon") == "gelas":
-        ctx.save(); ctx.translate(540, 600); ctx.scale(max(p, 1e-4), max(p, 1e-4))
+        ctx.save(); ctx.translate(540, 600); sscale(ctx, max(p, 1e-4), max(p, 1e-4))
         ctx.new_path(); ctx.move_to(-130, -230); ctx.line_to(130, -230); ctx.line_to(100, 230); ctx.line_to(-100, 230); ctx.close_path()
         ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill_preserve(); ctx.set_source_rgb(*NAVY); ctx.set_line_width(10); ctx.stroke()
         ctx.new_path(); ctx.move_to(-118, -120); ctx.line_to(118, -120); ctx.line_to(100, 222); ctx.line_to(-100, 222); ctx.close_path()
@@ -187,9 +191,9 @@ def s_problem(ctx, t, c, t0, t1, tm):
         ctx.set_line_width(14); ctx.set_source_rgb(*ORANGE); ctx.move_to(40, -270); ctx.line_to(90, -380); ctx.stroke()
         ctx.restore()
         p = -1
-    ctx.save(); ctx.translate(540, 600); ctx.scale(max(p, 1e-4), max(p, 1e-4))
+    ctx.save(); ctx.translate(540, 600); sscale(ctx, max(p, 1e-4), max(p, 1e-4))
     ctx.new_path(); ctx.arc(0, 0, 230, 0, math.pi); ctx.close_path(); ctx.set_source_rgb(*NAVY); ctx.fill()
-    ctx.new_path(); ctx.save(); ctx.scale(1, 0.35); ctx.arc(0, 0, 230, 0, 2 * math.pi); ctx.restore()
+    ctx.new_path(); ctx.save(); sscale(ctx, 1, 0.35); ctx.arc(0, 0, 230, 0, 2 * math.pi); ctx.restore()
     ctx.set_source_rgb(0.98, 0.78, 0.45); ctx.fill()
     for dx, dy, r in [(-80, -30, 70), (40, -45, 80), (120, -10, 50)]:
         ctx.new_path(); ctx.arc(dx, dy, r, 0, 2 * math.pi); ctx.set_source_rgb(0.85, 0.52, 0.18); ctx.fill()
@@ -209,7 +213,7 @@ def s_problem(ctx, t, c, t0, t1, tm):
         text(ctx, c["prob3"], 540, 1310, 50, GREY, False, alpha=p3)
         if t >= tm[2]:
             p4 = back(prog(t, tm[2], 0.4))
-            ctx.save(); ctx.translate(540, 1470); ctx.scale(p4, p4)
+            ctx.save(); ctx.translate(540, 1470); sscale(ctx, p4, p4)
             text(ctx, c["prob4"], 0, 0, fit(ctx, c["prob4"], 84, 700), RED)
             ctx.restore()
 
@@ -220,13 +224,13 @@ def s_solusi(ctx, t, c, t0, t1, tm):
     pop_text(ctx, c["sol2"], 540, 810, 96, lt, 0.4, GREEN)
     if t >= tm[0]:
         p = back(prog(t, tm[0], 0.5))
-        ctx.save(); ctx.translate(540, 1080); ctx.scale(p, p)
+        ctx.save(); ctx.translate(540, 1080); sscale(ctx, p, p)
         rrect(ctx, -320, -90, 640, 170, 50); ctx.set_source_rgb(*BRAND_COL); ctx.fill()
         text(ctx, BRAND, 0, 22, 88, WHITE)
         ctx.restore()
     if t >= tm[1]:
         p = back(prog(t, tm[1], 0.5))
-        ctx.save(); ctx.translate(540, 1340); ctx.scale(p, p)
+        ctx.save(); ctx.translate(540, 1340); sscale(ctx, p, p)
         rrect(ctx, -320, -75, 640, 140, 70); ctx.set_source_rgb(*ORANGE); ctx.fill()
         text(ctx, c["sol3"], 0, 20, fit(ctx, c["sol3"], 62, 580), WHITE)
         ctx.restore()
@@ -288,7 +292,7 @@ def caption(ctx, s, t, start):
     p = back(prog(t, start, 0.4))
     if p <= 0:
         return
-    ctx.save(); ctx.translate(540, 200); ctx.scale(p, p)
+    ctx.save(); ctx.translate(540, 200); sscale(ctx, p, p)
     rrect(ctx, -440, -70, 880, 120, 60); ctx.set_source_rgb(*NAVY); ctx.fill()
     text(ctx, s, 0, 14, 50, WHITE)
     ctx.restore()
@@ -350,7 +354,7 @@ def chan_card(ctx, x, y, w, title, badge, val, foot, p, hl=False):
     if p <= 0:
         return
     sc = back(p)
-    ctx.save(); ctx.translate(x + w / 2, y + 130); ctx.scale(sc, sc); ctx.translate(-(x + w / 2), -(y + 130))
+    ctx.save(); ctx.translate(x + w / 2, y + 130); sscale(ctx, sc, sc); ctx.translate(-(x + w / 2), -(y + 130))
     rrect(ctx, x, y, w, 260, 24); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve()
     ctx.set_source_rgb(*(APP_OR2 if hl else LINE)); ctx.set_line_width(4 if hl else 2); ctx.stroke()
     text(ctx, title, x + 30, y + 60, 26, NAVY, True, "left")
@@ -441,7 +445,7 @@ def s_cta(ctx, t, c, t0, t1, tm):
     if t >= tm[0]:
         p = back(prog(t, tm[0], 0.5))
         pulse = 1 + 0.04 * math.sin((t - tm[0]) * 7)
-        ctx.save(); ctx.translate(540, 1020); ctx.scale(p * pulse, p * pulse)
+        ctx.save(); ctx.translate(540, 1020); sscale(ctx, p * pulse, p * pulse)
         rrect(ctx, -330, -90, 660, 170, 85); ctx.set_source_rgb(*ORANGE); ctx.fill()
         text(ctx, "Lihat Detail  ›", 0, 22, 74, WHITE)
         ctx.restore()
@@ -500,7 +504,7 @@ def s_ak_absen(ctx, t, c, t0, t1, tm):
         x = AKX + 70 + k * 330
         ctx.save(); ctx.translate(x + 150, y2 + 190)
         if k == 0:
-            ctx.scale(sq, sq)
+            sscale(ctx, sq, sq)
         rrect(ctx, -150, -80, 300, 160, 20); ctx.set_source_rgb(*col); ctx.fill()
         text(ctx, lbl, 0, 40, 30, WHITE, True)
         ctx.new_path(); rrect(ctx, -22, -45, 44, 34, 8); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(4); ctx.stroke()
@@ -509,7 +513,7 @@ def s_ak_absen(ctx, t, c, t0, t1, tm):
     # overlay selfie + GPS (tanpa wajah asli: ikon siluet)
     if tm[0] + 0.3 <= t < tm[2]:
         a = ease(prog(t, tm[0] + 0.3, 0.3))
-        ctx.save(); ctx.translate(540, y2 + 120); ctx.scale(a, a)
+        ctx.save(); ctx.translate(540, y2 + 120); sscale(ctx, a, a)
         rrect(ctx, -300, -260, 600, 560, 36); ctx.set_source_rgb(0.12, 0.14, 0.18); ctx.fill()
         ctx.new_path(); ctx.arc(0, -40, 150, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(8); ctx.stroke()
         ctx.new_path(); ctx.arc(0, -80, 50, 0, 2 * math.pi); ctx.set_source_rgb(0.55, 0.6, 0.68); ctx.fill()
@@ -582,7 +586,7 @@ def s_ak_pdf(ctx, t, c, t0, t1, tm):
     field(ctx, AKX + 410, y + 110, 290, "Sampai Tanggal", c.get("sampai", "31/12/2026"))
     pr = prog(t, tm[0], 0.25)
     sq = 1 - 0.06 * math.sin(math.pi * pr)
-    ctx.save(); ctx.translate(540, y + 268); ctx.scale(sq, sq)
+    ctx.save(); ctx.translate(540, y + 268); sscale(ctx, sq, sq)
     rrect(ctx, -310, -36, 620, 72, 16); ctx.set_source_rgb(0.08, 0.10, 0.14); ctx.fill()
     text(ctx, "Cetak PDF Rekap", 0, 12, 28, WHITE, True)
     ctx.restore()
@@ -650,7 +654,7 @@ def s_bs_catat(ctx, t, c, t0, t1, tm):
     bs_field(ctx, PX + 70, y + 660, PW - 140, "TUJUAN PELANGGAN / CUSTOMER", c.get("customer", "Toko Sinar Jaya"))
     pp = prog(t, tm[2], 0.25)
     sq = 1 - 0.06 * math.sin(math.pi * pp)
-    ctx.save(); ctx.translate(540, y + 840); ctx.scale(sq, sq)
+    ctx.save(); ctx.translate(540, y + 840); sscale(ctx, sq, sq)
     rrect(ctx, -(PW - 140) / 2, -40, PW - 140, 80, 18); ctx.set_source_rgb(*BS_N); ctx.fill()
     text(ctx, "POSTING TRANSAKSI BARANG KELUAR", 0, 10, 26, WHITE, True)
     ctx.restore()
@@ -683,7 +687,7 @@ def s_bs_stok(ctx, t, c, t0, t1, tm):
         text(ctx, f"{val} Pcs", PX + PW - 90 - bw / 2, ry + 59, 28, GREEN if val > 10 else RED, True)
     if t >= tm[0]:
         a = back(prog(t, tm[0], 0.45))
-        ctx.save(); ctx.translate(540, y + 980); ctx.scale(a, a)
+        ctx.save(); ctx.translate(540, y + 980); sscale(ctx, a, a)
         rrect(ctx, -460, -150, 920, 300, 30); ctx.set_source_rgb(*BS_N); ctx.fill()
         text(ctx, "STOK AKHIR = AWAL + MASUK − KELUAR", 0, -70, 30, (0.75, 0.78, 1.0), True)
         so, sm, sk = c["stok_awal"], c.get("qty_masuk", 0), c["qty_keluar"]
