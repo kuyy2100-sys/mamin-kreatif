@@ -1,0 +1,120 @@
+{
+ "produk": "ABSENKLIK",
+ "durasi": 36.3,
+ "teks": {
+  "ikon": "jam",
+  "hook1": "Masih harus dateng",
+  "hook2": "paling pagi,",
+  "hook3": "CUMA BUAT NGECEK?",
+  "prob1": "Buku absen diisi belakangan?",
+  "prob2": "Nggak ketahuan siapa telat",
+  "prob3": "Titip absen juga...",
+  "prob4": "Gampang banget",
+  "sol1": "Padahal sekarang",
+  "sol2": "GAMPANG",
+  "sol3": "Cukup HP karyawan",
+  "nama_karyawan": "Rina",
+  "jam_absen": "07.58",
+  "jam_shift": "08.00",
+  "gps_label": "Lokasi sesuai: Kantor",
+  "karyawan": [
+   [
+    "Rina",
+    "07.52",
+    true
+   ],
+   [
+    "Dimas",
+    "07.58",
+    true
+   ],
+   [
+    "Sari",
+    "08.14",
+    false
+   ],
+   [
+    "Andi",
+    "07.49",
+    true
+   ],
+   [
+    "Bayu",
+    "08.21",
+    false
+   ]
+  ],
+  "tanggal_rekap": "Senin, 07.15",
+  "periode": "Desember 2026",
+  "ak_cap1": "1. Klik Clock In",
+  "ak_cap2": "Wajib selfie + cek lokasi",
+  "ak_cap3": "Cek dari HP",
+  "ak_cap4": "Ketahuan siapa yang telat",
+  "ak_cap5": "Rekap tinggal cetak PDF",
+  "cta1": "Nggak perlu mesin absen",
+  "cta2": "Cukup HP karyawan",
+  "cta3": "Absen selfie + lokasi, rekap otomatis"
+ },
+ "adegan": [
+  {
+   "jenis": "hook",
+   "mulai": 0,
+   "selesai": 4.32
+  },
+  {
+   "jenis": "problem",
+   "mulai": 4.32,
+   "selesai": 8.85,
+   "titik": [
+    5.3,
+    6.74,
+    7.6
+   ]
+  },
+  {
+   "jenis": "solusi",
+   "mulai": 8.85,
+   "selesai": 14.26,
+   "titik": [
+    11.19,
+    12.48
+   ]
+  },
+  {
+   "jenis": "ak_absen",
+   "mulai": 14.26,
+   "selesai": 19.96,
+   "titik": [
+    15.2,
+    16.43,
+    19.0
+   ]
+  },
+  {
+   "jenis": "ak_rekap",
+   "mulai": 19.96,
+   "selesai": 26.81,
+   "titik": [
+    21.0,
+    25.49
+   ]
+  },
+  {
+   "jenis": "ak_pdf",
+   "mulai": 26.81,
+   "selesai": 32.4,
+   "titik": [
+    28.0,
+    28.6
+   ]
+  },
+  {
+   "jenis": "cta",
+   "mulai": 32.4,
+   "selesai": 36.3,
+   "titik": [
+    34.15
+   ]
+  }
+ ]
+}

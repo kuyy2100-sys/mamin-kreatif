@@ -17,6 +17,9 @@ GREEN = (0.12, 0.67, 0.35)
 RED = (0.90, 0.28, 0.30)
 GREY = (0.45, 0.50, 0.58)
 FONT = "Poppins"
+BRAND = "HPPtomatis"
+BRAND_COL = (0.06, 0.16, 0.29)
+THEMES = {"HPPTOMATIS": ("HPPtomatis", (0.06, 0.16, 0.29)), "ABSENKLIK": ("AbsenKlik", (0.26, 0.58, 0.42)), "BERES STOCK": ("BeresStock", (0.05, 0.09, 0.15))}
 
 
 def clamp(x, a=0.0, b=1.0):
@@ -111,9 +114,9 @@ def rupiah(n):
 
 def badge_brand(ctx, a=1.0):
     rrect(ctx, 340, 90, 400, 84, 42)
-    ctx.set_source_rgba(*NAVY, a)
+    ctx.set_source_rgba(*BRAND_COL, a)
     ctx.fill()
-    text(ctx, "HPPtomatis", 540, 147, 44, WHITE, alpha=a)
+    text(ctx, BRAND, 540, 147, 44, WHITE, alpha=a)
 
 
 # ---------------- adegan ----------------
@@ -132,7 +135,7 @@ def s_hook(ctx, t, c, t0, t1):
         for i in range(n):
             ctx.line_to(220 + (i * 16) % 640, 1080 + 90 * math.sin(i * 1.7))
         ctx.stroke()
-    p2 = prog(lt, 1.6, 0.5)
+    p2 = prog(lt, c.get("hook3_t", 1.6), 0.5)
     if p2 > 0:
         sc = back(p2)
         ctx.save(); ctx.translate(540, 1330); ctx.scale(sc, sc)
@@ -148,7 +151,31 @@ def s_problem(ctx, t, c, t0, t1, tm):
     lt = t - t0
     # mangkuk produk sederhana (gambar generik)
     p = back(prog(lt, 0, 0.5))
-    if c.get("ikon") == "gelas":
+    if c.get("ikon") == "jam":
+        q = max(p, 1e-4)
+        ctx.save(); ctx.translate(540, 600); ctx.scale(q, q)
+        rrect(ctx, -250, -40, 230, 290, 18); ctx.set_source_rgb(0.98, 0.92, 0.80); ctx.fill_preserve()
+        ctx.set_source_rgb(*NAVY); ctx.set_line_width(8); ctx.stroke()
+        for k in range(6):
+            ctx.rectangle(-220, 10 + k * 40, 170, 8); ctx.set_source_rgba(*NAVY, 0.35); ctx.fill()
+        ctx.new_path(); ctx.arc(110, -40, 190, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve()
+        ctx.set_source_rgb(*NAVY); ctx.set_line_width(14); ctx.stroke()
+        ang = t * 2.2
+        ctx.set_line_width(14); ctx.set_source_rgb(*RED)
+        ctx.move_to(110, -40); ctx.line_to(110 + 120 * math.sin(ang), -40 - 120 * math.cos(ang)); ctx.stroke()
+        ctx.set_source_rgb(*NAVY); ctx.move_to(110, -40); ctx.line_to(110 + 80 * math.sin(0.4), -40 - 80 * math.cos(0.4)); ctx.stroke()
+        ctx.restore()
+        p = -1
+    elif c.get("ikon") == "kardus":
+        q = max(p, 1e-4)
+        ctx.save(); ctx.translate(540, 640); ctx.scale(q, q)
+        for (bx, by, bw, bh) in [(-260, 0, 240, 200), (20, 0, 240, 200), (-120, -200, 240, 200)]:
+            rrect(ctx, bx, by, bw, bh, 12); ctx.set_source_rgb(0.85, 0.65, 0.42); ctx.fill_preserve()
+            ctx.set_source_rgb(*NAVY); ctx.set_line_width(7); ctx.stroke()
+            ctx.rectangle(bx + bw / 2 - 25, by, 50, bh * 0.45); ctx.set_source_rgb(0.95, 0.88, 0.70); ctx.fill()
+        ctx.restore()
+        p = -1
+    elif c.get("ikon") == "gelas":
         ctx.save(); ctx.translate(540, 600); ctx.scale(max(p, 1e-4), max(p, 1e-4))
         ctx.new_path(); ctx.move_to(-130, -230); ctx.line_to(130, -230); ctx.line_to(100, 230); ctx.line_to(-100, 230); ctx.close_path()
         ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill_preserve(); ctx.set_source_rgb(*NAVY); ctx.set_line_width(10); ctx.stroke()
@@ -183,7 +210,7 @@ def s_problem(ctx, t, c, t0, t1, tm):
         if t >= tm[2]:
             p4 = back(prog(t, tm[2], 0.4))
             ctx.save(); ctx.translate(540, 1470); ctx.scale(p4, p4)
-            text(ctx, c["prob4"], 0, 0, fit(ctx, c["prob4"], 84, 740), RED)
+            text(ctx, c["prob4"], 0, 0, fit(ctx, c["prob4"], 84, 700), RED)
             ctx.restore()
 
 
@@ -194,14 +221,14 @@ def s_solusi(ctx, t, c, t0, t1, tm):
     if t >= tm[0]:
         p = back(prog(t, tm[0], 0.5))
         ctx.save(); ctx.translate(540, 1080); ctx.scale(p, p)
-        rrect(ctx, -320, -90, 640, 170, 50); ctx.set_source_rgb(*NAVY); ctx.fill()
-        text(ctx, "HPPtomatis", 0, 22, 88, WHITE)
+        rrect(ctx, -320, -90, 640, 170, 50); ctx.set_source_rgb(*BRAND_COL); ctx.fill()
+        text(ctx, BRAND, 0, 22, 88, WHITE)
         ctx.restore()
     if t >= tm[1]:
         p = back(prog(t, tm[1], 0.5))
         ctx.save(); ctx.translate(540, 1340); ctx.scale(p, p)
         rrect(ctx, -320, -75, 640, 140, 70); ctx.set_source_rgb(*ORANGE); ctx.fill()
-        text(ctx, c["sol3"], 0, 20, 62, WHITE)
+        text(ctx, c["sol3"], 0, 20, fit(ctx, c["sol3"], 62, 580), WHITE)
         ctx.restore()
 
 
@@ -421,14 +448,297 @@ def s_cta(ctx, t, c, t0, t1, tm):
     if t >= tm[0] + 0.6:
         p = prog(t, tm[0] + 0.6, 0.4)
         card(ctx, 90, 1240, 900, 150, NAVY)
-        text(ctx, c["cta3"], 540, 1333, 42, WHITE, alpha=p)
+        text(ctx, c["cta3"], 540, 1333, fit(ctx, c["cta3"], 42, 840), WHITE, alpha=p)
+
+
+
+# ---------- ABSENKLIK (mengikuti tampilan aplikasi asli: header hijau, menu bawah) ----------
+AK_G = (0.26, 0.58, 0.42)
+AK_GL = (0.90, 0.96, 0.92)
+AKX, AKW, AKY, AKH = 150, 780, 300, 1520
+
+
+def ak_shell(ctx, nama, tab):
+    card(ctx, AKX, AKY, AKW, AKH, (0.97, 0.975, 0.98), 60)
+    rrect(ctx, AKX + 18, AKY + 18, AKW - 36, 150, 42); ctx.set_source_rgb(*AK_G); ctx.fill()
+    ctx.new_path(); ctx.arc(AKX + 90, AKY + 93, 36, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    ctx.new_path(); ctx.arc(AKX + 90, AKY + 85, 12, 0, 2 * math.pi); ctx.set_source_rgb(*AK_G); ctx.fill()
+    ctx.new_path(); ctx.arc(AKX + 90, AKY + 112, 20, math.pi, 2 * math.pi); ctx.fill()
+    text(ctx, "Selamat datang kembali,", AKX + 145, AKY + 80, 24, (0.86, 0.95, 0.89), False, "left")
+    text(ctx, nama, AKX + 145, AKY + 122, 38, WHITE, True, "left")
+    ny = AKY + AKH - 120
+    ctx.rectangle(AKX + 2, ny, AKW - 4, 2); ctx.set_source_rgb(*LINE); ctx.fill()
+    for k, nm in enumerate(["Home", "Cuti", "Lembur", "Slip", "Admin"]):
+        cx = AKX + 80 + k * (AKW - 160) / 4
+        on = nm == tab
+        if on:
+            rrect(ctx, cx - 48, ny + 12, 96, 96, 14); ctx.set_source_rgb(0.2, 0.36, 0.62); ctx.set_line_width(4); ctx.stroke()
+        ctx.new_path(); ctx.arc(cx, ny + 45, 16, 0, 2 * math.pi); ctx.set_source_rgb(*(AK_G if on else TXT2)); ctx.set_line_width(4); ctx.stroke()
+        text(ctx, nm, cx, ny + 92, 20, AK_G if on else TXT2, on)
+
+
+def ak_badge(ctx, x, y, label, good):
+    w = 22 * len(label) * 0.66 + 30
+    rrect(ctx, x - w, y, w, 42, 12); ctx.set_source_rgb(*((0.88, 0.97, 0.91) if good else (1.0, 0.91, 0.91))); ctx.fill()
+    text(ctx, label, x - w / 2, y + 29, 19, GREEN if good else RED, True)
+
+
+def s_ak_absen(ctx, t, c, t0, t1, tm):
+    ak_shell(ctx, c.get("nama_karyawan", "Rina"), "Home")
+    y = AKY + 200
+    for k, (lbl, val) in enumerate([("Waktu Saat Ini", c.get("jam_absen", "07.58")), ("Jadwal Shift", c.get("jam_shift", "08.00"))]):
+        x = AKX + 40 + k * 360
+        card(ctx, x, y, 340, 170, WHITE, 26, False)
+        text(ctx, lbl, x + 170, y + 70, 22, TXT2, False)
+        text(ctx, val, x + 170, y + 130, 46, NAVY, True)
+    y2 = y + 210
+    card(ctx, AKX + 40, y2, AKW - 80, 330, WHITE, 26, False)
+    text(ctx, "Absen & Selfie", AKX + 80, y2 + 62, 30, NAVY, True, "left")
+    pr = prog(t, tm[0], 0.25)
+    sq = 1 - 0.08 * math.sin(math.pi * pr)
+    for k, (lbl, col) in enumerate([("Clock In", AK_G), ("Clock Out", RED)]):
+        x = AKX + 70 + k * 330
+        ctx.save(); ctx.translate(x + 150, y2 + 190)
+        if k == 0:
+            ctx.scale(sq, sq)
+        rrect(ctx, -150, -80, 300, 160, 20); ctx.set_source_rgb(*col); ctx.fill()
+        text(ctx, lbl, 0, 40, 30, WHITE, True)
+        ctx.new_path(); rrect(ctx, -22, -45, 44, 34, 8); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(4); ctx.stroke()
+        ctx.restore()
+    text(ctx, "*Sistem mewajibkan foto kamera langsung dan deteksi GPS aktif", AKX + AKW / 2, y2 + 305, 17, TXT2, False)
+    # overlay selfie + GPS (tanpa wajah asli: ikon siluet)
+    if tm[0] + 0.3 <= t < tm[2]:
+        a = ease(prog(t, tm[0] + 0.3, 0.3))
+        ctx.save(); ctx.translate(540, y2 + 120); ctx.scale(a, a)
+        rrect(ctx, -300, -260, 600, 560, 36); ctx.set_source_rgb(0.12, 0.14, 0.18); ctx.fill()
+        ctx.new_path(); ctx.arc(0, -40, 150, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(8); ctx.stroke()
+        ctx.new_path(); ctx.arc(0, -80, 50, 0, 2 * math.pi); ctx.set_source_rgb(0.55, 0.6, 0.68); ctx.fill()
+        ctx.new_path(); ctx.arc(0, 30, 90, math.pi, 2 * math.pi); ctx.fill()
+        if t >= tm[1]:
+            pill(ctx, -250, 170, 500, 70, AK_G, c.get("gps_label", "Lokasi sesuai: Kantor"), 26, WHITE)
+        else:
+            text(ctx, "Mendeteksi lokasi...", 0, 215, 26, (0.8, 0.84, 0.9), False)
+        ctx.restore()
+    y3 = y2 + 370
+    card(ctx, AKX + 40, y3, AKW - 80, 420, WHITE, 26, False)
+    text(ctx, "Riwayat Absen", AKX + 80, y3 + 62, 30, NAVY, True, "left")
+    text(ctx, "Bulan Ini", AKX + AKW - 80, y3 + 62, 22, AK_G, True, "right")
+    rows = [("Clock In", c.get("jam_absen", "07.58"), True)] if t >= tm[2] else []
+    rows += [("Clock Out", "17.03", True), ("Clock In", "07.55", True)]
+    for k, (lbl, jam, ok) in enumerate(rows[:3]):
+        ry = y3 + 100 + k * 100
+        isnew = (k == 0 and t >= tm[2])
+        a = ease(prog(t, tm[2], 0.35)) if isnew else 1
+        rrect(ctx, AKX + 70, ry, AKW - 140, 86, 16)
+        ctx.set_source_rgba(*(AK_GL if isnew else (0.97, 0.975, 0.98)), a); ctx.fill()
+        text(ctx, lbl, AKX + 100, ry + 54, 26, NAVY, True, "left", a)
+        text(ctx, jam, AKX + AKW - 100, ry + 54, 28, NAVY, True, "right", a)
+    caption(ctx, c["ak_cap1"] if t < tm[1] else c["ak_cap2"], t, t0 if t < tm[1] else tm[1])
+
+
+def s_ak_rekap(ctx, t, c, t0, t1, tm):
+    ak_shell(ctx, "Administrator", "Admin")
+    y = AKY + 200
+    tabs = ["Lokasi", "Karyawan", "Shift", "Rekap Absen"]
+    x = AKX + 40
+    for nm in tabs:
+        w = 30 + 15 * len(nm)
+        rrect(ctx, x, y, w, 52, 14)
+        if nm == "Rekap Absen":
+            ctx.set_source_rgb(0.2, 0.36, 0.62); ctx.set_line_width(4); ctx.stroke()
+        else:
+            ctx.set_source_rgb(*LINE); ctx.set_line_width(2); ctx.stroke()
+        text(ctx, nm, x + w / 2, y + 35, 21, NAVY, nm == "Rekap Absen")
+        x += w + 14
+    y2 = y + 90
+    card(ctx, AKX + 40, y2, AKW - 80, 980, WHITE, 26, False)
+    text(ctx, "Rekap Absen · " + c.get("tanggal_rekap", "Senin, 07.15"), AKX + 80, y2 + 62, 28, NAVY, True, "left")
+    hy = y2 + 100
+    rrect(ctx, AKX + 70, hy, AKW - 140, 50, 10); ctx.set_source_rgb(0.95, 0.96, 0.97); ctx.fill()
+    for lbl, xx, al in [("NAMA", AKX + 90, "left"), ("MASUK", AKX + 470, "right"), ("STATUS", AKX + AKW - 90, "right")]:
+        text(ctx, lbl, xx, hy + 34, 19, TXT2, True, al)
+    for k, (nm, jam, ok) in enumerate(c["karyawan"]):
+        p = ease(prog(t, tm[0] + k * 0.35, 0.3))
+        if p <= 0:
+            continue
+        ry = hy + 64 + k * 96
+        hl = (not ok) and t >= tm[1]
+        if hl:
+            rrect(ctx, AKX + 70, ry, AKW - 140, 84, 14); ctx.set_source_rgb(1.0, 0.95, 0.95); ctx.fill()
+        ctx.save(); ctx.translate((1 - p) * 60, 0)
+        text(ctx, nm, AKX + 90, ry + 54, 26, NAVY, False, "left", p)
+        text(ctx, jam, AKX + 470, ry + 54, 26, RED if not ok else NAVY, True, "right", p)
+        ak_badge(ctx, AKX + AKW - 90, ry + 22, "TEPAT" if ok else "TELAT", ok)
+        ctx.restore()
+    caption(ctx, c["ak_cap3"] if t < tm[1] else c["ak_cap4"], t, t0 if t < tm[1] else tm[1])
+
+
+def s_ak_pdf(ctx, t, c, t0, t1, tm):
+    ak_shell(ctx, "Administrator", "Admin")
+    y = AKY + 200
+    card(ctx, AKX + 40, y, AKW - 80, 330, WHITE, 26, False)
+    text(ctx, "Rekap Absen", AKX + 80, y + 62, 30, NAVY, True, "left")
+    field(ctx, AKX + 80, y + 110, 290, "Dari Tanggal", c.get("dari", "01/12/2026"))
+    field(ctx, AKX + 410, y + 110, 290, "Sampai Tanggal", c.get("sampai", "31/12/2026"))
+    pr = prog(t, tm[0], 0.25)
+    sq = 1 - 0.06 * math.sin(math.pi * pr)
+    ctx.save(); ctx.translate(540, y + 268); ctx.scale(sq, sq)
+    rrect(ctx, -310, -36, 620, 72, 16); ctx.set_source_rgb(0.08, 0.10, 0.14); ctx.fill()
+    text(ctx, "Cetak PDF Rekap", 0, 12, 28, WHITE, True)
+    ctx.restore()
+    if t >= tm[1]:
+        a = ease(prog(t, tm[1], 0.5))
+        dy = y + 380 + (1 - a) * 300
+        card(ctx, AKX + 70, dy, AKW - 140, 760, WHITE, 18)
+        text(ctx, "REKAP ABSENSI KARYAWAN", 540, dy + 70, 30, NAVY, True)
+        text(ctx, c.get("periode", "Desember 2026"), 540, dy + 112, 22, TXT2, False)
+        for k in range(8):
+            ry = dy + 160 + k * 66
+            ctx.rectangle(AKX + 110, ry, AKW - 220, 2); ctx.set_source_rgb(*LINE); ctx.fill()
+            ctx.rectangle(AKX + 110, ry + 22, 200, 14); ctx.set_source_rgba(*NAVY, 0.25); ctx.fill()
+            ctx.rectangle(AKX + 420, ry + 22, 90, 14); ctx.set_source_rgba(*NAVY, 0.25); ctx.fill()
+            ctx.rectangle(AKX + 560, ry + 22, 90, 14); ctx.set_source_rgba(*(GREEN if k % 4 else RED), 0.6); ctx.fill()
+        pill(ctx, 540 - 220, dy + 690, 440, 52, AK_GL, "PDF siap dicetak / dikirim", 22, GREEN)
+    caption(ctx, c["ak_cap5"], t, t0)
+
+
+# ---------- BERES STOCK (header navy gelap, label huruf besar) ----------
+BS_N = (0.05, 0.09, 0.15)
+BS_I = (0.31, 0.27, 0.90)
+BS_L = (0.53, 0.58, 0.67)
+
+
+def bs_shell(ctx):
+    card(ctx, PX, PY, PW, 1560, (0.965, 0.969, 0.98), 40)
+    rrect(ctx, PX, PY, PW, 130, 40); ctx.set_source_rgb(*BS_N); ctx.fill()
+    ctx.rectangle(PX, PY + 90, PW, 40); ctx.fill()
+    rrect(ctx, PX + 36, PY + 30, 72, 72, 16); ctx.set_source_rgb(0.18, 0.16, 0.45); ctx.fill()
+    for k in range(3):
+        ctx.new_path(); ctx.move_to(PX + 56, PY + 56 + k * 10); ctx.line_to(PX + 72, PY + 48 + k * 10); ctx.line_to(PX + 88, PY + 56 + k * 10)
+        ctx.set_source_rgb(0.75, 0.78, 1.0); ctx.set_line_width(4); ctx.stroke()
+    text(ctx, "BERESSTOCK", PX + 130, PY + 68, 34, WHITE, True, "left")
+    text(ctx, "15 SHEETS MODULES", PX + 131, PY + 100, 18, (0.65, 0.70, 0.80), False, "left")
+
+
+def bs_label(ctx, s, x, y):
+    text(ctx, s, x, y, 20, BS_L, True, "left")
+
+
+def bs_field(ctx, x, y, w, label, val, focus=False, mono=False):
+    bs_label(ctx, label, x, y)
+    rrect(ctx, x, y + 14, w, 66, 16)
+    ctx.set_source_rgb(0.97, 0.975, 0.985); ctx.fill_preserve()
+    ctx.set_source_rgb(*(BS_I if focus else LINE)); ctx.set_line_width(4 if focus else 2); ctx.stroke()
+    text(ctx, val, x + 22, y + 58, 24, NAVY, True, "left")
+
+
+def s_bs_catat(ctx, t, c, t0, t1, tm):
+    bs_shell(ctx)
+    y = PY + 170
+    card(ctx, PX + 30, y, PW - 60, 1180, WHITE, 30, False)
+    rrect(ctx, PX + 70, y + 40, 76, 76, 18); ctx.set_source_rgb(1.0, 0.92, 0.94); ctx.fill()
+    ctx.new_path(); ctx.arc(PX + 108, y + 78, 18, 0, 2 * math.pi); ctx.set_source_rgb(*RED); ctx.set_line_width(4); ctx.stroke()
+    text(ctx, "Formulir Pengeluaran Barang", PX + 170, y + 80, 32, NAVY, True, "left")
+    text(ctx, "Stok berkurang otomatis setiap transaksi keluar", PX + 170, y + 112, 20, TXT2, False, "left")
+    pr, stok, qty = c["produk_bs"], c["stok_awal"], c["qty_keluar"]
+    f1 = t >= tm[0]
+    bs_field(ctx, PX + 70, y + 180, PW - 140, "PRODUK KATALOG", f"{pr} - Stok Saat Ini: {stok} Pcs" if f1 else "-- Pilih produk --", f1 and t < tm[1])
+    f2 = t >= tm[1]
+    bs_field(ctx, PX + 70, y + 300, PW - 140, "KUANTITAS KELUAR", str(qty) if t >= tm[1] + 0.3 else "", f2 and t < tm[2])
+    bs_field(ctx, PX + 70, y + 420, PW - 140, "TANGGAL TRANSAKSI KELUAR", c.get("tgl", "13/12/2026"))
+    bs_field(ctx, PX + 70, y + 540, PW - 140, "ALASAN MUTASI KELUAR", c.get("alasan", "Penjualan (Sales)"))
+    bs_field(ctx, PX + 70, y + 660, PW - 140, "TUJUAN PELANGGAN / CUSTOMER", c.get("customer", "Toko Sinar Jaya"))
+    pp = prog(t, tm[2], 0.25)
+    sq = 1 - 0.06 * math.sin(math.pi * pp)
+    ctx.save(); ctx.translate(540, y + 840); ctx.scale(sq, sq)
+    rrect(ctx, -(PW - 140) / 2, -40, PW - 140, 80, 18); ctx.set_source_rgb(*BS_N); ctx.fill()
+    text(ctx, "POSTING TRANSAKSI BARANG KELUAR", 0, 10, 26, WHITE, True)
+    ctx.restore()
+    if t >= tm[2] + 0.3:
+        a = ease(prog(t, tm[2] + 0.3, 0.4))
+        pill(ctx, PX + 170, y + 920, PW - 340, 64, (0.88, 0.97, 0.91), "Transaksi tersimpan", 26, GREEN)
+    caption(ctx, c["bs_cap1"] if t < tm[1] else c["bs_cap2"], t, t0 if t < tm[1] else tm[1])
+
+
+def s_bs_stok(ctx, t, c, t0, t1, tm):
+    bs_shell(ctx)
+    y = PY + 170
+    card(ctx, PX + 30, y, PW - 60, 760, WHITE, 30, False)
+    text(ctx, "Katalog Produk & Stock Control", PX + 70, y + 70, 32, NAVY, True, "left")
+    hy = y + 110
+    rrect(ctx, PX + 70, hy, PW - 140, 52, 10); ctx.set_source_rgb(0.95, 0.96, 0.97); ctx.fill()
+    for lbl, xx, al in [("NAMA PRODUK", PX + 90, "left"), ("STOK SAAT INI", PX + PW - 90, "right")]:
+        text(ctx, lbl, xx, hy + 35, 19, TXT2, True, al)
+    q = ease(prog(t, tm[1], 0.8))
+    for k, (nm, st) in enumerate(c["katalog"]):
+        ry = hy + 66 + k * 110
+        sel = nm == c["produk_bs"]
+        val = st
+        if sel:
+            val = round(c["stok_awal"] - c["qty_keluar"] * q)
+            rrect(ctx, PX + 70, ry, PW - 140, 96, 14); ctx.set_source_rgb(0.94, 0.94, 1.0); ctx.fill()
+        text(ctx, nm, PX + 90, ry + 60, 27, NAVY, sel, "left")
+        bw = 190
+        rrect(ctx, PX + PW - 90 - bw, ry + 18, bw, 60, 14); ctx.set_source_rgb(*((0.88, 0.97, 0.91) if val > 10 else (1.0, 0.91, 0.91))); ctx.fill()
+        text(ctx, f"{val} Pcs", PX + PW - 90 - bw / 2, ry + 59, 28, GREEN if val > 10 else RED, True)
+    if t >= tm[0]:
+        a = back(prog(t, tm[0], 0.45))
+        ctx.save(); ctx.translate(540, y + 980); ctx.scale(a, a)
+        rrect(ctx, -460, -150, 920, 300, 30); ctx.set_source_rgb(*BS_N); ctx.fill()
+        text(ctx, "STOK AKHIR = AWAL + MASUK − KELUAR", 0, -70, 30, (0.75, 0.78, 1.0), True)
+        so, sm, sk = c["stok_awal"], c.get("qty_masuk", 0), c["qty_keluar"]
+        text(ctx, f"{so} + {sm} − {sk} = {so + sm - sk}", 0, 40, 72, WHITE, True)
+        text(ctx, "dihitung otomatis, tanpa rumus Excel", 0, 105, 24, (0.7, 0.75, 0.85), False)
+        ctx.restore()
+    caption(ctx, c["bs_cap3"] if t < tm[1] else c["bs_cap4"], t, t0 if t < tm[1] else tm[1])
+
+
+def s_bs_alert(ctx, t, c, t0, t1, tm):
+    bs_shell(ctx)
+    y = PY + 170
+    card(ctx, PX + 30, y, PW - 60, 1240, WHITE, 30, False)
+    text(ctx, "Lembar Status Stok & Ambang Jaga", PX + 70, y + 70, 30, NAVY, True, "left")
+    tiles = [("ALL PRODUCTS", c["n_total"], NAVY, True), ("STOK AMAN", c["n_aman"], GREEN, False),
+             ("STOK WASPADA", c["n_waspada"], ORANGE, False), ("STOK KRITIS", c["n_kritis"], RED, False)]
+    for k, (lbl, n, col, dark) in enumerate(tiles):
+        x = PX + 70 + (k % 2) * 440
+        ty = y + 110 + (k // 2) * 190
+        on = (k == 2 and t >= tm[0]) or (k == 3 and t >= tm[1])
+        rrect(ctx, x, ty, 420, 170, 22)
+        if dark:
+            ctx.set_source_rgb(*BS_N)
+        elif on:
+            ctx.set_source_rgb(*col)
+        else:
+            ctx.set_source_rgb(0.97, 0.975, 0.985)
+        ctx.fill()
+        tc = WHITE if (dark or on) else col
+        text(ctx, lbl, x + 30, ty + 50, 20, tc if (dark or on) else BS_L, True, "left")
+        text(ctx, f"{n} SKU", x + 30, ty + 130, 52, tc, True, "left")
+    ly = y + 520
+    text(ctx, "Perlu belanja ulang:", PX + 70, ly, 26, NAVY, True, "left")
+    for k, (nm, sisa, lvl) in enumerate(c["alert_list"]):
+        p = ease(prog(t, tm[0] + 0.4 + k * 0.5, 0.35))
+        if p <= 0:
+            continue
+        ry = ly + 30 + k * 120
+        crit = lvl == "KRITIS"
+        rrect(ctx, PX + 70, ry, PW - 140, 100, 16); ctx.set_source_rgba(*((1.0, 0.94, 0.94) if crit else (1.0, 0.96, 0.90)), p); ctx.fill()
+        text(ctx, nm, PX + 100, ry + 48, 27, NAVY, True, "left", p)
+        text(ctx, f"Sisa {sisa} Pcs", PX + 100, ry + 84, 21, TXT2, False, "left", p)
+        pill(ctx, PX + PW - 290, ry + 26, 190, 50, RED if crit else ORANGE, lvl, 21, WHITE)
+    caption(ctx, c["bs_cap5"] if t < tm[1] else c["bs_cap6"], t, t0 if t < tm[1] else tm[1])
 
 
 SCENES = {"hook": s_hook, "problem": s_problem, "solusi": s_solusi, "langkah": s_langkah,
-          "hasil": s_hasil, "update": s_update, "cta": s_cta}
+          "hasil": s_hasil, "update": s_update, "cta": s_cta,
+          "ak_absen": s_ak_absen, "ak_rekap": s_ak_rekap, "ak_pdf": s_ak_pdf,
+          "bs_catat": s_bs_catat, "bs_stok": s_bs_stok, "bs_alert": s_bs_alert}
 
 
 def draw(ctx, t, cfg):
+    global BRAND, BRAND_COL
+    BRAND, BRAND_COL = THEMES.get(cfg.get("produk", "HPPTOMATIS"), THEMES["HPPTOMATIS"])
     bg(ctx, t)
     sc = None
     for s in cfg["adegan"]:
@@ -436,7 +746,7 @@ def draw(ctx, t, cfg):
             sc = s
     if sc is None:
         sc = cfg["adegan"][-1]
-    if sc["jenis"] not in ("langkah", "hasil", "update"):
+    if sc["jenis"] in ("hook", "problem", "solusi", "cta"):
         badge_brand(ctx)
     fn = SCENES[sc["jenis"]]
     tm = sc.get("titik", [])

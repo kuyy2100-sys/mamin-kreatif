@@ -1,0 +1,123 @@
+{
+ "produk": "BERES STOCK",
+ "durasi": 33.0,
+ "teks": {
+  "ikon": "kardus",
+  "hook1": "Stok di catatan 50,",
+  "hook2": "di gudang tinggal 42",
+  "hook3": "SELISIHNYA KE MANA?",
+  "hook3_t": 4.1,
+  "prob1": "Rumus Excel ketimpa?",
+  "prob2": "Barang keluar lupa dicatat?",
+  "prob3": "Akhirnya...",
+  "prob4": "Stok selisih",
+  "sol1": "Padahal rumusnya",
+  "sol2": "SIMPEL",
+  "sol3": "Catat masuk & keluar",
+  "produk_bs": "Baju Polo Polos (002)",
+  "stok_awal": 120,
+  "qty_keluar": 5,
+  "qty_masuk": 0,
+  "katalog": [
+   [
+    "Baju Polo Polos (002)",
+    120
+   ],
+   [
+    "Celana Chino Pria (001)",
+    8
+   ],
+   [
+    "Switter Nike Pria (003)",
+    160
+   ]
+  ],
+  "n_total": 12,
+  "n_aman": 9,
+  "n_waspada": 2,
+  "n_kritis": 1,
+  "alert_list": [
+   [
+    "Celana Chino Pria",
+    8,
+    "WASPADA"
+   ],
+   [
+    "Kaos Oversize Hitam",
+    3,
+    "KRITIS"
+   ]
+  ],
+  "bs_cap1": "1. Pilih produk",
+  "bs_cap2": "2. Isi jumlah keluar",
+  "bs_cap3": "Rumus jalan otomatis",
+  "bs_cap4": "Stok langsung update",
+  "bs_cap5": "Barang mau habis?",
+  "bs_cap6": "Langsung ditandai",
+  "cta1": "Bayar sekali",
+  "cta2": "Tanpa biaya bulanan",
+  "cta3": "Stok update otomatis, barang mau habis ditandai"
+ },
+ "adegan": [
+  {
+   "jenis": "hook",
+   "mulai": 0,
+   "selesai": 5.55
+  },
+  {
+   "jenis": "problem",
+   "mulai": 5.55,
+   "selesai": 10.33,
+   "titik": [
+    7.71,
+    8.6,
+    9.2
+   ]
+  },
+  {
+   "jenis": "solusi",
+   "mulai": 10.33,
+   "selesai": 15.36,
+   "titik": [
+    12.08,
+    13.09
+   ]
+  },
+  {
+   "jenis": "bs_catat",
+   "mulai": 15.36,
+   "selesai": 18.62,
+   "titik": [
+    15.5,
+    16.21,
+    17.3
+   ]
+  },
+  {
+   "jenis": "bs_stok",
+   "mulai": 18.62,
+   "selesai": 24.03,
+   "titik": [
+    20.89,
+    22.8
+   ]
+  },
+  {
+   "jenis": "bs_alert",
+   "mulai": 24.03,
+   "selesai": 28.54,
+   "titik": [
+    24.3,
+    25.0
+   ]
+  },
+  {
+   "jenis": "cta",
+   "mulai": 28.54,
+   "selesai": 33.0,
+   "titik": [
+    30.81
+   ]
+  }
+ ]
+}

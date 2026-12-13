@@ -62,7 +62,7 @@ for i, s in enumerate(cfg["adegan"]):
     if i > 0:
         put(whoosh(), a - 0.12, 0.6)
     if j == "hook":
-        put(pop(700), a + 0.02); put(pop(820), a + 0.52); put(pop(1000), a + 1.62, 1.1)
+        put(pop(700), a + 0.02); put(pop(820), a + 0.52); put(pop(1000), a + cfg["teks"].get("hook3_t", 1.6) + 0.02, 1.1)
     elif j == "problem":
         put(pop(760), a + 0.1)
         for k, x in enumerate(tm):
@@ -85,6 +85,20 @@ for i, s in enumerate(cfg["adegan"]):
     elif j == "update":
         put(drop(), tm[0]); put(pop(900), tm[0] + 0.5)
         put(ding(), tm[1] + 0.8, 0.7)
+    elif j == "ak_absen":
+        put(pop(950), tm[0]); put(pop(700), tm[0] + 0.3); put(ding(), tm[1], 0.7); put(pop(1050), tm[2])
+    elif j == "ak_rekap":
+        for k in range(5):
+            put(pop(900 + 40 * k), tm[0] + k * 0.35, 0.6)
+        put(drop(), tm[1], 0.8)
+    elif j == "ak_pdf":
+        put(pop(950), tm[0]); put(whoosh(), tm[1] - 0.1, 0.5); put(ding(), tm[1] + 0.5, 0.7)
+    elif j == "bs_catat":
+        put(pop(900), tm[0]); put(pop(1000), tm[1] + 0.3); put(pop(950), tm[2]); put(ding(), tm[2] + 0.3, 0.7)
+    elif j == "bs_stok":
+        put(pop(1000), tm[0]); put(ding(), tm[1] + 0.8, 0.8)
+    elif j == "bs_alert":
+        put(pop(800), tm[0]); put(drop(), tm[1], 0.8)
     elif j == "cta":
         put(pop(800), a + 0.02)
         put(ding(), tm[0] + 0.1)
