@@ -24,3 +24,13 @@ Jangan simpan data rahasia di sini.
 Aturan kreatif: tanpa wajah asli, full grafis, VO lebih keras dari musik,
 tanpa musik (cukup efek suara), tanpa logo pihak ketiga. 1 kampanye TES = 2-3 iklan dengan hook beda.
 Catatan: `mesin/render.py` v1 baru punya adegan untuk HPPtomatis.
+
+## Template per produk (config.json → "produk" + urutan "adegan")
+Semua: hook → problem → solusi → (3 adegan aplikasi) → cta. Adegan generik pakai teks hook1-3 (hook3_t opsional), prob1-4, sol1-3, cta1-3, ikon.
+- HPPTOMATIS (voice Maya `U3dExJoUNcmTY5H6GMuG`): langkah [bahan, porsi, margin] → hasil [hpp, jual, "ojol?", ojol] → update [bahan naik, semua update].
+  Contoh: video/2026-12-13_HPP_Bakso/config.json. Ikon: mangkuk (default) / gelas.
+- ABSENKLIK (voice Bagas `aJiaMo73BheNakP6EPev`): ak_absen [klik Clock In, selfie+lokasi, riwayat] → ak_rekap [baris muncul, sorot telat] → ak_pdf [tekan cetak, PDF muncul].
+  Teks: nama_karyawan, jam_absen, jam_shift, gps_label, karyawan [[nama, jam, tepat?]], ak_cap1-5. Contoh: video/2026-12-13_AK_CekTelat/config.json. Ikon: jam.
+- BERES STOCK (voice Pratama `q8qwd1jY2jS3AWOBeq25`): bs_catat [pilih produk, isi qty, posting] → bs_stok [rumus muncul, stok update] → bs_alert [waspada, kritis].
+  Teks: produk_bs, stok_awal, qty_keluar, qty_masuk, katalog, n_total/aman/waspada/kritis, alert_list, bs_cap1-6. Contoh: video/2026-12-13_BS_SelisihStok/config.json. Ikon: kardus.
+Struktur naskah VO harus mengikuti urutan adegan itu supaya waktu tiap adegan bisa dipetakan (pakai mesin/waktu.py + silencedetect).
