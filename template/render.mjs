@@ -106,7 +106,7 @@ if (cfg.glitch) {   // efek glitch di awal video & tiap pergantian adegan (seper
   const win = [[0, 0.3], ...tl.scenes.slice(1).map(s => [Math.max(0, s.start - 0.12), s.start + 0.2])];
   const en = win.map(([a, b]) => `between(t,${a.toFixed(3)},${b.toFixed(3)})`).join('+');
   const vf = `rgbashift=rh=-26:bh=26:enable='${en}',avgblur=sizeX=34:sizeY=1:enable='${en}',noise=alls=28:allf=t:enable='${en}'`;
-  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', outPath + '.tmp.mp4', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', outPath + '.g.mp4']);
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', outPath + '.tmp.mp4', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', outPath + '.g.mp4']);
   fs.renameSync(outPath + '.g.mp4', outPath + '.tmp.mp4');
 }
 fs.renameSync(outPath + '.tmp.mp4', outPath);
