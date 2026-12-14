@@ -1,0 +1,96 @@
+{
+ "produk": "bs",
+ "vo": "vo.mp3",
+ "words": "vo_words.json",
+ "sumber": "E2 | Rumus Stok Akhir",
+ "adegan": [
+  {
+   "tipe": "bs_judul",
+   "judul1": "STOK OPNAME | *NGGAK COCOK?*",
+   "judul2": "RUMUSNYA | *SIMPEL*",
+   "kunci2": "padahal",
+   "teks": [
+    "Tiap akhir bulan, stok opname selalu nggak cocok?",
+    "Padahal rumusnya simpel."
+   ]
+  },
+  {
+   "tipe": "bs_kolom",
+   "mulai": "cukup",
+   "judul1": "*6 KOLOM* SAJA",
+   "teks": "Cukup enam kolom: nama barang, stok awal, masuk, keluar, stok akhir, dan status."
+  },
+  {
+   "tipe": "bs_formula",
+   "mulai": "akhir sama",
+   "teks": "Stok akhir sama dengan stok awal, tambah barang masuk, kurang barang keluar."
+  },
+  {
+   "tipe": "bs_contoh",
+   "mulai": "misalnya",
+   "tanpaWhoosh": true,
+   "teks": [
+    "Misalnya buku tulis: awal 20, masuk 10, keluar 8.",
+    "Stok akhirnya 22."
+   ]
+  },
+  {
+   "tipe": "bs_status",
+   "mulai": "kalau",
+   "teks": "Kalau stok akhirnya di bawah batas, statusnya restock."
+  },
+  {
+   "tipe": "bs_ratusan",
+   "mulai": "masalahnya",
+   "judul1": "*RATUSAN* | BARANG?",
+   "judul2": "*GAMPANG* | KETIMPA",
+   "teks": "Masalahnya, kalau barangnya udah ratusan, rumusnya gampang ketimpa."
+  },
+  {
+   "tipe": "bs_selisih",
+   "mulai": "salah",
+   "judul1": "*SALAH* | 1 ANGKA",
+   "judul2": "= *STOK* | SELISIH",
+   "judul3": "*NGGAK* | KETAHUAN",
+   "teks": "Salah ketik satu angka, stoknya selisih dan nggak ketahuan."
+  },
+  {
+   "tipe": "bs_jalan",
+   "mulai": "di",
+   "teks": "Di BeresStock, rumus itu udah jalan sendiri."
+  },
+  {
+   "tipe": "bs_hp",
+   "mulai": "kamu",
+   "teks": "Kamu cukup isi barang masuk dan barang keluar, stok akhirnya langsung ke-update."
+  },
+  {
+   "tipe": "bs_dash",
+   "mulai": "barang yang",
+   "teks": "Barang yang mau habis otomatis ditandai."
+  },
+  {
+   "tipe": "bs_takut",
+   "mulai": [
+    "nggak perlu",
+    "gak perlu",
+    "enggak perlu"
+   ],
+   "teks": "Nggak perlu bikin rumus, nggak perlu takut ketimpa."
+  },
+  {
+   "tipe": "bs_harga",
+   "mulai": [
+    "tujuh",
+    "79"
+   ],
+   "teks": "Rp79.000, sekali bayar."
+  },
+  {
+   "tipe": "bs_end",
+   "mulai": "klik",
+   "kartu": false,
+   "teks": "Klik Lihat Detail sekarang."
+  }
+ ]
+}

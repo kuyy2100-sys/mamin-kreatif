@@ -1,0 +1,338 @@
+{
+ "total": 50.9,
+ "delay": 0.15,
+ "events": [
+  [
+   0,
+   "pop"
+  ],
+  [
+   2.9699999999999998,
+   "pop"
+  ],
+  [
+   4.53,
+   "whoosh"
+  ],
+  [
+   4.53,
+   "pop"
+  ],
+  [
+   6.050000000000001,
+   "tap"
+  ],
+  [
+   7.3500000000000005,
+   "tap"
+  ],
+  [
+   8.11,
+   "tap"
+  ],
+  [
+   8.870000000000001,
+   "tap"
+  ],
+  [
+   9.69,
+   "tap"
+  ],
+  [
+   10.47,
+   "tap"
+  ],
+  [
+   11.39,
+   "whoosh"
+  ],
+  [
+   11.39,
+   "pop"
+  ],
+  [
+   13.13,
+   "pop"
+  ],
+  [
+   14.430000000000001,
+   "pop"
+  ],
+  [
+   15.250000000000002,
+   "tap"
+  ],
+  [
+   16.889999999999997,
+   "tap"
+  ],
+  [
+   18.43,
+   "tap"
+  ],
+  [
+   19.47,
+   "tap"
+  ],
+  [
+   20.729999999999997,
+   "ding"
+  ],
+  [
+   22.13,
+   "whoosh"
+  ],
+  [
+   22.13,
+   "pop"
+  ],
+  [
+   24.089999999999996,
+   "ding"
+  ],
+  [
+   25.209999999999997,
+   "whoosh"
+  ],
+  [
+   25.31,
+   "pop"
+  ],
+  [
+   28.729999999999997,
+   "pop"
+  ],
+  [
+   29.65,
+   "whoosh"
+  ],
+  [
+   29.65,
+   "pop"
+  ],
+  [
+   30.25,
+   "tap"
+  ],
+  [
+   31.509999999999998,
+   "pop"
+  ],
+  [
+   32.75,
+   "stamp"
+  ],
+  [
+   33.29,
+   "whoosh"
+  ],
+  [
+   33.339999999999996,
+   "pop"
+  ],
+  [
+   35.089999999999996,
+   "pop"
+  ],
+  [
+   35.85,
+   "whoosh"
+  ],
+  [
+   36.1,
+   "pop"
+  ],
+  [
+   38.709999999999994,
+   "ding"
+  ],
+  [
+   40.21,
+   "whoosh"
+  ],
+  [
+   40.51,
+   "pop"
+  ],
+  [
+   40.81,
+   "ding"
+  ],
+  [
+   42.730000000000004,
+   "whoosh"
+  ],
+  [
+   42.730000000000004,
+   "pop"
+  ],
+  [
+   42.980000000000004,
+   "stamp"
+  ],
+  [
+   44.989999999999995,
+   "pop"
+  ],
+  [
+   45.75,
+   "whoosh"
+  ],
+  [
+   45.85,
+   "ding"
+  ],
+  [
+   48.07,
+   "whoosh"
+  ],
+  [
+   48.22,
+   "pop"
+  ]
+ ],
+ "scenes": [
+  {
+   "tipe": "bs_judul",
+   "start": 0,
+   "end": 4.53
+  },
+  {
+   "tipe": "bs_kolom",
+   "start": 4.53,
+   "end": 11.39
+  },
+  {
+   "tipe": "bs_formula",
+   "start": 11.39,
+   "end": 15.250000000000002
+  },
+  {
+   "tipe": "bs_contoh",
+   "start": 15.250000000000002,
+   "end": 22.13
+  },
+  {
+   "tipe": "bs_status",
+   "start": 22.13,
+   "end": 25.209999999999997
+  },
+  {
+   "tipe": "bs_ratusan",
+   "start": 25.209999999999997,
+   "end": 29.65
+  },
+  {
+   "tipe": "bs_selisih",
+   "start": 29.65,
+   "end": 33.29
+  },
+  {
+   "tipe": "bs_jalan",
+   "start": 33.29,
+   "end": 35.85
+  },
+  {
+   "tipe": "bs_hp",
+   "start": 35.85,
+   "end": 40.21
+  },
+  {
+   "tipe": "bs_dash",
+   "start": 40.21,
+   "end": 42.730000000000004
+  },
+  {
+   "tipe": "bs_takut",
+   "start": 42.730000000000004,
+   "end": 45.75
+  },
+  {
+   "tipe": "bs_harga",
+   "start": 45.75,
+   "end": 48.07
+  },
+  {
+   "tipe": "bs_end",
+   "start": 48.07,
+   "end": 50.9
+  }
+ ],
+ "captions": [
+  {
+   "text": "Tiap akhir bulan, stok opname selalu nggak cocok?",
+   "start": 0,
+   "end": 2.92
+  },
+  {
+   "text": "Padahal rumusnya simpel.",
+   "start": 2.92,
+   "end": 4.53
+  },
+  {
+   "text": "Cukup enam kolom: nama barang, stok awal, masuk, keluar, stok akhir, dan status.",
+   "start": 4.53,
+   "end": 11.39
+  },
+  {
+   "text": "Stok akhir sama dengan stok awal, tambah barang masuk, kurang barang keluar.",
+   "start": 11.39,
+   "end": 15.250000000000002
+  },
+  {
+   "text": "Misalnya buku tulis: awal 20, masuk 10, keluar 8.",
+   "start": 15.250000000000002,
+   "end": 20.04
+  },
+  {
+   "text": "Stok akhirnya 22.",
+   "start": 20.04,
+   "end": 22.13
+  },
+  {
+   "text": "Kalau stok akhirnya di bawah batas, statusnya restock.",
+   "start": 22.13,
+   "end": 25.209999999999997
+  },
+  {
+   "text": "Masalahnya, kalau barangnya udah ratusan, rumusnya gampang ketimpa.",
+   "start": 25.209999999999997,
+   "end": 29.65
+  },
+  {
+   "text": "Salah ketik satu angka, stoknya selisih dan nggak ketahuan.",
+   "start": 29.65,
+   "end": 33.29
+  },
+  {
+   "text": "Di BeresStock, rumus itu udah jalan sendiri.",
+   "start": 33.29,
+   "end": 35.85
+  },
+  {
+   "text": "Kamu cukup isi barang masuk dan barang keluar, stok akhirnya langsung ke-update.",
+   "start": 35.85,
+   "end": 40.21
+  },
+  {
+   "text": "Barang yang mau habis otomatis ditandai.",
+   "start": 40.21,
+   "end": 42.730000000000004
+  },
+  {
+   "text": "Nggak perlu bikin rumus, nggak perlu takut ketimpa.",
+   "start": 42.730000000000004,
+   "end": 45.75
+  },
+  {
+   "text": "Rp79.000, sekali bayar.",
+   "start": 45.75,
+   "end": 48.07
+  },
+  {
+   "text": "Klik Lihat Detail sekarang.",
+   "start": 48.07,
+   "end": 50.9
+  }
+ ]
+}
