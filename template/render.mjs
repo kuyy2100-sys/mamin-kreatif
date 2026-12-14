@@ -38,6 +38,18 @@ const scenes = cfg.adegan.map((a, k) => {
 const captions = [];
 for (const sc of scenes) {
   if (!sc.teks) continue;
+  if (cfg.takarir === 'kata') {   // gaya per kata (template hpp2): kata ditulis benar dari naskah, waktu dari transkrip
+    const tw = (Array.isArray(sc.teks) ? sc.teks.join(' ') : sc.teks).replace(/\*/g, '').split(/\s+/).filter(Boolean);
+    const nw = sc._w.length;
+    tw.forEach((w, i) => {
+      const wi = Math.min(nw - 1, Math.floor(i * nw / tw.length));
+      const st = i === 0 ? Math.max(sc.start, sc._w[0].s - 0.05) : sc._w[wi].s - 0.05;
+      captions.push({ text: w, start: st, end: sc.end });
+      if (i > 0) captions[captions.length - 2].end = st;
+    });
+    const last = captions[captions.length - 1]; last.end = Math.min(sc.end, sc._w[nw - 1].e + 0.35);
+    continue;
+  }
   const parts = Array.isArray(sc.teks) ? sc.teks : [sc.teks];
   const lens = parts.map(p => p.replace(/\*/g, '').split(/\s+/).filter(Boolean).length);
   const tot = lens.reduce((a, b) => a + b, 0);
@@ -90,6 +102,13 @@ for (let f = 0; f < N; f++) {
 }
 ff.stdin.end();
 await new Promise((res, rej) => ff.on('close', c => (c === 0 ? res() : rej(new Error('ffmpeg ' + c)))));
+if (cfg.glitch) {   // efek glitch di awal video & tiap pergantian adegan (seperti iklan sumber)
+  const win = [[0, 0.3], ...tl.scenes.slice(1).map(s => [Math.max(0, s.start - 0.12), s.start + 0.2])];
+  const en = win.map(([a, b]) => `between(t,${a.toFixed(3)},${b.toFixed(3)})`).join('+');
+  const vf = `rgbashift=rh=-26:bh=26:enable='${en}',avgblur=sizeX=34:sizeY=1:enable='${en}',noise=alls=28:allf=t:enable='${en}'`;
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', outPath + '.tmp.mp4', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', outPath + '.g.mp4']);
+  fs.renameSync(outPath + '.g.mp4', outPath + '.tmp.mp4');
+}
 fs.renameSync(outPath + '.tmp.mp4', outPath);
 await browser.close();
 console.log('selesai', outPath, total.toFixed(2) + 's');

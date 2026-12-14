@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== HPPtomatis gaya "VIDEO 2" (winning 8 OKTO): Excel manual di latar hijau -> glitch -> rekaman app asli layar penuh (zoom/pan),
+   footage stok, takarir PER KATA kuning-hijau di tengah bawah ===== */
+@font-face{font-family:CAL;font-weight:400;src:local('Carlito')}
+#cap{left:0;right:0;top:1300px;text-align:center;pointer-events:none}
+#cap .cb{font-family:MONT;font-weight:900;font-size:118px;letter-spacing:-1px;color:#cde64a;-webkit-text-stroke:14px #1b2a10;paint-order:stroke fill;text-shadow:0 8px 18px rgba(0,0,0,.45);text-transform:lowercase;display:inline-block}
+.green{position:absolute;inset:0;background:radial-gradient(ellipse 120% 80% at 50% 45%,#0f8a4a 0%,#0b6a39 55%,#08512b 100%)}
+.green:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 3px,transparent 3px 110px)}
+.sheet{position:absolute;left:70px;top:330px;width:1200px;height:1330px;background:#fff;border-radius:36px 0 0 36px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45);font-family:Carlito,Calibri,'Liberation Sans',sans-serif;color:#111;transform-origin:0 0}
+.sheet table{border-collapse:collapse;font-size:42px}
+.sheet td{height:52px;padding:0 10px;white-space:nowrap}
+.sheet td.rn{width:64px;background:#f3f3f3;color:#555;text-align:center;border-right:2px solid #d6d6d6;font-size:38px}
+.sheet td.c{border:2px solid #444}
+.sheet td.n{text-align:right}
+.sheet td.h{text-align:center}
+.sheet tr.sec td.t{font-weight:700}
+.rec{position:absolute;inset:0;background:#f4f6fa;overflow:hidden}
+.rec img{position:absolute;left:0;top:0;transform-origin:0 0;width:1216px;height:1834px}
+.hlb{position:absolute;background:rgba(255,226,60,.42);border-radius:6px;mix-blend-mode:multiply}
+.foot{position:absolute;inset:0;width:1080px;height:1920px}
+.cur{position:absolute;font-size:120px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+</style></head><body><div id="stage"></div><div id="cap"></div>
+<script src="common.js"></script>
+<script>
+const SRC = { w: 1216, h: 1834 };
+// takarir per kata: muncul dengan sedikit "pop"
+const _seek0 = window.seek;
+window.seek = async t => {
+  await _seek0(t);
+  const p = cl((t - capAt) / .12);
+  const sp = CAP.querySelector('.cb'); if (sp) sp.style.transform = `scale(${1.18 - .18 * ease.out(p)})`;
+  CAP.style.transform = 'none'; CAP.style.opacity = 1;
+};
+const fmt = n => String(n);
+
+// 1. Excel manual di latar hijau (hook)
+SCENES.h2_excel = (sc, r) => {
+  add(r, 'div', 'green');
+  const ex = sc.excel;
+  const rows = [];
+  rows.push(['sec', [['t', 'Bahan Baku']]]);
+  rows.push(['hd', ['Nama Bahan', 'Satuan', 'Isi', 'Harga', 'Per Satuan']]);
+  ex.bahan.forEach(b => rows.push(['b', [b[0], b[1], b[2], b[3], Math.round(b[3] / b[2])]]));
+  rows.push(['e', []]);
+  rows.push(['sec', [['t', 'Resep Produk' + (ex.menu ? ' – ' + ex.menu : '')]]]);
+  rows.push(['hd', ['Nama Bahan', 'Satuan', 'Pemakaian', 'Biaya']]);
+  let tot = 0;
+  ex.resep.forEach(x => { const b = ex.bahan.find(q => q[0] === x[0]); const biaya = Math.round(x[1] * b[3] / b[2]); tot += biaya; rows.push(['r', [x[0], b[1], x[1], biaya]]); });
+  rows.push(['tot', ['Total HPP', '', '', tot]]);
+  let html = '<table>', rn = 1;
+  const W = [330, 150, 190, 180, 190];
+  for (const [k, cells] of rows) {
+    html += `<tr class="${k}"><td class="rn">${rn++}</td>`;
+    if (k === 'sec') html += `<td class="t" colspan="5" style="font-weight:700">${cells[0][1]}</td>`;
+    else if (k === 'e') html += '<td colspan="5"></td>';
+    else cells.forEach((v, i) => { html += `<td class="c ${k === 'hd' ? 'h' : (i >= 2 ? 'n' : '')}" style="width:${W[i]}px;${k === 'tot' && i === 0 ? 'font-weight:700' : ''}">${v === '' ? '' : (typeof v === 'number' ? fmt(v) : v)}</td>`; });
+    html += '</tr>';
+  }
+  for (let k = 0; k < 10; k++) html += `<tr><td class="rn">${rn++}</td><td colspan="5"></td></tr>`;
+  html += '</table>';
+  const sh = add(r, 'div', 'sheet', html);
+  const cur = add(r, 'div', 'cur emo', '👆', 'left:760px;top:1100px');
+  return {
+    update(lt) {
+      const z = 1 + .16 * ease.inout(cl(lt / sc.dur));
+      sh.style.transform = `translate(${-40 * cl(lt / sc.dur)}px,${-60 * cl(lt / sc.dur)}px) scale(${z})`;
+      cur.style.left = (760 - 120 * Math.sin(lt * 1.3)) + 'px'; cur.style.top = (1040 + 60 * Math.cos(lt * 1.1)) + 'px';
+    }, events: []
+  };
+};
+// 2. rekaman app asli: crop0 -> crop1 (x, y, lebar) di koordinat rekaman 1216x1834
+SCENES.h2_rec = (sc, r) => {
+  const box = add(r, 'div', 'rec');
+  const img = seqImg(box, sc.seq, '');
+  let hb = null;
+  if (sc.sorot) hb = add(box, 'div', 'hlb');
+  const n = () => TL.seq[sc.seq] ? TL.seq[sc.seq].n : 1;
+  return {
+    update(lt) {
+      if (sc.tahan === 'akhir') seqSet(img, 99, false);
+      else if (sc.tahan === 'awal') seqSet(img, 0, false);
+      else seqSet(img, lt * (sc.kecepatan || 1), false);
+      const p = ease.inout(cl(lt / sc.dur));
+      const [x0, y0, w0] = sc.crop0, [x1, y1, w1] = sc.crop1 || sc.crop0;
+      const x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p, w = w0 + (w1 - w0) * p;
+      const s = 1080 / w;
+      img.style.transform = `translate(${-x * s}px,${-y * s}px) scale(${s})`;
+      if (hb) {
+        const [hx, hy, hw, hh] = sc.sorot, at = sc.sorotAt != null ? sc.sorotAt : sc.dur * .45;
+        const q = ease.out(cl((lt - at) / .25));
+        hb.style.left = ((hx - x) * s) + 'px'; hb.style.top = ((hy - y) * s) + 'px';
+        hb.style.width = (hw * s * q) + 'px'; hb.style.height = (hh * s) + 'px'; hb.style.opacity = lt >= at ? 1 : 0;
+      }
+    }, events: sc.sorot ? [[sc.sorotAt != null ? sc.sorotAt : sc.dur * .45, 'pop']] : []
+  };
+};
+// 3. footage stok layar penuh
+SCENES.h2_foot = (sc, r) => {
+  const f = seqImg(r, sc.seq || 'stok_kalkulator', 'foot');
+  return { update(lt) { seqSet(f, lt, true); f.style.transform = `scale(${1.04 + .05 * cl(lt / sc.dur)})`; }, events: [] };
+};
+</script></body></html>

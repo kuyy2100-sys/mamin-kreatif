@@ -1,0 +1,211 @@
+{
+ "produk": "hpp2",
+ "vo": "vo.mp3",
+ "words": "vo_words.json",
+ "takarir": "kata",
+ "glitch": true,
+ "adegan": [
+  {
+   "tipe": "h2_excel",
+   "excel": {
+    "menu": "Ayam Geprek",
+    "bahan": [
+     [
+      "Ayam Potong",
+      "pcs",
+      10,
+      45000
+     ],
+     [
+      "Beras",
+      "gram",
+      5000,
+      70000
+     ],
+     [
+      "Tepung Bumbu",
+      "gram",
+      1000,
+      18000
+     ],
+     [
+      "Cabai Rawit",
+      "gram",
+      1000,
+      60000
+     ],
+     [
+      "Minyak Goreng",
+      "ml",
+      2000,
+      36000
+     ],
+     [
+      "Kotak Nasi",
+      "pcs",
+      50,
+      15000
+     ]
+    ],
+    "resep": [
+     [
+      "Ayam Potong",
+      1
+     ],
+     [
+      "Beras",
+      100
+     ],
+     [
+      "Tepung Bumbu",
+      30
+     ],
+     [
+      "Cabai Rawit",
+      25
+     ],
+     [
+      "Minyak Goreng",
+      30
+     ],
+     [
+      "Kotak Nasi",
+      1
+     ]
+    ]
+   },
+   "teks": "Jualan ayam geprek tiap hari laris... tapi modal per porsinya masih ditebak-tebak? Hitung manual di Excel kayak gini, ribet dan gampang salah."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "padahal",
+   "seq": "hpprec_dash",
+   "tahan": "awal",
+   "crop0": [
+    0,
+    0,
+    1030
+   ],
+   "crop1": [
+    0,
+    40,
+    880
+   ],
+   "teks": "Padahal sekarang ada cara yang jauh lebih gampang."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "di hp",
+   "seq": "hpprec_bahan",
+   "crop0": [
+    0,
+    520,
+    700
+   ],
+   "crop1": [
+    470,
+    560,
+    700
+   ],
+   "teks": "Di HPPtomatis, kamu cukup masukin resep dan harga bahan bakunya dari HP.",
+   "tahan": "awal"
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "modal",
+   "seq": "hpprec_dash",
+   "tahan": "akhir",
+   "crop0": [
+    560,
+    560,
+    700
+   ],
+   "crop1": [
+    600,
+    640,
+    600
+   ],
+   "teks": "Modal per porsinya langsung kehitung otomatis."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "harga jual",
+   "seq": "hpprec_harga",
+   "crop0": [
+    0,
+    690,
+    640
+   ],
+   "crop1": [
+    0,
+    760,
+    600
+   ],
+   "sorot": [
+    105,
+    935,
+    235,
+    62
+   ],
+   "sorotAt": 0.6,
+   "teks": "Harga jual aman buat makan di tempat, ojol, sampai marketplace juga langsung muncul."
+  },
+  {
+   "tipe": "h2_foot",
+   "mulai": [
+    "gak",
+    "nggak"
+   ],
+   "teks": "Nggak perlu ngerti akuntansi, nggak perlu jago rumus Excel."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "harga ayam",
+   "seq": "hpprec_dash",
+   "crop0": [
+    0,
+    0,
+    1030
+   ],
+   "crop1": [
+    0,
+    90,
+    880
+   ],
+   "teks": "Harga ayam naik? Tinggal update, semua menu ikut menyesuaikan."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "resepnya",
+   "seq": "hpprec_sop",
+   "crop0": [
+    0,
+    560,
+    700
+   ],
+   "crop1": [
+    80,
+    620,
+    640
+   ],
+   "teks": "Resepnya juga bisa langsung jadi SOP dapur."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "klik",
+   "seq": "hpprec_dash",
+   "tahan": "awal",
+   "crop0": [
+    0,
+    0,
+    900
+   ],
+   "crop1": [
+    0,
+    0,
+    760
+   ],
+   "teks": "Klik Lihat Detail sekarang!"
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "produk": "hpp2",
+ "vo": "vo.mp3",
+ "words": "vo_words.json",
+ "takarir": "kata",
+ "glitch": true,
+ "adegan": [
+  {
+   "tipe": "h2_excel",
+   "excel": {
+    "menu": "Croissant Butter",
+    "bahan": [
+     [
+      "Tepung Terigu",
+      "gram",
+      1000,
+      16000
+     ],
+     [
+      "Butter",
+      "gram",
+      500,
+      55000
+     ],
+     [
+      "Gula Pasir",
+      "gram",
+      1000,
+      17000
+     ],
+     [
+      "Telur",
+      "gram",
+      1000,
+      28000
+     ],
+     [
+      "Ragi",
+      "gram",
+      500,
+      40000
+     ],
+     [
+      "Box Mika",
+      "pcs",
+      50,
+      25000
+     ]
+    ],
+    "resep": [
+     [
+      "Tepung Terigu",
+      60
+     ],
+     [
+      "Butter",
+      30
+     ],
+     [
+      "Gula Pasir",
+      8
+     ],
+     [
+      "Telur",
+      12
+     ],
+     [
+      "Ragi",
+      2
+     ],
+     [
+      "Box Mika",
+      1
+     ]
+    ]
+   },
+   "teks": "Jualan kue dari rumah, tapi harga jualnya cuma ikut-ikutan yang lain? Mau hitung sendiri, Excel-nya malah bikin pusing kayak gini."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "padahal",
+   "seq": "hpprec_dash",
+   "tahan": "awal",
+   "crop0": [
+    0,
+    0,
+    1030
+   ],
+   "crop1": [
+    0,
+    40,
+    880
+   ],
+   "teks": "Padahal sekarang ada cara yang jauh lebih gampang."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "di hp",
+   "seq": "hpprec_bahan",
+   "crop0": [
+    0,
+    520,
+    700
+   ],
+   "crop1": [
+    470,
+    560,
+    700
+   ],
+   "teks": "Di HPPtomatis, kamu cukup masukin resep dan harga bahan bakunya dari HP.",
+   "tahan": "awal"
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "modal",
+   "seq": "hpprec_dash",
+   "tahan": "akhir",
+   "crop0": [
+    20,
+    900,
+    560
+   ],
+   "crop1": [
+    60,
+    980,
+    470
+   ],
+   "teks": "Modal per pcs-nya langsung kehitung otomatis."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "harga jual",
+   "seq": "hpprec_harga",
+   "crop0": [
+    0,
+    690,
+    640
+   ],
+   "crop1": [
+    0,
+    760,
+    600
+   ],
+   "sorot": [
+    105,
+    935,
+    235,
+    62
+   ],
+   "sorotAt": 0.6,
+   "teks": "Harga jual aman buat jualan langsung, ojol, sampai marketplace juga langsung muncul."
+  },
+  {
+   "tipe": "h2_foot",
+   "mulai": [
+    "gak",
+    "nggak"
+   ],
+   "teks": "Nggak perlu ngerti akuntansi, nggak perlu jago rumus Excel."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "harga mentega",
+   "seq": "hpprec_dash",
+   "crop0": [
+    0,
+    0,
+    1030
+   ],
+   "crop1": [
+    0,
+    90,
+    880
+   ],
+   "teks": "Harga mentega naik? Tinggal update, semua menu ikut menyesuaikan."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "resepnya",
+   "seq": "hpprec_sop",
+   "crop0": [
+    0,
+    560,
+    700
+   ],
+   "crop1": [
+    80,
+    620,
+    640
+   ],
+   "teks": "Resepnya juga bisa langsung jadi SOP dapur."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "klik",
+   "seq": "hpprec_dash",
+   "tahan": "awal",
+   "crop0": [
+    0,
+    0,
+    900
+   ],
+   "crop1": [
+    0,
+    0,
+    760
+   ],
+   "teks": "Klik Lihat Detail sekarang!"
+  }
+ ]
+}

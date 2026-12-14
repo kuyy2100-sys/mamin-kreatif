@@ -1,0 +1,208 @@
+{
+ "produk": "hpp2",
+ "vo": "vo.mp3",
+ "words": "vo_words.json",
+ "takarir": "kata",
+ "glitch": true,
+ "adegan": [
+  {
+   "tipe": "h2_excel",
+   "excel": {
+    "menu": "Kopi Susu Gula Aren",
+    "bahan": [
+     [
+      "Biji Kopi",
+      "gram",
+      1000,
+      220000
+     ],
+     [
+      "Susu Fresh Milk",
+      "ml",
+      1000,
+      24000
+     ],
+     [
+      "Gula Aren Cair",
+      "ml",
+      1000,
+      35000
+     ],
+     [
+      "Cup 14oz + Tutup",
+      "pcs",
+      50,
+      22500
+     ],
+     [
+      "Sedotan",
+      "pcs",
+      100,
+      8000
+     ]
+    ],
+    "resep": [
+     [
+      "Biji Kopi",
+      18
+     ],
+     [
+      "Susu Fresh Milk",
+      120
+     ],
+     [
+      "Gula Aren Cair",
+      25
+     ],
+     [
+      "Cup 14oz + Tutup",
+      1
+     ],
+     [
+      "Sedotan",
+      1
+     ]
+    ]
+   },
+   "teks": "Masih hitung modal kopi susu di Excel kayak gini? Ribet... salah satu rumus aja, harga jualnya ikut salah."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "padahal",
+   "seq": "hpprec_dash",
+   "tahan": "awal",
+   "crop0": [
+    0,
+    0,
+    1030
+   ],
+   "crop1": [
+    0,
+    40,
+    880
+   ],
+   "teks": "Padahal sekarang ada cara yang jauh lebih gampang."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "di hp",
+   "seq": "hpprec_bahan",
+   "crop0": [
+    0,
+    520,
+    700
+   ],
+   "crop1": [
+    470,
+    560,
+    700
+   ],
+   "teks": "Di HPPtomatis, kamu cukup masukin resep dan harga bahan bakunya dari HP.",
+   "tahan": "awal"
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "modal",
+   "seq": "hpprec_detail",
+   "tahan": "akhir",
+   "crop0": [
+    540,
+    0,
+    676
+   ],
+   "crop1": [
+    560,
+    380,
+    560
+   ],
+   "sorot": [
+    560,
+    555,
+    170,
+    60
+   ],
+   "sorotAt": 0.9,
+   "teks": "Modal per gelasnya langsung kehitung otomatis."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "harga jual",
+   "seq": "hpprec_harga",
+   "crop0": [
+    0,
+    690,
+    640
+   ],
+   "crop1": [
+    0,
+    760,
+    600
+   ],
+   "sorot": [
+    105,
+    935,
+    235,
+    62
+   ],
+   "sorotAt": 0.6,
+   "teks": "Harga jual aman buat dine-in, ojol, sampai marketplace juga langsung muncul."
+  },
+  {
+   "tipe": "h2_foot",
+   "mulai": [
+    "gak",
+    "nggak"
+   ],
+   "teks": "Nggak perlu ngerti akuntansi, nggak perlu jago rumus Excel."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "harga bahan",
+   "seq": "hpprec_dash",
+   "crop0": [
+    0,
+    0,
+    1030
+   ],
+   "crop1": [
+    0,
+    90,
+    880
+   ],
+   "teks": "Harga bahan naik? Tinggal update, semua menu ikut menyesuaikan."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "resepnya",
+   "seq": "hpprec_sop",
+   "crop0": [
+    0,
+    560,
+    700
+   ],
+   "crop1": [
+    80,
+    620,
+    640
+   ],
+   "teks": "Resepnya juga bisa langsung jadi SOP dapur."
+  },
+  {
+   "tipe": "h2_rec",
+   "mulai": "klik",
+   "seq": "hpprec_dash",
+   "tahan": "awal",
+   "crop0": [
+    0,
+    0,
+    900
+   ],
+   "crop1": [
+    0,
+    0,
+    760
+   ],
+   "teks": "Klik Lihat Detail sekarang!"
+  }
+ ]
+}
