@@ -78,6 +78,18 @@
 .lgc{position:absolute;left:50%;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .badge{position:absolute;left:50%;transform:translateX(-50%);background:#22a75f;color:#fff;font-weight:800;font-size:76px;line-height:1.02;text-align:center;padding:10px 30px;border-radius:14px;white-space:nowrap;letter-spacing:-1px}
 .map{position:relative;height:260px;border-radius:14px;overflow:hidden;background:#eef0ea;margin-top:14px}
+/* tambahan -- tiru iklan sumber S "Tanpa Mesin, Cukup HP" (20 Des) */
+.vstag{position:absolute;color:#fff;font-weight:800;font-size:40px;padding:14px 32px;border-radius:14px;white-space:nowrap}
+.vstag.red{background:#e5485f}.vstag.grn{background:#1f9a61}
+.vscirc{position:absolute;width:92px;height:92px;border-radius:50%;background:#f5c518;color:#1b1b1b;font-weight:900;font-size:38px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.hl2{background:#e5485f;padding:6px 26px;border-radius:14px}
+.stepb{background:#fff;color:#1f2937;font-weight:800;font-size:42px;padding:14px 30px 14px 20px;border-radius:14px;display:flex;align-items:center;gap:16px;margin-bottom:18px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.stepb b{background:#e5485f;color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
+.otomatis{position:absolute;background:#22c55e;color:#fff;font-weight:800;font-size:48px;text-align:center;line-height:1.3;padding:18px 40px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.cam4{width:620px;height:1000px;background:#000;border-radius:34px;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.cam4 .gps{position:absolute;top:40px;left:40px;background:rgba(34,197,94,.18);border:2px solid #22c55e;color:#86efac;font-weight:700;font-size:26px;padding:8px 20px;border-radius:999px}
+.cam4 .frame{width:260px;height:340px;border:5px solid #fff;border-radius:30px}
+.cam4 .chk{position:absolute;opacity:0;width:230px;height:230px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center}
 </style></head><body><div id="stage"></div><div id="cap"></div>
 <script src="common.js"></script>
 <script>
@@ -293,6 +305,110 @@ SCENES.ak_end = (sc, r) => {
       if (lt > .85) b.style.transform = `translateX(-50%) scale(${pulse})`;
       fade(ar, lt, .7); ar.style.transform = `translateY(${Math.sin(lt * 6) * 16}px)`;
     }, events: [[.45, 'pop']]
+  };
+};
+
+// ===== tambahan 20 Des — tiru iklan sumber S "Tanpa Mesin, Cukup HP" =====
+// 0. HOOK (variabel 3x): MESIN ABSEN vs HP KARYAWAN
+SCENES.ak_vs = (sc, r) => {
+  r.style.background = '#000';
+  add(r, 'div', 'bg');
+  add(r, 'div', 'abs', `<div style="width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center">${ico('finger', 250, '#5fe0b0', 1.4)}</div>`, 'left:330px;top:400px');
+  const hd1 = add(r, 'div', 'head', sc.judul || 'MAU ABSEN<br>DIGITAL?', 'top:110px;font-size:98px');
+  const hd2 = add(r, 'div', 'head', sc.judul2 || 'HARUS BELI<br><span class="hl2">MESIN ABSEN</span> DULU?', 'top:110px;font-size:98px;opacity:0');
+  const vs1 = add(r, 'div', 'vstag red', sc.tagKiri || 'MESIN ABSEN', 'left:60px;top:1010px');
+  const vsc = add(r, 'div', 'vscirc', 'VS', 'left:490px;top:985px');
+  const vs2 = add(r, 'div', 'vstag grn', sc.tagKanan || 'HP KARYAWAN', 'left:640px;top:1010px');
+  const p = phone(r, 390, 1140, 300, akHome());
+  const t2 = wt(sc, sc.kunci2 || 'harus', sc.dur * .45);
+  return {
+    update(lt) {
+      document.body.classList.remove('blk');
+      pop(hd1, lt, 0, .4);
+      if (lt >= t2) { hd1.style.opacity = Math.max(0, 1 - (lt - t2) / .18); pop(hd2, lt, t2, .35); }
+      pop(vs1, lt, .15, .3); pop(vsc, lt, .25, .3); pop(vs2, lt, .35, .3);
+      slide(p, lt, .3, 120, .5);
+    }, events: [[0, 'pop'], [t2, 'whoosh']]
+  };
+};
+// 2b. MESIN ABSEN = RIBET DULUAN (device + langkah 1-4 + antrean karyawan)
+SCENES.ak_ribet = (sc, r) => {
+  bg(r);
+  add(r, 'div', 'head', 'MESIN ABSEN =<br><span class="hl2">RIBET DULUAN</span>', 'top:120px;font-size:88px');
+  const dv = add(r, 'div', 'dev', `<div class="lcd">08:00</div><svg style="position:absolute;left:35px;top:140px" width="230" height="230" viewBox="0 0 24 24" fill="none" stroke="#3b4652" stroke-width="1.6" stroke-linecap="round">${IC.finger}</svg>`, 'left:120px;top:740px');
+  const wrap = add(r, 'div', 'abs', '', 'left:540px;top:700px');
+  const langkah = sc.langkah || ['BELI', 'PASANG', 'ANTRE', 'SERVIS'];
+  langkah.forEach((t, i) => add(wrap, 'div', 'stepb', `<b>${i + 1}</b>${t}`, 'opacity:0'));
+  const stepEls = [...wrap.children];
+  const people = add(r, 'div', 'abs', Array(5).fill(`<span style="display:inline-block;margin-right:18px">${ico('user', 54, '#86efac', 2)}</span>`).join(''), 'left:120px;top:1300px;opacity:0');
+  const t1 = wt(sc, sc.k1 || 'dibeli', sc.dur * .22);
+  const t2 = wt(sc, sc.k2 || 'dipasang', t1 + .5);
+  const t3 = wt(sc, sc.k3 || 'antre', t2 + .5);
+  const t4 = wt(sc, sc.k4 || 'servis', t3 + .5);
+  const times = [t1, t2, t3, t4];
+  return {
+    update(lt) {
+      document.body.classList.remove('blk');
+      slide(dv, lt, .1, 120, .5);
+      stepEls.forEach((el, i) => pop(el, lt, times[i] - .08, .3));
+      fade(people, lt, t3 - .08, .3);
+    }, events: [[0, 'pop'], ...times.map(t => [Math.max(0, t - .08), 'pop'])]
+  };
+};
+// 3b. pill "CUKUP HP KARYAWAN" + tangan pegang HP
+SCENES.ak_cukuphp = (sc, r) => {
+  add(r, 'div', 'bgteal');
+  const pl = pill(r, sc.pill || 'CUKUP HP KARYAWAN');
+  const hp = handPhone(r, 150, 470, akHome()); hp.style.transformOrigin = '0 0';
+  return { update(lt) { document.body.classList.remove('blk'); pop(pl, lt, 0, .35, 'translateX(-50%)'); slide(hp, lt, .15, 260, .55, 'scale(1.27)'); }, events: [[0, 'pop']] };
+};
+// 4b. kamera selfie + GPS + centang selesai
+SCENES.ak_selfiecam = (sc, r) => {
+  bg(r);
+  const pl = pill(r, sc.pill || 'SELFIE');
+  const cam = add(r, 'div', 'card cam4', `<div class="gps">GPS: Lokasi sesuai</div><div class="frame"></div><div class="chk">${ico('check', 140, '#fff', 3)}</div>`, 'left:230px;top:250px');
+  const chk = cam.querySelector('.chk');
+  const tDone = wt(sc, sc.kSelesai || 'selesai', sc.dur * .55);
+  return {
+    update(lt) { document.body.classList.remove('blk'); pop(pl, lt, 0, .35, 'translateX(-50%)'); slide(cam, lt, .05, 140, .5); if (lt >= tDone) chk.style.opacity = cl((lt - tDone) / .25); },
+    events: [[0, 'pop'], [tDone, 'ding']]
+  };
+};
+// 6b. pill "CUMA DI LOKASI KERJA" + geofencing saja
+SCENES.ak_lokasi = (sc, r) => {
+  bg(r);
+  const pl = pill(r, sc.pill || 'CUMA DI LOKASI KERJA');
+  const map = `<svg width="100%" height="100%" viewBox="0 0 340 260"><rect width="340" height="260" fill="#eef0ea"/><g stroke="#fff" stroke-width="9" fill="none"><path d="M-10 70 L360 40"/><path d="M60 -10 L110 280"/><path d="M-10 190 L360 170"/><path d="M230 -10 L250 280"/><path d="M150 100 C200 130 260 120 360 130"/></g><g stroke="#dfe3db" stroke-width="3" fill="none"><path d="M0 120 L340 105"/><path d="M170 0 L180 260"/><path d="M290 0 L300 260"/></g><path d="M0 230 C80 210 120 250 200 225 S300 240 340 220" stroke="#a9cfe8" stroke-width="10" fill="none"/><circle cx="175" cy="128" r="58" fill="rgba(34,181,115,.18)" stroke="#1f9a61" stroke-width="3"/><path d="M175 128s-16-15-16-27a16 16 0 0 1 32 0c0 12-16 27-16 27z" fill="#e5485f" transform="translate(0,-6)"/><circle cx="175" cy="94" r="5.5" fill="#fff"/></svg>`;
+  const c2 = add(r, 'div', 'card', `<div class="ak" style="height:auto;background:#fff;width:390px;padding:16px;transform:scale(2.3);transform-origin:0 0">
+   <div class="tt">${ico('pin', 13, '#1f9a61')} Geofencing (Batasan Lokasi)</div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;border:1px solid #eef0f2;border-radius:9px;padding:9px 10px"><div><b style="font-size:9.5px">Status Pembatasan</b><small style="display:block;font-size:7px;color:#8b95a1">Karyawan wajib absen di kantor</small></div><div style="width:30px;height:17px;border-radius:9px;background:#1f9a61;position:relative"><div style="position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff"></div></div></div>
+   <div style="display:flex;gap:6px;margin-top:10px"><div style="flex:1;border:1px solid #e3e6ea;border-radius:7px;padding:7px 9px;font-size:8px;color:#9aa3ad">Cari gedung/alamat kantor...</div><div style="background:#e3f6ec;color:#1f9a61;font-size:8px;font-weight:700;border-radius:7px;padding:7px 10px">Cari</div></div>
+   <div style="font-size:6px;color:#9aa3ad;margin-top:6px">*Pindahkan Pin Merah untuk set titik koordinat.</div>
+   <div class="map">${map}</div></div>`, 'left:80px;top:470px;width:920px;height:1050px;overflow:hidden');
+  return { update(lt) { document.body.classList.remove('blk'); pop(pl, lt, 0, .35, 'translateX(-50%)'); slide(c2, lt, .05, 160, .5); }, events: [[0, 'pop']] };
+};
+// 7b. Riwayat Absen + "SEMUA KECATAT OTOMATIS"
+SCENES.ak_catat = (sc, r) => {
+  bg(r);
+  const pl = pill(r, sc.pill || 'ADA JAM + FOTONYA');
+  const card = add(r, 'div', 'card big', `<div class="ak" style="height:auto;background:#fff;border-radius:34px;padding-bottom:10px;width:390px;transform:scale(2.45)"><div class="rw" style="margin:0;padding:14px"><div class="t2">Riwayat Absen<span>Bulan Ini</span></div>
+  ${akRow('in', '16 Jul 2026', '13:15:48')}${akRow('out', '09 Jul 2026', '11:18:38')}${akRow('in', '09 Jul 2026', '09:27:25')}${akRow('in', '04 Jul 2026', '22:02:42')}</div></div>`, 'left:62px;top:560px;width:956px;height:640px;overflow:hidden');
+  const tag = add(r, 'div', 'otomatis', sc.otomatis || 'SEMUA<br>KECATAT OTOMATIS', 'left:160px;top:1300px;opacity:0');
+  const at = wt(sc, sc.kunci || 'kecatat', sc.dur * .5);
+  return { update(lt) { pop(pl, lt, 0, .35, 'translateX(-50%)'); slide(card, lt, .05, 160, .5); pop(tag, lt, at - .1, .3); }, events: [[0, 'pop'], [Math.max(0, at - .1), 'pop']] };
+};
+// 8b. buku absen -> Excel, "NGGAK PERLU LAGI"
+SCENES.ak_excel = (sc, r) => {
+  bg(r);
+  add(r, 'div', 'head', sc.judul || 'REKAP BUKU ABSEN<br>KE EXCEL?', 'top:140px;font-size:88px');
+  const book = add(r, 'div', 'abs', `<div style="position:relative;width:260px;height:320px;background:#fdf6e9;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.3)"><div style="position:absolute;left:0;top:0;bottom:0;width:22px;background:#d98a3d;border-radius:10px 0 0 10px"></div>${[60, 100, 140, 180].map(t => `<div style="position:absolute;left:60px;top:${t}px;width:160px;height:10px;background:#9ab6d8;border-radius:5px"></div>`).join('')}</div>`, 'left:150px;top:640px;opacity:0');
+  const arrow = add(r, 'div', 'head', '→', 'top:760px;font-size:120px;color:#fff;opacity:0');
+  const sheet = add(r, 'div', 'abs', `<div style="position:relative;width:260px;height:320px;background:#fff;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.3);overflow:hidden"><div style="height:46px;background:#1f9a61"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:14px">${Array(9).fill('<div style="background:#e3f6ec;height:60px;border-radius:4px"></div>').join('')}</div></div>`, 'left:700px;top:640px;opacity:0');
+  const stamp = add(r, 'div', 'telat', sc.stempel || 'NGGAK PERLU LAGI', 'left:220px;top:1080px;opacity:0;background:#e53950;font-size:48px');
+  const at = wt(sc, sc.kunci || 'lagi', sc.dur * .6);
+  return {
+    update(lt) { slide(book, lt, .2, 100, .5); fade(arrow, lt, .35); slide(sheet, lt, .25, 100, .5); pop(stamp, lt, at - .1, .3, 'rotate(-6deg)'); },
+    events: [[0, 'pop'], [Math.max(0, at - .1), 'stamp']]
   };
 };
 </script></body></html>

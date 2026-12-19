@@ -1,0 +1,76 @@
+{
+ "produk": "ak",
+ "vo": "vo.mp3",
+ "words": "vo_words.json",
+ "sumber": "S | Tanpa Mesin Absen Cukup HP (winning, CPA 7hr 30.434)",
+ "adegan": [
+  {
+   "tipe": "ak_vs",
+   "judul": "BARU BUKA<br>USAHA?",
+   "judul2": "UDAH MIKIR<br><span class=\"hl2\">RIBET DULUAN</span>?",
+   "kunci2": "udah",
+   "teks": "Baru buka usaha... udah mikir *ribet duluan*?"
+  },
+  {
+   "tipe": "ak_ribet",
+   "mulai": "mesin",
+   "teks": [
+    "Mesin absen itu harus *dibeli*...",
+    "dipasang di tembok, karyawan *antre*,",
+    "kalau rusak, *servis* lagi."
+   ]
+  },
+  {
+   "tipe": "ak_cukuphp",
+   "mulai": "mesinnya",
+   "pill": "CUKUP HP KARYAWAN",
+   "teks": "Di AbsenKlik, mesinnya ya *HP karyawan sendiri*."
+  },
+  {
+   "tipe": "ak_hp",
+   "mulai": "buka",
+   "pill": "2. TEKAN CLOCK IN",
+   "teks": "Buka, tekan *Clock In*,"
+  },
+  {
+   "tipe": "ak_selfiecam",
+   "mulai": "selfie",
+   "pill": "3. SELFIE",
+   "teks": "selfie... *Selesai*!"
+  },
+  {
+   "tipe": "ak_lokasi",
+   "mulai": "nah",
+   "pill": "CUMA DI LOKASI KERJA",
+   "teks": "Nah, absennya cuma bisa di *lokasi kerja*,"
+  },
+  {
+   "tipe": "ak_catat",
+   "mulai": "dan",
+   "pill": "ADA JAM + FOTONYA",
+   "teks": "dan semuanya langsung *kecatat otomatis*."
+  },
+  {
+   "tipe": "ak_excel",
+   "mulai": "nggak",
+   "teks": "Nggak perlu rekap buku absen ke Excel lagi."
+  },
+  {
+   "tipe": "ak_rekap",
+   "mulai": "tinggal",
+   "pill": "TINGGAL CETAK PDF",
+   "teks": "Tinggal cetak *PDF rekap*."
+  },
+  {
+   "tipe": "ak_harga",
+   "mulai": "cuma",
+   "teks": "Cuma *85 ribu*, sekali bayar, tanpa biaya bulanan."
+  },
+  {
+   "tipe": "ak_end",
+   "mulai": "klik",
+   "sub": "Cukup HP &bull; Tanpa mesin absen",
+   "teks": "Klik *Lihat Detail* sekarang."
+  }
+ ]
+}

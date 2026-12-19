@@ -1,0 +1,250 @@
+{
+ "total": 33.9,
+ "delay": 0.15,
+ "events": [
+  [
+   0,
+   "pop"
+  ],
+  [
+   1.75,
+   "whoosh"
+  ],
+  [
+   3.4379999999999997,
+   "whoosh"
+  ],
+  [
+   3.4379999999999997,
+   "pop"
+  ],
+  [
+   4.510000000000001,
+   "pop"
+  ],
+  [
+   5.4830000000000005,
+   "pop"
+  ],
+  [
+   7.2700000000000005,
+   "pop"
+  ],
+  [
+   8.950000000000001,
+   "pop"
+  ],
+  [
+   11.030000000000001,
+   "whoosh"
+  ],
+  [
+   11.030000000000001,
+   "pop"
+  ],
+  [
+   13.438,
+   "whoosh"
+  ],
+  [
+   13.438,
+   "pop"
+  ],
+  [
+   14.910000000000002,
+   "whoosh"
+  ],
+  [
+   14.910000000000002,
+   "pop"
+  ],
+  [
+   15.950000000000001,
+   "ding"
+  ],
+  [
+   16.749999999999996,
+   "whoosh"
+  ],
+  [
+   16.749999999999996,
+   "pop"
+  ],
+  [
+   19.709999999999997,
+   "whoosh"
+  ],
+  [
+   19.709999999999997,
+   "pop"
+  ],
+  [
+   20.929999999999996,
+   "pop"
+  ],
+  [
+   22.269999999999996,
+   "whoosh"
+  ],
+  [
+   22.269999999999996,
+   "pop"
+  ],
+  [
+   24.049999999999997,
+   "stamp"
+  ],
+  [
+   24.83,
+   "whoosh"
+  ],
+  [
+   24.83,
+   "pop"
+  ],
+  [
+   25.7035,
+   "pop"
+  ],
+  [
+   26.576999999999998,
+   "whoosh"
+  ],
+  [
+   26.927,
+   "ding"
+  ],
+  [
+   30.944,
+   "whoosh"
+  ],
+  [
+   31.394,
+   "pop"
+  ]
+ ],
+ "scenes": [
+  {
+   "tipe": "ak_vs",
+   "start": 0,
+   "end": 3.4379999999999997
+  },
+  {
+   "tipe": "ak_ribet",
+   "start": 3.4379999999999997,
+   "end": 11.030000000000001
+  },
+  {
+   "tipe": "ak_cukuphp",
+   "start": 11.030000000000001,
+   "end": 13.438
+  },
+  {
+   "tipe": "ak_hp",
+   "start": 13.438,
+   "end": 14.910000000000002
+  },
+  {
+   "tipe": "ak_selfiecam",
+   "start": 14.910000000000002,
+   "end": 16.749999999999996
+  },
+  {
+   "tipe": "ak_lokasi",
+   "start": 16.749999999999996,
+   "end": 19.709999999999997
+  },
+  {
+   "tipe": "ak_catat",
+   "start": 19.709999999999997,
+   "end": 22.269999999999996
+  },
+  {
+   "tipe": "ak_excel",
+   "start": 22.269999999999996,
+   "end": 24.83
+  },
+  {
+   "tipe": "ak_rekap",
+   "start": 24.83,
+   "end": 26.576999999999998
+  },
+  {
+   "tipe": "ak_harga",
+   "start": 26.576999999999998,
+   "end": 30.944
+  },
+  {
+   "tipe": "ak_end",
+   "start": 30.944,
+   "end": 33.9
+  }
+ ],
+ "captions": [
+  {
+   "text": "Baru buka usaha... udah mikir *ribet duluan*?",
+   "start": 0,
+   "end": 3.4379999999999997
+  },
+  {
+   "text": "Mesin absen itu harus *dibeli*...",
+   "start": 3.4379999999999997,
+   "end": 5.94
+  },
+  {
+   "text": "dipasang di tembok, karyawan *antre*,",
+   "start": 5.94,
+   "end": 8.299999999999999
+  },
+  {
+   "text": "kalau rusak, *servis* lagi.",
+   "start": 8.299999999999999,
+   "end": 11.030000000000001
+  },
+  {
+   "text": "Di AbsenKlik, mesinnya ya *HP karyawan sendiri*.",
+   "start": 11.030000000000001,
+   "end": 13.438
+  },
+  {
+   "text": "Buka, tekan *Clock In*,",
+   "start": 13.438,
+   "end": 14.910000000000002
+  },
+  {
+   "text": "selfie... *Selesai*!",
+   "start": 14.910000000000002,
+   "end": 16.749999999999996
+  },
+  {
+   "text": "Nah, absennya cuma bisa di *lokasi kerja*,",
+   "start": 16.749999999999996,
+   "end": 19.709999999999997
+  },
+  {
+   "text": "dan semuanya langsung *kecatat otomatis*.",
+   "start": 19.709999999999997,
+   "end": 22.269999999999996
+  },
+  {
+   "text": "Nggak perlu rekap buku absen ke Excel lagi.",
+   "start": 22.269999999999996,
+   "end": 24.83
+  },
+  {
+   "text": "Tinggal cetak *PDF rekap*.",
+   "start": 24.83,
+   "end": 26.576999999999998
+  },
+  {
+   "text": "Cuma *85 ribu*, sekali bayar, tanpa biaya bulanan.",
+   "start": 26.576999999999998,
+   "end": 30.944
+  },
+  {
+   "text": "Klik *Lihat Detail* sekarang.",
+   "start": 30.944,
+   "end": 33.9
+  }
+ ]
+}
