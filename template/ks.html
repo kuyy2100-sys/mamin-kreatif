@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== SIKOSKOSAN — gaya video V7 "3 Kesalahan Pemilik Kos Baru" (kuning garis miring, Nunito Black, teks putih outline hitam, sorot kuning) ===== */
+@font-face{font-family:NU;font-weight:800;src:url(fonts/nunito-latin-800-normal.woff2)}
+@font-face{font-family:NU;font-weight:900;src:url(fonts/nunito-latin-900-normal.woff2)}
+body{font-family:NU,sans-serif}
+.bg{position:absolute;inset:0;background:url(aset/ks/bg.png)}
+.ft{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+.dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.12) 40%,rgba(0,0,0,.18) 70%,rgba(0,0,0,.34))}
+.tt{position:absolute;left:30px;right:30px;text-align:center;font-family:NU;font-weight:900;line-height:1.16;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+.tt b{color:#FFD21F;font-weight:900}
+#cap{left:30px;right:30px;top:1452px;text-align:center;font-family:NU;font-weight:900;font-size:78px;line-height:1.12;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.35)}
+#cap .hl{color:#FFD21F}
+.kuning #cap{top:1680px;font-size:70px}
+.nocap #cap{display:none}
+.kes{position:absolute;left:82px;top:168px;font-family:NU;font-weight:900;font-size:66px;color:#111;letter-spacing:.5px}
+.big{position:absolute;left:0;right:0;top:520px;text-align:center;font-family:NU;font-weight:900;font-size:900px;line-height:820px;color:#111;text-shadow:24px 24px 0 #000}
+.pill{position:absolute;left:50%;top:1420px;transform:translateX(-50%);white-space:nowrap;background:#111;color:#FFD21F;font-family:NU;font-weight:900;font-size:68px;padding:12px 42px 18px;border-radius:26px}
+.mock{position:absolute;filter:drop-shadow(0 18px 24px rgba(120,80,0,.18))}
+.ck{position:absolute;left:80px;width:920px;height:210px;background:#111;border-radius:40px;box-shadow:0 14px 26px rgba(120,80,0,.25);display:flex;align-items:center;padding:0 40px 0 56px;font-family:NU;font-weight:900;color:#fff;font-size:68px}
+.ck .n{color:#FFD21F;font-size:150px;width:136px;line-height:1}
+.ck .c{margin-left:auto;width:122px;height:122px;border-radius:50%;background:#2EAE5B;display:flex;align-items:center;justify-content:center}
+.endimg{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 45%}
+</style></head><body><div id="stage"></div><div id="cap"></div>
+<script src="common.js"></script>
+<script>
+const tmark = s => String(s).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/\|/g, '<br>');
+function bg(r) { add(r, 'div', 'bg'); }
+function mode(m) { const b = document.body.classList; b.toggle('kuning', m === 'kuning'); b.toggle('nocap', m === 'nocap'); }
+function judul(r, sc, key, top, size, at) {
+  return add(r, 'div', 'tt', tmark(sc[key] || ''), `top:${sc.judulTop || top}px;font-size:${sc.judulSize || size}px;${at ? 'opacity:0' : ''}`);
+}
+function swap(t, t2, k2, lt) {
+  if (!t2 || lt < k2) { pop(t, lt, 0, .3); if (t2) t2.style.opacity = 0; }
+  else { t.style.opacity = 0; pop(t2, lt, k2, .3); }
+}
+
+// 1. FOOTAGE + judul atas (putih, kata *kuning*), takarir di bawah
+SCENES.ks_footage = (sc, r) => {
+  const img = seqImg(r, sc.footage || 'ks_perancah', 'ft');
+  if (sc.gelap !== false) add(r, 'div', 'dim');
+  const t = judul(r, sc, 'judul', 268, 86);
+  const t2 = sc.judul2 ? judul(r, sc, 'judul2', 268, 86, 1) : null;
+  const k2 = sc.judul2 ? wt(sc, sc.kunci2 || '', sc.dur * .5) : 1e9;
+  const z0 = sc.zoomDari || 1.0, z1 = sc.zoomKe || 1.07;
+  return {
+    update(lt) { mode('footage'); seqSet(img, lt + (sc.mulaiFootage || 0), true); if (sc.fokus) img.style.transformOrigin = sc.fokus; img.style.transform = `scale(${z0 + (z1 - z0) * cl(lt / sc.dur)})`; swap(t, t2, k2, lt); },
+    events: sc.judul2 ? [[0, 'pop'], [k2, 'pop']] : [[0, 'pop']]
+  };
+};
+// 2. KESALAHAN + angka raksasa + pil hitam
+SCENES.ks_angka = (sc, r) => {
+  bg(r);
+  const k = add(r, 'div', 'kes', sc.atas || 'KESALAHAN');
+  const n = add(r, 'div', 'big', sc.angka || '1');
+  const p = add(r, 'div', 'pill', sc.label || '');
+  return {
+    update(lt) { mode(sc.takarir ? 'kuning' : 'nocap'); fade(k, lt, 0, .2); pop(n, lt, 0, .35); slide(p, lt, .15, 40, .3, 'translateX(-50%)'); },
+    events: [[0, 'pop']]
+  };
+};
+// 3. MOCKUP (HP / dokumen / peta) di latar kuning, judul atas, takarir bawah
+SCENES.ks_mockup = (sc, r) => {
+  bg(r);
+  const t = judul(r, sc, 'judul', 128, 66);
+  const im = add(r, 'img', 'mock', null, `left:${sc.x != null ? sc.x : 0}px;top:${sc.y || 262}px;${sc.lebar ? `width:${sc.lebar}px;` : ''}`);
+  im.src = 'aset/ks/' + (sc.gambar || 'hp_kalkulator') + '.png';
+  const masuk = sc.masuk || 'naik';
+  return {
+    update(lt) {
+      mode('kuning');
+      if (sc.x == null && im.naturalWidth && !im._c) { im._c = 1; im.style.left = ((1080 - (sc.lebar || im.naturalWidth)) / 2) + 'px'; }
+      pop(t, lt, 0, .3);
+      const p = ease.out(cl(lt / .45));
+      const z = 1 + (sc.zoom || .03) * cl(lt / sc.dur);
+      im.style.opacity = cl(p * 2);
+      im.style.transform = masuk === 'kanan' ? `translateX(${(1 - p) * 700}px) scale(${z})` : `translateY(${(1 - p) * 120}px) scale(${z})`;
+    },
+    events: [[0, 'pop']]
+  };
+};
+// 4. CHECKLIST "Dijawab SiKosKosan" (kartu hitam muncul satu-satu)
+SCENES.ks_cek = (sc, r) => {
+  bg(r);
+  const t = judul(r, sc, 'judul', 150, 104);
+  const items = sc.item || ['Harga & modal', 'Perjanjian', 'Uang terpisah'];
+  const tops = [515, 775, 1035];
+  const kunci = sc.kunci || [];
+  const at = items.map((_, i) => kunci[i] ? wt(sc, kunci[i], i * .5) : i * (sc.jeda || .45));
+  const els = items.map((x, i) => add(r, 'div', 'ck', `<span class="n">${i + 1}</span>${x}<span class="c">${ico('check', 78, '#fff', 3)}</span>`, `top:${tops[i]}px;opacity:0`));
+  return { update(lt) { mode('kuning'); pop(t, lt, 0, .3); els.forEach((e, i) => slidex(e, lt, at[i], -500, .35)); }, events: at.map(a => [a, 'pop']) };
+};
+// 5. PENUTUP: kartu harga asli (statis seperti video sumber)
+SCENES.ks_end = (sc, r) => {
+  const im = add(r, 'img', 'endimg'); im.src = 'aset/ks/' + (sc.gambar || 'end') + '.png';
+  return { update(lt) { mode('nocap'); im.style.transform = `scale(${1 + .02 * cl(lt / sc.dur)})`; }, events: [[0, 'pop']] };
+};
+</script></body></html>

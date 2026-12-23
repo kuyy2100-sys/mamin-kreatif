@@ -72,4 +72,10 @@ Footage V3 (sb_hp, sb_bola, sb_udara, sb_kaki, sb_tangan) BELUM ada versi bersih
 Footage (template/aset): sk_kerja (pria di komputer), sk_pusing (wanita pusing), sk_ketik (tangan ngetik), sk_frustrasi, sk_laptop, sk_kertas, sk_rapat.
 Judul: baris dipisah `|`, `*kata*` = kuning. Contoh lengkap (replika V2): `video/2026-12-23_SK_TemplateUji/config.json`. Penutup VO gaya sumber: "...87 ribu, pakai kupon SIKLUS jadi 84 ribu. Klik beli sekarang."
 
+### SIKOSKOSAN — `"produk":"ks"` (gaya video V7 "3 Kesalahan Pemilik Kos Baru": latar kuning garis miring persis sumber, Nunito Black putih outline hitam, sorot kuning)
+`ks_footage` (footage + judul atas, opsi `judul2`/`kunci2`, `mulaiFootage`, `zoomDari`/`zoomKe`) → `ks_angka` ("KESALAHAN" + angka raksasa `angka` + pil hitam `label`, takarir disembunyikan) →
+`ks_mockup` (gambar asli dari video sumber di template/aset/ks: hp_kalkulator, hp_balikmodal, hp_kas, hp_anggaran, dok_tumpuk (y 350), dok_lurus (y 372), peta (y 552, judulTop 290); `masuk`:"kanan"|"naik") →
+`ks_cek` (judul "Dijawab|*SiKosKosan*" + 3 kartu hitam bernomor centang hijau, `item`) → `ks_end` (kartu harga asli Rp87rb, kupon KOSRAPI, BELI SEKARANG).
+Footage V7 (ks_perancah, ks_bata, ks_denah, ks_pekerja, ks_meja, ks_siluet) BELUM ada versi bersih — tunggu file mentah dari Mamin; pria di komputer pakai sk_kerja. Contoh lengkap: `video/2026-12-23_KS_TemplateUji/config.json`.
+
 `teks` = takarir (string atau daftar potongan), `*kata*` = sorot warna.

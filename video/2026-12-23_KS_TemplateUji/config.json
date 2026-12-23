@@ -1,0 +1,31 @@
+{
+ "produk": "ks",
+ "vo": "vo.mp3",
+ "words": "vo_words.json",
+ "sumber": "V7 | 3 kesalahan pemilik kos baru (replika uji template)",
+ "adegan": [
+  {"tipe": "ks_footage", "footage": "ks_perancah", "judul": "*3* kesalahan|pemilik kos baru", "teks": ["Baru mau buka kos,", "atau baru mewarisi"]},
+  {"tipe": "ks_footage", "mulai": "kos orang", "footage": "ks_bata", "judul": "*3* kesalahan|pemilik kos baru", "teks": "kos orang tua?"},
+  {"tipe": "ks_footage", "mulai": "jangan", "footage": "ks_denah", "judul": "*3* kesalahan|pemilik kos baru", "teks": ["Jangan ulangi *tiga*", "kesalahan ini."]},
+  {"tipe": "ks_angka", "mulai": "satu", "angka": "1", "label": "Harga ikut tetangga"},
+  {"tipe": "ks_footage", "mulai": "pasang", "footage": "ks_pekerja", "judul": "*Harga* ikut|*tetangga*", "teks": ["Pasang *harga* ikut-ikutan", "tetangga."]},
+  {"tipe": "ks_footage", "mulai": "padahal", "footage": "ks_bata2", "judul": "Bangunan, fasilitas,|biaya: *beda*", "teks": ["Padahal bangunan,", "fasilitas,", "dan biayamu *beda*."]},
+  {"tipe": "ks_mockup", "mulai": "hitung", "gambar": "hp_kalkulator", "masuk": "kanan", "judul": "Hitung *harga* & *balik*|*modal*", "teks": ["Hitung dulu *harga*", "per kamar dan"]},
+  {"tipe": "ks_mockup", "mulai": "kapan", "gambar": "hp_balikmodal", "judul": "Hitung *harga* & *balik*|*modal*", "teks": "kapan modalmu balik."},
+  {"tipe": "ks_angka", "mulai": "dua", "angka": "2", "label": "Masuk tanpa perjanjian"},
+  {"tipe": "ks_footage", "mulai": "penyewa", "footage": "ks_meja", "judul": "Masuk tanpa|*perjanjian*", "teks": ["Penyewa masuk cuma", "modal salaman.", "Nggak ada *perjanjian*,", "nggak ada catatan", "kondisi kamar."]},
+  {"tipe": "ks_mockup", "mulai": "begitu", "gambar": "dok_tumpuk", "y": 350, "judul": "= ribut *deposit*,|tanpa bukti", "teks": ["Begitu mereka keluar,", "kamu ribut soal", "*deposit*,", "dan kamu nggak", "punya bukti."]},
+  {"tipe": "ks_angka", "mulai": "tiga", "angka": "3", "label": "Uang kos campur"},
+  {"tipe": "ks_footage", "mulai": "uang", "footage": "sk_kerja", "judul": "Uang kos campur|*uang pribadi*", "teks": ["Uang kos campur", "sama uang *pribadi*."]},
+  {"tipe": "ks_footage", "mulai": "kelihatannya", "footage": "sk_kerja", "mulaiFootage": 3, "judul": "Atap bocor.", "judul2": "Atap bocor.|Dana perbaikan:|*Rp0*", "kunci2": "ternyata", "teks": ["Kelihatannya untung,", "ternyata dana perbaikan", "nggak ada waktu", "atap bocor."]},
+  {"tipe": "ks_cek", "mulai": "ketiganya", "judul": "Dijawab|*SiKosKosan*", "teks": ["Ketiganya sudah dijawab", "di *SiKosKosan*."]},
+  {"tipe": "ks_mockup", "mulai": "kalkulator", "gambar": "hp_kalkulator", "judul": "Kalkulator *harga* & balik|modal", "judulSize": 60, "teks": ["Kalkulator *harga* sewa", "dan balik modal."]},
+  {"tipe": "ks_mockup", "mulai": "perjanjian", "gambar": "dok_lurus", "y": 372, "judul": "*Perjanjian* · berita acara ·|kuitansi", "judulSize": 58, "teks": ["*Perjanjian* sewa,", "berita acara kamar,", "kuitansi *deposit*."]},
+  {"tipe": "ks_mockup", "mulai": "buku", "gambar": "hp_kas", "judul": "Buku kas · anggaran · dana|cadangan", "judulSize": 58, "teks": ["Buku kas,", "anggaran tahunan,"]},
+  {"tipe": "ks_mockup", "mulai": "dan dana", "gambar": "hp_anggaran", "judul": "Buku kas · anggaran · dana|cadangan", "judulSize": 58, "zoom": 0.01, "teks": "dan dana cadangan."},
+  {"tipe": "ks_mockup", "mulai": "totalnya", "gambar": "peta", "y": 552, "judulTop": 290, "judulSize": 76, "judul": "*99 FILE* · *8 TAHAP*", "teks": ["Totalnya *99* file,", "dari kamar kosong", "sampai laporan bulanan."]},
+  {"tipe": "ks_footage", "mulai": "87", "footage": "ks_siluet", "judul": "*Rp87.000* sekali|bayar", "teks": ["*87* ribu,", "sekali bayar."]},
+  {"tipe": "ks_footage", "mulai": "mulai", "footage": "ks_perancah2", "judul": "Mulai dengan|*sistem*, bukan|coba-coba", "teks": ["Mulai kos pertamamu", "dengan *sistem*,", "bukan coba-coba."]},
+  {"tipe": "ks_end", "mulai": "klik", "teks": "Klik beli sekarang."}
+ ]
+}
