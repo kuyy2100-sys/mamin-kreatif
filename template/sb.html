@@ -1,0 +1,168 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== SIBOLAKU — gaya video V3 "Tiga Kesalahan" (latar terang lavender, ungu #3B1E7A, judul kartu putih) ===== */
+@font-face{font-family:FSX;font-weight:700;src:url(fonts/fira-sans-extra-condensed-latin-700-normal.woff2)}
+@font-face{font-family:FSX;font-weight:800;src:url(fonts/fira-sans-extra-condensed-latin-800-normal.woff2)}
+@font-face{font-family:FSX;font-weight:900;src:url(fonts/fira-sans-extra-condensed-latin-900-normal.woff2)}
+@font-face{font-family:FS;font-weight:500;src:url(fonts/fira-sans-latin-500-normal.woff2)}
+@font-face{font-family:FS;font-weight:600;src:url(fonts/fira-sans-latin-600-normal.woff2)}
+@font-face{font-family:FS;font-weight:700;src:url(fonts/fira-sans-latin-700-normal.woff2)}
+@font-face{font-family:FS;font-weight:800;src:url(fonts/fira-sans-latin-800-normal.woff2)}
+body{font-family:FS,sans-serif}
+.bg{position:absolute;inset:0;background:#F6F5FB}
+.ft{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.ftd{position:absolute;inset:0;background:rgba(10,6,25,.12)}
+#cap{left:40px;right:40px;top:1290px;text-align:center;font-family:FS;font-weight:700;font-size:54px;line-height:1.32;color:#fff}
+#cap .cb{background:rgba(42,26,84,.94);padding:2px 18px 6px;border-radius:12px}
+#cap .hl{color:#fff}
+.endcap #cap{display:none}
+/* angka bulat + label */
+.num{position:absolute;left:330px;top:380px;width:420px;height:420px;border-radius:50%;background:#3B1E7A;color:#fff;font-family:FSX;font-weight:900;font-size:330px;line-height:420px;text-align:center}
+.lab{position:absolute;left:60px;right:60px;top:880px;text-align:center;color:#1E0F45;font-family:FSX;font-weight:900;font-size:78px;line-height:1.17;letter-spacing:-.5px}
+/* kartu judul putih */
+.tc{position:absolute;left:50%;top:298px;transform:translateX(-50%);background:#fff;border-radius:30px;padding:30px 40px 34px;text-align:center;font-family:FSX;font-weight:900;font-size:112px;line-height:1.02;color:#1E0F45;letter-spacing:-1px;box-shadow:0 14px 40px rgba(20,10,60,.16);white-space:nowrap}
+.tc .hl,.tc b{color:#3B1E7A;font-weight:900}
+/* jendela file */
+.win{position:absolute;left:48px;width:984px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(30,15,69,.22),0 2px 0 rgba(30,15,69,.05);transform-origin:50% 0}
+.win .bar{height:60px;background:#ECE8F7;display:flex;align-items:center;padding:0 22px;gap:12px;font-family:FS;font-weight:700;font-size:25px;color:#1E0F45}
+.win .dot{width:20px;height:20px;border-radius:50%}
+.win .in{padding:26px 28px 0;font-family:Arial,'Liberation Sans',Helvetica,sans-serif;color:#1B1730;overflow:hidden}
+.win .jd{background:#1E0F45;color:#fff;font-size:34px;font-weight:700;padding:10px 4px;line-height:1.3}
+.win .sb{font-size:20px;color:#5C5873;margin:8px 2px 26px}
+.win table{border-collapse:collapse;table-layout:fixed}
+.win td{border:1.5px solid #DDD9EA;font-size:22px;height:36px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:34px}
+.win tr.h td{background:#3B1E7A;color:#fff;font-weight:700;text-align:center;height:70px;border-color:#5a3f98}
+/* checklist */
+.ck{position:absolute;left:135px;width:800px;height:128px;background:#fff;border-radius:18px;border:2px solid #EAE7F3;display:flex;align-items:center;gap:26px;padding:0 32px;font-family:FSX;font-weight:800;font-size:66px;color:#1E0F45;box-shadow:0 8px 24px rgba(30,15,69,.06)}
+.ck i{width:76px;height:76px;border-radius:50%;background:#3B1E7A;display:flex;align-items:center;justify-content:center;flex:none}
+/* penutup */
+.logo{position:absolute;left:240px;width:600px}
+.e1{position:absolute;left:0;right:0;text-align:center;font-family:FS;font-weight:500;font-size:41px;color:#1E0F45}
+.e2{position:absolute;left:0;right:0;text-align:center;font-family:FSX;font-weight:800;font-size:72px;color:#8F8BA6}
+.e2 span{position:relative}.e2 span:after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:7px;background:#EF4B4B;border-radius:3px}
+.e3{position:absolute;left:0;right:0;text-align:center;font-family:FS;font-weight:800;font-size:186px;line-height:1;color:#3B1E7A;letter-spacing:-4px}
+.e4{position:absolute;left:0;right:0;text-align:center;font-family:FS;font-weight:700;font-size:39px;color:#1E0F45}
+.btn{position:absolute;left:140px;width:800px;height:150px;border-radius:30px;background:#3B1E7A;color:#fff;font-family:FSX;font-weight:800;font-size:84px;display:flex;align-items:center;justify-content:center;letter-spacing:-.5px}
+.e5{position:absolute;left:0;right:0;text-align:center;font-family:FS;font-weight:500;font-size:29px;color:#5C5873}
+</style></head><body><div id="stage"></div><div id="cap"></div>
+<script src="common.js"></script>
+<script>
+const P = '#3B1E7A', D = '#1E0F45';
+const tmark = s => String(s).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/\|/g, '<br>');
+function bg(r) { add(r, 'div', 'bg'); }
+function footage(r, sc) {           // footage asli full-bleed (template/aset/<nama>.mp4)
+  const img = seqImg(r, sc.footage || 'sb_bola', 'ft');
+  if (sc.gelap !== false) add(r, 'div', 'ftd');
+  return img;
+}
+// pewarnaan otomatis seperti conditional formatting di file asli
+const CF = {
+  A: ['#FCE3E3', '#B42318', 1], S: ['#FFF1C4', '#8A6100', 1], I: ['#ECEAF3', '#4A4760', 0],
+  'Aman': ['#DFF3E3', '#1E6B35', 1], 'Perlu dicek': ['#FFF0C2', '#7A5A00', 1], 'Bahaya': ['#FCE3E3', '#B42318', 1],
+  'Lunas': ['#DFF3E3', '#1E6B35', 0], 'Nunggak': ['#FCE3E3', '#B42318', 1],
+};
+// jendela file Excel dari JSON (template/sb_xlsx.py)
+function win(r, sc, top) {
+  const d = sc._data;
+  const kol = sc.kolom || d.header.map((_, i) => i);
+  const lebar = kol.map(i => (sc.lebar && sc.lebar[kol.indexOf(i)]) || d.lebar[i] * (sc.skalaKolom || 1.6));
+  const rows = d.baris.slice(0, sc.baris || 10);
+  const td = (c, isH) => {
+    let bgc = c.bg, fc = c.fc, b = c.b;
+    const cf = !isH && CF[c.v];
+    if (cf) { bgc = cf[0]; fc = cf[1]; b = b || cf[2]; }
+    const al = isH ? 'center' : (c.al || 'left');
+    return `<td style="${bgc && !isH ? `background:${bgc};` : ''}${fc && !isH ? `color:${fc};` : ''}${b ? 'font-weight:700;' : ''}text-align:${al}">${c.v}</td>`;
+  };
+  const tb = `<table style="width:${lebar.reduce((a, b) => a + b, 0)}px"><colgroup>${lebar.map(w => `<col style="width:${w}px">`).join('')}</colgroup>` +
+    `<tr class="h">${kol.map(i => td(d.header[i], 1)).join('')}</tr>` +
+    rows.map(rw => `<tr>${kol.map(i => td(rw[i], 0)).join('')}</tr>`).join('') + '</table>';
+  const w = add(r, 'div', 'win',
+    `<div class="bar"><span class="dot" style="background:#EF4B4B"></span><span class="dot" style="background:#F5A524"></span><span class="dot" style="background:#22B14C"></span><span style="margin-left:14px">${sc.file}</span></div>` +
+    `<div class="in" style="height:${sc.tinggi || 640}px">${sc.tanpaJudul ? '' : `<div class="jd">${sc.judulSheet || d.judul}</div><div class="sb">${sc.subSheet != null ? sc.subSheet : d.sub}</div>`}<div class="tbw" style="transform-origin:0 0;transform:translateX(${-(sc.geser || 0)}px)">${tb}</div></div>`,
+    `top:${top}px`);
+  return w;
+}
+
+// 1. ANGKA BULAT + label (hook "3 kesalahan", lalu "1", "2", "3")
+SCENES.sb_angka = (sc, r) => {
+  bg(r);
+  const n = add(r, 'div', 'num', sc.angka || '3');
+  const l = add(r, 'div', 'lab', tmark(sc.label || ''));
+  return {
+    update(lt) { document.body.classList.remove('endcap'); pop(n, lt, 0, .35); slide(l, lt, .08, 40, .35); zoom(r.firstChild, lt, sc.dur, 1, 1); },
+    events: [[0, 'pop']]
+  };
+};
+// 2. FOOTAGE + kartu judul putih
+SCENES.sb_footage = (sc, r) => {
+  const img = footage(r, sc);
+  const t = add(r, 'div', 'tc', tmark(sc.judul || ''));
+  if (sc.judulTop) t.style.top = sc.judulTop + 'px';
+  return {
+    update(lt) { document.body.classList.remove('endcap'); seqSet(img, lt + (sc.mulaiFootage || 0), true); zoom(img, lt, sc.dur, 1.0, sc.zoom || 1.06); pop(t, lt, 0, .32, 'translateX(-50%)'); },
+    events: [[0, 'pop']]
+  };
+};
+// 3. FILE: kartu judul + jendela Excel (data dari JSON file asli), zoom pelan
+SCENES.sb_file = (sc, r) => {
+  bg(r);
+  const w = win(r, sc, sc.winTop || 560);
+  const t = add(r, 'div', 'tc', tmark(sc.judul || ''));
+  t.style.zIndex = 3;
+  if (sc.judulTop) t.style.top = sc.judulTop + 'px';
+  if (sc.judulSize) t.style.fontSize = sc.judulSize + 'px';
+  const z0 = sc.zoomDari || 1, z1 = sc.zoomKe || 1.06;
+  const t2 = sc.judul2 ? wt(sc, sc.kunci2 || '', sc.dur * .5) : null;
+  const tt2 = sc.judul2 ? add(r, 'div', 'tc', tmark(sc.judul2), 'opacity:0;z-index:4') : null;
+  if (tt2 && sc.judulTop) tt2.style.top = sc.judulTop + 'px';
+  return {
+    update(lt) {
+      document.body.classList.remove('endcap');
+      if (!sc.judulTop && !t._pos) { t._pos = 1; const wt0 = sc.winTop || 560; t.style.top = (wt0 + 24 - t.offsetHeight) + 'px'; if (tt2) tt2.style.top = (wt0 + 24 - tt2.offsetHeight) + 'px'; }
+      const p = ease.out(cl(lt / .45));
+      w.style.opacity = cl(p * 2);
+      w.style.transform = `translateY(${(1 - p) * 90}px) scale(${z0 + (z1 - z0) * cl(lt / sc.dur)})`;
+      pop(t, lt, 0, .32, 'translateX(-50%)');
+      if (tt2 && lt >= t2) { t.style.opacity = 0; tt2.style.opacity = 1; tt2.style.transform = 'translateX(-50%)'; } else if (tt2) tt2.style.opacity = 0;
+    },
+    events: t2 ? [[0, 'pop'], [t2, 'pop']] : [[0, 'pop']]
+  };
+};
+// 4. CHECKLIST (SIBOLAKU bantu tiga-tiganya)
+SCENES.sb_cek = (sc, r) => {
+  bg(r);
+  const items = sc.item || ['KU otomatis', 'Kurikulum + 60 drill', 'Absensi % kehadiran'];
+  const tops = sc.tops || [621, 790, 960];
+  const els = items.map((t, i) => add(r, 'div', 'ck', `<i>${ico('check', 50, '#C8F03C', 3.4)}</i>${t}`, `top:${tops[i]}px;opacity:0`));
+  const at = items.map((_, i) => i * (sc.jeda != null ? sc.jeda : .18));
+  return { update(lt) { document.body.classList.remove('endcap'); els.forEach((e, i) => slide(e, lt, at[i], 40, .3)); }, events: at.map(a => [a, 'pop']) };
+};
+// 5. PENUTUP: logo + harga + tombol
+SCENES.sb_end = (sc, r) => {
+  bg(r);
+  const lg = add(r, 'img', 'logo', null, 'top:315px'); lg.src = 'aset/sb/sibolaku-logo-utama.svg';
+  const e1 = add(r, 'div', 'e1', sc.sub || '99 file kelola SSB · Excel · Word · PDF', 'top:558px');
+  const e2 = add(r, 'div', 'e2', `<span>${sc.coret || 'Rp287.000'}</span>`, 'top:690px');
+  const e3 = add(r, 'div', 'e3', sc.harga || 'Rp87.000', 'top:812px');
+  const e4 = add(r, 'div', 'e4', sc.kupon || 'Kupon SIBOLAKU: bayar Rp84.000 · sekali bayar', 'top:1012px');
+  const bt = add(r, 'div', 'btn', sc.tombol || 'KLIK BELI SEKARANG', 'top:1140px');
+  const e5 = add(r, 'div', 'e5', sc.catatan || 'Contoh data: SSB fiktif', 'top:1328px');
+  return {
+    update(lt) {
+      if (sc.tanpaTakarir !== false) document.body.classList.add('endcap');
+      fade(lg, lt, 0, .25); fade(e1, lt, .05, .25); fade(e2, lt, .1, .25); pop(e3, lt, .12, .38); fade(e4, lt, .2, .25);
+      pop(bt, lt, .28, .38); fade(e5, lt, .3, .25);
+    },
+    events: [[.12, 'pop'], [.28, 'pop']]
+  };
+};
+
+// muat data JSON file Excel sebelum setup
+const _setup = window.setup;
+window.setup = async tl => {
+  for (const sc of tl.scenes) if (sc.data) sc._data = await (await fetch('aset/sb/' + sc.data)).json();
+  return _setup(tl);
+};
+</script></body></html>

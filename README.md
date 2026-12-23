@@ -58,4 +58,11 @@ Tambahan (tiru video E2 persis, 14 Des): `bs_judul` (hook: judul + sheet kosong)
 `hpp_app1` (Racikan Bahan Baku, LANGKAH 1) → `hpp_app2` (HPP + harga Offline/Ojol, LANGKAH 3) → `hpp_untung` (untung tiap porsi) → `hpp_end` (Rp89.000 + LIHAT DETAIL).
 Angka dihitung dari `racik` [[bahan, takaran, susut, subtotal]], `margin` (38), `komisi` (20). Contoh: `video/2026-12-13_HPP_AyamGeprek_v4/config.json`.
 
+### SIBOLAKU — `"produk":"sb"` (gaya video V3 "Tiga Kesalahan": latar lavender #F6F5FB, ungu #3B1E7A/#1E0F45, kartu judul putih, takarir pill ungu)
+`sb_angka` (bulatan ungu + angka besar `angka`, label `label`) → `sb_footage` (footage full-bleed `footage`=nama file di template/aset tanpa .mp4, kartu judul `judul`) →
+`sb_file` (kartu judul + jendela Excel; `data` = JSON di template/aset/sb dibuat dengan `python3 template/sb_xlsx.py <xlsx> <sheet> <baris_header> <jumlah_baris> <kol_awal> <kol_akhir> out.json`, `file` = nama file di bar, opsi `kolom`, `baris`, `skalaKolom`, `zoomDari`/`zoomKe`, `judul2`+`kunci2`) →
+`sb_cek` (3 kartu centang `item`) → `sb_end` (logo, Rp287.000 coret → Rp87.000, kupon Rp84.000, tombol KLIK BELI SEKARANG, takarir disembunyikan).
+Judul: `*kata*` = ungu terang, `|` = baris baru. Contoh lengkap (replika V3): `video/2026-12-23_SB_TemplateUji/config.json`. Penutup VO gaya sumber: "Cek link di bawah ya."
+Footage V3 (sb_hp, sb_bola, sb_udara, sb_kaki, sb_tangan) BELUM ada versi bersih — tunggu file asli dari Mamin; jangan pakai potongan video iklan yang masih ada teksnya.
+
 `teks` = takarir (string atau daftar potongan), `*kata*` = sorot warna.
