@@ -1,0 +1,145 @@
+{
+ "produk": "sk",
+ "vo": "vo.mp3",
+ "words": "vo_words.json",
+ "sumber": "V2 | 34 tabel, diketik ulang lagi (replika uji template)",
+ "adegan": [
+  {
+   "tipe": "sk_judul",
+   "judul": "*34 TABEL*|LAMPIRAN",
+   "teks": "34 tabel lampiran profil."
+  },
+  {
+   "tipe": "sk_footage",
+   "mulai": "diketik",
+   "footage": "sk_kerja",
+   "judul": "DIKETIK|*SATU PER SATU*",
+   "judul2": "GRAFIK|*SATU PER SATU*",
+   "kunci2": "grafik",
+   "zoomDari": 1.0,
+   "zoomKe": 1.06,
+   "teks": [
+    "Diketik satu per satu.",
+    "Grafik,",
+    "dibuat satu per satu."
+   ]
+  },
+  {
+   "tipe": "sk_footage",
+   "mulai": "lalu",
+   "footage": "sk_pusing",
+   "judul": "JAM|*23.00*",
+   "judul2": "*H-2*|TENGGAT",
+   "kunci2": "dua",
+   "zoomDari": 1.05,
+   "zoomKe": 1.15,
+   "teks": [
+    "Lalu kalimat analisis ditulis jam 23.00...",
+    "dua hari sebelum tenggat."
+   ],
+   "fokus": "50% 40%"
+  },
+  {
+   "tipe": "sk_judul",
+   "mulai": "setiap",
+   "judul": "SETIAP TAHUN|BEGITU",
+   "teks": "Setiap tahun begitu."
+  },
+  {
+   "tipe": "sk_judul",
+   "mulai": [
+    "tahun",
+    "kau"
+   ],
+   "judul": "TAHUN INI|*TIDAK HARUS*",
+   "teks": [
+    "Tahun ini,",
+    "tidak harus."
+   ]
+  },
+  {
+   "tipe": "sk_file",
+   "mulai": "di",
+   "gambar": "t0203_input",
+   "winTop": 650,
+   "judul": "ISI|*5 LEMBAR INPUT*",
+   "teks": [
+    "Di SIKLUSKES,",
+    "Anda isi 5 lembar input."
+   ]
+  },
+  {
+   "tipe": "sk_file",
+   "mulai": "34",
+   "gambar": "t0203_daftar",
+   "judul": "*34 TABEL*|TERISI SENDIRI",
+   "teks": "34 tabel lampiran terisi sendiri."
+  },
+  {
+   "tipe": "sk_file",
+   "mulai": "grafik",
+   "gambar": "t0204_grafik",
+   "judul": "GRAFIK PER DESA|*+ GARIS TARGET*",
+   "teks": [
+    "Grafik per desa lengkap dengan garis target,",
+    "tinggal salin."
+   ]
+  },
+  {
+   "tipe": "sk_file",
+   "mulai": "bahkan",
+   "gambar": "t0206_kalimat",
+   "judul": "KALIMAT ANALISIS|*DITULIS EXCEL*",
+   "teks": [
+    "Bahkan kalimat angkanya ditulis Excel:",
+    "capaian,",
+    "selisih dengan tahun lalu,",
+    "desa tertinggi dan terendah."
+   ]
+  },
+  {
+   "tipe": "sk_file",
+   "mulai": "tim",
+   "gambar": "t0206_kalimat",
+   "judul": "TIM TAMBAH|*PENYEBAB & RENCANA*",
+   "zoomDari": 1.035,
+   "zoomKe": 1.06,
+   "teks": "Tim tinggal menambahkan penyebab dan rencana."
+  },
+  {
+   "tipe": "sk_file",
+   "mulai": "lalu",
+   "gambar": "t0603_matriks",
+   "winTop": 556,
+   "judul": "MASALAH|*PRIORITAS*",
+   "teks": "Lalu masalah prioritas tersaring dari data,"
+  },
+  {
+   "tipe": "sk_file",
+   "mulai": "langsung",
+   "gambar": "t0706_rpk",
+   "judul": "LANGSUNG JADI|*RUK & RPK BULANAN*",
+   "teks": "langsung jadi RUK dan RPK bulanan."
+  },
+  {
+   "tipe": "sk_footage",
+   "mulai": "99",
+   "footage": "sk_ketik",
+   "judul": "*99 FILE*",
+   "judul2": "SEKALI BAYAR|*DIPAKAI LAGI*",
+   "kunci2": "sekali",
+   "zoomDari": 1.7,
+   "zoomKe": 1.8,
+   "teks": [
+    "99 file.",
+    "Sekali bayar,",
+    "bisa dipakai lagi tahun depan."
+   ]
+  },
+  {
+   "tipe": "sk_end",
+   "mulai": "87",
+   "teks": "87 ribu."
+  }
+ ]
+}

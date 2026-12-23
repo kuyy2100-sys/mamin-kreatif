@@ -65,4 +65,11 @@ Angka dihitung dari `racik` [[bahan, takaran, susut, subtotal]], `margin` (38), 
 Judul: `*kata*` = ungu terang, `|` = baris baru. Contoh lengkap (replika V3): `video/2026-12-23_SB_TemplateUji/config.json`. Penutup VO gaya sumber: "Cek link di bawah ya."
 Footage V3 (sb_hp, sb_bola, sb_udara, sb_kaki, sb_tangan) BELUM ada versi bersih — tunggu file asli dari Mamin; jangan pakai potongan video iklan yang masih ada teksnya.
 
+### SIKLUSKES — `"produk":"sk"` (gaya video V2 "34 tabel, diketik ulang lagi": latar biru gradasi, judul Lexend putih + kuning outline hitam, footage duotone biru)
+`sk_judul` (judul tengah di latar biru) → `sk_footage` (footage `footage` + judul tengah; opsi `judul2`/`kunci2` ganti judul di tengah adegan, `zoomDari`/`zoomKe`, `fokus`) →
+`sk_file` (judul atas + jendela Excel asli dari video sumber: `gambar` = t0203_input, t0203_daftar, t0204_grafik, t0206_kalimat, t0603_matriks, t0706_rpk; `winTop` untuk jendela pendek: t0203_input 650, t0603_matriks 556) →
+`sk_end` (kartu harga asli: Rp287rb coret → Rp87rb, kupon SIKLUS Rp84rb, KLIK BELI SEKARANG; takarir disembunyikan).
+Footage (template/aset): sk_kerja (pria di komputer), sk_pusing (wanita pusing), sk_ketik (tangan ngetik), sk_frustrasi, sk_laptop, sk_kertas, sk_rapat.
+Judul: baris dipisah `|`, `*kata*` = kuning. Contoh lengkap (replika V2): `video/2026-12-23_SK_TemplateUji/config.json`. Penutup VO gaya sumber: "...87 ribu, pakai kupon SIKLUS jadi 84 ribu. Klik beli sekarang."
+
 `teks` = takarir (string atau daftar potongan), `*kata*` = sorot warna.
