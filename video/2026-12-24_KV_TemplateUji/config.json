@@ -1,0 +1,225 @@
+{
+ "produk": "kv",
+ "vo": "vo.mp3",
+ "words": "vo_words.json",
+ "sumber": "V6 | Kalau Kamu Sakit Seminggu (replika uji template)",
+ "adegan": [
+  {
+   "tipe": "kv_footage",
+   "footage": "kv_sepatu",
+   "grade": false,
+   "baris": [
+    {
+     "t": "KAMU SAKIT"
+    },
+    {
+     "t": "SEMINGGU.",
+     "kunci": "kalau"
+    },
+    {
+     "t": "KONVEKSIMU?",
+     "g": "k",
+     "s": 100,
+     "kunci": "besok",
+     "gap": 14
+    }
+   ],
+   "teks": [
+    "Coba jawab *jujur*.",
+    "Kalau besok kamu *sakit seminggu*, konveksimu masih *jalan?*"
+   ]
+  },
+  {
+   "tipe": "kv_footage",
+   "mulai": "atau",
+   "footage": "kv_benang",
+   "grade": false,
+   "top": 360,
+   "baris": [
+    {
+     "t": "SEMUA NUNGGU KAMU",
+     "g": "m",
+     "s": 74,
+     "kunci": "nunggu"
+    }
+   ],
+   "teks": "Atau semua *berhenti* nunggu kamu sembuh?"
+  },
+  {
+   "tipe": "kv_footage",
+   "mulai": "penjahit",
+   "footage": "kv_kotak",
+   "grade": false,
+   "top": 330,
+   "baris": [
+    {
+     "t": "PENJAHIT",
+     "s": 90,
+     "at": 0.4
+    },
+    {
+     "t": "NUNGGU",
+     "g": "m",
+     "s": 84,
+     "kunci": "dibagi"
+    }
+   ],
+   "teks": "Penjahit *nunggu* dibagi kerjaan."
+  },
+  {
+   "tipe": "kv_footage",
+   "mulai": "admin",
+   "footage": "kv_tangan",
+   "grade": false,
+   "top": 330,
+   "baris": [
+    {
+     "t": "ADMIN",
+     "s": 90
+    },
+    {
+     "t": "NGGAK BERANI",
+     "g": "m",
+     "s": 84,
+     "kunci": "berani"
+    }
+   ],
+   "teks": "Admin *nggak berani* kasih harga."
+  },
+  {
+   "tipe": "kv_footage",
+   "mulai": "bagian",
+   "footage": "kv_potong",
+   "grade": false,
+   "top": 330,
+   "baris": [
+    {
+     "t": "POTONG",
+     "s": 90
+    },
+    {
+     "t": "NGGAK TAHU",
+     "g": "m",
+     "s": 84,
+     "kunci": "tahu"
+    }
+   ],
+   "teks": "Bagian potong *nggak tahu* ukurannya."
+  },
+  {
+   "tipe": "kv_footage",
+   "mulai": "pembeli",
+   "footage": "kv_gulungan",
+   "grade": false,
+   "top": 330,
+   "baris": [
+    {
+     "t": "PEMBELI",
+     "s": 90
+    },
+    {
+     "t": "NGGAK DIJAWAB",
+     "g": "m",
+     "s": 84,
+     "kunci": "ada"
+    }
+   ],
+   "teks": "Pembeli nanya, *nggak ada yang bisa jawab*."
+  },
+  {
+   "tipe": "kv_footage",
+   "mulai": "itu",
+   "footage": "kv_kainabu",
+   "grade": false,
+   "baris": [
+    {
+     "t": "KAMU BELUM",
+     "s": 106,
+     "at": 0.15
+    },
+    {
+     "t": "PUNYA USAHA.",
+     "g": "m",
+     "s": 100,
+     "kunci": "belum"
+    },
+    {
+     "t": "KAMU PUNYA",
+     "s": 80,
+     "kunci": "kamu punya",
+     "gap": 30
+    },
+    {
+     "t": "PEKERJAAN.",
+     "g": "k",
+     "s": 84,
+     "kunci": "pekerjaan"
+    }
+   ],
+   "teks": [
+    "Itu tandanya kamu *belum punya usaha*.",
+    "Kamu punya *pekerjaan* yang *paling capek* di tempatmu sendiri."
+   ]
+  },
+  {
+   "tipe": "kv_footage",
+   "mulai": "usaha yang",
+   "footage": "kv_jarum",
+   "grade": false,
+   "top": 330,
+   "baris": [
+    {
+     "t": "ATURAN DITULIS,",
+     "s": 92
+    },
+    {
+     "t": "BUKAN DIINGAT.",
+     "g": "k",
+     "s": 88,
+     "kunci": "bukan"
+    }
+   ],
+   "teks": "Usaha yang bisa tumbuh itu usaha yang aturannya *ditulis*, bukan disimpan di *kepala* owner."
+  },
+  {
+   "tipe": "kv_mockup",
+   "mulai": "si",
+   "kunci": [
+    "sop",
+    "form",
+    "menghitung"
+   ],
+   "teks": [
+    "SIKONVEK memberi *aturan* itu:",
+    "*SOP* untuk *10 tahap* kerja,",
+    "*form* yang tinggal diisi, dan *Excel* yang menghitung sendiri."
+   ]
+  },
+  {
+   "tipe": "kv_mockup",
+   "mulai": "tim",
+   "semua": true,
+   "judul2": "TIM JALAN · KAMU PANTAU",
+   "kunci2": "tim",
+   "teks": [
+    "Tim *tahu* harus ngapain,",
+    "kamu tinggal lihat *dasbor*."
+   ]
+  },
+  {
+   "tipe": "kv_end",
+   "mulai": "99",
+   "kunci": {
+    "sub": "99",
+    "harga": "87",
+    "bayar": "sekali",
+    "tombol": "mulai"
+   },
+   "teks": [
+    "*99* file, *87 ribu*,",
+    "sekali bayar.",
+    "Mulai pindahkan konveksimu dari kepalamu ke *sistem*."
+   ]
+  }
+ ]
+}

@@ -78,4 +78,10 @@ Judul: baris dipisah `|`, `*kata*` = kuning. Contoh lengkap (replika V2): `video
 `ks_cek` (judul "Dijawab|*SiKosKosan*" + 3 kartu hitam bernomor centang hijau, `item`) → `ks_end` (kartu harga asli Rp87rb, kupon KOSRAPI, BELI SEKARANG).
 Footage V7 (ks_perancah, ks_bata, ks_denah, ks_pekerja, ks_meja, ks_siluet) BELUM ada versi bersih — tunggu file mentah dari Mamin; pria di komputer pakai sk_kerja. Contoh lengkap: `video/2026-12-23_KS_TemplateUji/config.json`.
 
+### SIKONVEK — `"produk":"kv"` (gaya video V6 "Kalau Kamu Sakit Seminggu": footage jahit gelap, Poppins putih kapital, kotak kuning `k` / merah `m`, latar navy)
+`kv_footage` (footage + logo kecil + `baris` judul bertahap: `[{"t":"KAMU SAKIT"},{"t":"KONVEKSIMU?","g":"k","s":100,"kunci":"besok","gap":14}]`, `top`; `grade:false` hanya untuk footage yang sudah di-grade) →
+`kv_mockup` (navy: logo, "ATURANNYA SUDAH JADI", lapisan peta → form → dasbor muncul di `kunci`; `semua:true` + `judul2`/`kunci2` untuk "TIM JALAN · KAMU PANTAU") →
+`kv_end` (navy: 99 FILE · 10 TAHAP, Rp87.000, sekali bayar, KLIK BELI SEKARANG, Excel · Word · PDF; muncul di `kunci` {sub,harga,bayar,tombol}; takarir tetap tampil).
+Footage V6 (kv_sepatu, kv_benang, kv_kotak, kv_tangan, kv_potong, kv_gulungan, kv_kainabu, kv_jarum) BELUM ada versi bersih — tunggu file mentah dari Mamin. Contoh lengkap: `video/2026-12-24_KV_TemplateUji/config.json`.
+
 `teks` = takarir (string atau daftar potongan), `*kata*` = sorot warna.

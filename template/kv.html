@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* ===== SIKONVEK — gaya video V6 "Kalau Kamu Sakit Seminggu" (footage jahit gelap, Poppins putih kapital, kotak kuning/merah, latar navy) ===== */
+@font-face{font-family:PP;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:PP;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:PP;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:PP;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+body{font-family:PP,sans-serif}
+.bg{position:absolute;inset:0;background:url(aset/kv/bg.png)}
+.ft{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+.ft.grade{filter:saturate(.55) contrast(1.12) brightness(.78) sepia(.12)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 30%,transparent 62%,rgba(0,0,0,.35))}
+.lg{position:absolute;left:60px;top:118px;height:36px}
+#cap{left:60px;right:60px;top:1450px;text-align:center;font-family:PP;font-weight:600;font-size:57px;line-height:1.33;color:#fff;letter-spacing:-1.2px;text-shadow:0 3px 8px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.9)}
+#cap .hl{color:#F2B90F}
+.navy #cap{top:1650px;font-size:60px}
+.bar{position:absolute;left:0;right:0;text-align:center}
+.bl{display:inline-block;font-family:PP;font-weight:700;color:#fff;letter-spacing:-2px;line-height:1.12;text-shadow:0 4px 14px rgba(0,0,0,.55)}
+.bl.k,.bl.m{padding:2px 26px 6px;border-radius:12px;text-shadow:none}
+.bl.k{background:#F2B90F;color:#1C2744}
+.bl.m{background:#C8322C;color:#fff}
+.bl.y{color:#F2B90F;text-shadow:none}
+.mock{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.lgc{position:absolute;left:50%;transform:translateX(-50%)}
+.e{position:absolute;left:0;right:0;text-align:center;font-family:PP;color:#fff}
+.btn{position:absolute;left:50%;transform:translateX(-50%);background:#F2B90F;color:#1C2744;font-family:PP;font-weight:800;font-size:58px;letter-spacing:-1px;padding:14px 46px 16px;border-radius:22px;white-space:nowrap}
+</style></head><body><div id="stage"></div><div id="cap"></div>
+<script src="common.js"></script>
+<script>
+function bg(r) { add(r, 'div', 'bg'); }
+function mode(m) { document.body.classList.toggle('navy', m === 'navy'); }
+// baris judul: [{t:"KAMU SAKIT", g:"p"|"k"|"m"|"y", s:110, kunci:"kata", gap:20}], ditumpuk dari atas (sc.top)
+function lines(r, sc, top0, size0) {
+  let y = sc.top || top0;
+  return (sc.baris || []).map((b, i) => {
+    const s = b.s || size0;
+    if (b.gap) y += b.gap;
+    const wrap = add(r, 'div', 'bar', `<span class="bl ${b.g || 'p'}" style="font-size:${s}px">${String(b.t).replace(/\|/g, '<br>')}</span>`, `top:${y}px;opacity:0`);
+    const n = String(b.t).split('|').length;
+    y += Math.round(s * 1.12 * n) + ((b.g === 'k' || b.g === 'm') ? 30 : 4);
+    const at = b.kunci ? wt(sc, b.kunci, i * .3) : (b.at || 0);
+    return { el: wrap, at };
+  });
+}
+function showLines(L, lt) { L.forEach(l => pop(l.el, lt, l.at, .3)); }
+
+// 1. FOOTAGE jahit + baris judul bertahap + logo kecil kiri atas
+SCENES.kv_footage = (sc, r) => {
+  const img = seqImg(r, sc.footage || 'kv_sepatu', 'ft' + (sc.grade === false ? '' : ' grade'));
+  add(r, 'div', 'vig');
+  const lg = add(r, 'img', 'lg'); lg.src = 'aset/kv/logo.png';
+  const L = lines(r, sc, 300, 112);
+  const z0 = sc.zoomDari || 1.0, z1 = sc.zoomKe || 1.06;
+  return {
+    update(lt) { mode('ft'); seqSet(img, lt + (sc.mulaiFootage || 0), true); img.style.transform = `scale(${z0 + (z1 - z0) * cl(lt / sc.dur)})`; showLines(L, lt); },
+    events: L.map(l => [l.at, 'pop'])
+  };
+};
+// 2. NAVY: logo + judul kuning + mockup bertumpuk (peta → form → dasbor), judul2 kotak kuning saat kunci2
+SCENES.kv_mockup = (sc, r) => {
+  bg(r);
+  const lg = add(r, 'img', 'lgc', null, 'top:162px;height:50px'); lg.src = 'aset/kv/logo.png';
+  const t = add(r, 'div', 'bar', `<span class="bl y" style="font-size:66px;letter-spacing:-1.5px">${sc.judul || 'ATURANNYA SUDAH JADI'}</span>`, 'top:240px');
+  const t2 = sc.judul2 ? add(r, 'div', 'bar', `<span class="bl k" style="font-size:58px;letter-spacing:-1.5px;padding:2px 30px 4px">${sc.judul2}</span>`, 'top:262px;opacity:0') : null;
+  const k2 = sc.judul2 ? wt(sc, sc.kunci2 || '', sc.dur * .5) : 1e9;
+  const lap = (sc.lapis || ['peta', 'form', 'dasbor']).map((n, i) => { const im = add(r, 'img', 'mock', null, 'opacity:0'); im.src = 'aset/kv/' + n + '.png'; return im; });
+  const kunci = sc.kunci || [];
+  const at = lap.map((_, i) => sc.semua ? 0 : (kunci[i] ? wt(sc, kunci[i], i * .8) : i * .8));
+  const dari = [[0, 80], [-500, 160], [600, 160]];
+  return {
+    update(lt) {
+      mode('navy');
+      if (lt < k2) { t.style.opacity = 1; fade(t, lt, 0, .25); if (t2) t2.style.opacity = 0; } else { t.style.opacity = 0; pop(t2, lt, k2, .3); }
+      lap.forEach((im, i) => {
+        const p = ease.out(cl((lt - at[i]) / .45));
+        im.style.opacity = sc.semua ? 1 : cl(p * 1.8);
+        const d = dari[i] || [0, 80];
+        im.style.transform = sc.semua ? 'none' : `translate(${(1 - p) * d[0]}px,${(1 - p) * d[1]}px)`;
+      });
+    },
+    events: (sc.semua ? [] : at.map(a => [a, 'pop'])).concat(sc.judul2 ? [[k2, 'pop']] : [])
+  };
+};
+// 3. PENUTUP navy: logo, 99 FILE · 10 TAHAP, Rp87.000, sekali bayar, tombol, Excel·Word·PDF (muncul mengikuti VO)
+SCENES.kv_end = (sc, r) => {
+  bg(r);
+  const lg = add(r, 'img', 'lgc', null, 'top:362px;height:76px;opacity:0'); lg.src = 'aset/kv/logo.png';
+  const e1 = add(r, 'div', 'e', sc.sub || '99 FILE · 10 TAHAP', 'top:495px;font-weight:600;font-size:54px;letter-spacing:-1px;opacity:0');
+  const e2 = add(r, 'div', 'e', sc.harga || 'Rp87.000', 'top:625px;font-weight:700;font-size:218px;line-height:1;color:#F2B90F;letter-spacing:-4px;opacity:0');
+  const e3 = add(r, 'div', 'e', sc.bayar || 'sekali bayar', 'top:895px;font-weight:500;font-size:56px;letter-spacing:-1px;opacity:0');
+  const bt = add(r, 'div', 'btn', sc.tombol || 'KLIK BELI SEKARANG', 'top:1095px;opacity:0');
+  const e4 = add(r, 'div', 'e', sc.format || 'Excel · Word · PDF', 'top:1290px;font-weight:500;font-size:42px;color:#BFC6DA;opacity:0');
+  const k = sc.kunci || {};
+  const T = { sub: k.sub ? wt(sc, k.sub, .1) : .1, harga: k.harga ? wt(sc, k.harga, 1.2) : 1.2, bayar: k.bayar ? wt(sc, k.bayar, 2.6) : 2.6, tombol: k.tombol ? wt(sc, k.tombol, 3.6) : 3.6 };
+  return {
+    update(lt) {
+      mode('navy');
+      fade(lg, lt, 0, .3); fade(e1, lt, T.sub, .3); pop(e2, lt, T.harga, .4); fade(e3, lt, T.bayar, .3);
+      pop(bt, lt, T.tombol, .35, 'translateX(-50%)'); fade(e4, lt, T.tombol + .1, .3);
+    },
+    events: [[T.harga, 'pop'], [T.tombol, 'pop']]
+  };
+};
+</script></body></html>
