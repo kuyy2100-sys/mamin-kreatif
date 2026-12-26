@@ -1,0 +1,32 @@
+{
+ "produk": "ak_tutorial",
+ "sumber": "E (copy dari ABSENKLIK 23 OKTO)",
+ "hook": "hook.mp3",
+ "judul": [
+  "Capek Rekap",
+  "Manual?"
+ ],
+ "kartu": {
+  "emoji": "📋",
+  "label": "rekap *manual*"
+ },
+ "logo": 5.28,
+ "teks": [
+  [
+   "Capek rekap absen manual",
+   0
+  ],
+  [
+   "tiap akhir bulan?",
+   2.6
+  ],
+  [
+   "Coba cara ini,",
+   4.0
+  ],
+  [
+   "cuma butuh beberapa klik.",
+   5.28
+  ]
+ ]
+}

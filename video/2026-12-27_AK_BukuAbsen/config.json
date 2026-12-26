@@ -1,0 +1,28 @@
+{
+ "produk": "ak_tutorial",
+ "sumber": "E (copy dari ABSENKLIK 23 OKTO)",
+ "hook": "hook.mp3",
+ "judul": [
+  "Masih Pakai",
+  "Buku Absen?"
+ ],
+ "kartu": {
+  "emoji": "📒",
+  "label": "buku *absen*"
+ },
+ "logo": 3.44,
+ "teks": [
+  [
+   "Masih pakai buku absen?",
+   0
+  ],
+  [
+   "Pindah ke HP aja...",
+   1.84
+  ],
+  [
+   "cuma butuh beberapa klik.",
+   3.44
+  ]
+ ]
+}

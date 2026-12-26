@@ -46,6 +46,9 @@ Panjang VO ideal 22–35 detik. Kalimat terakhir selalu "Klik Lihat Detail sekar
 `ak_mesin` (NGGAK PERLU MESIN ABSEN) → `ak_harga` (Rp95rb coret → Rp85rb sekali bayar) → `ak_end` (KLIK LIHAT DETAIL).
 Semua adegan opsional / bisa diulang; `pill` bisa diganti. Contoh: `video/2026-12-13_AK_CekTelat_v2/config.json`.
 Tambahan (tiru video K persis, 14 Des): `ak_jam` + `badge`/`kunciBadge` (badge hijau "KARYAWAN UDAH DATENG?"), `ak_cetak` (layar Rekap Absen, tap Cetak PDF Rekap), `ak_selfie` + `stempel`/`kunciStempel` (cap NGGAK BISA TITIP ABSEN). Contoh urutan K lengkap: `video/2026-12-14_AK_JamBuka/config.json`.
+Tambahan (tiru video E "Cara Pakai AbsenKlik" 4:5, 27 Des): `python3 template/ak_tutorial.py video/<folder> <File.mp4>` (bukan buat.sh).
+Badan = rekaman tutorial asli iklan E (`template/aset/ak_tutorial_e.mp4`, audio sumber ada musik jadi dibuang) diselaraskan per frasa ke VO Bagas `template/aset/ak_tutorial_vo.mp3` (jangkar di `ak_tutorial_e.json`).
+Hanya hook yang diganti: `hook.mp3` (Bagas, akhiri "cuma butuh beberapa klik"), `judul` 2 baris, `kartu` {emoji,label}, `logo` (detik kartu ganti ke logo), `teks` [[takarir, detik]]. Penutup ikut sumber ("Klik tombol di bawah dan coba AbsenKlik sekarang"). Contoh: `video/2026-12-27_AK_BukuAbsen/config.json`.
 ### BERES STOCK — `"produk":"bs"` (gaya video E1/E2: abu terang, Laporan_Stok_Barang.xlsx, judul kuning-putih outline; lalu footage gudang blur + tangan HP)
 `bs_hook` (judul1→judul2 saat `kunci2`, tag DI RAK) → `bs_ketimpa` (formula bar ketimpa) → `bs_rumus` (STOK AKHIR = AWAL + MASUK − KELUAR, kolom terisi) →
 `bs_ratusan` (daftar ratusan barang bergulir) → `bs_selisih` (40 / -20 merah + ✕) → `bs_hp` (rekaman form asli di HP, "LANGSUNG UPDATE" saat kata "akhirnya") →

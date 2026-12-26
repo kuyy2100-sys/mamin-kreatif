@@ -1,0 +1,32 @@
+{
+ "produk": "ak_tutorial",
+ "sumber": "E (copy dari ABSENKLIK 23 OKTO)",
+ "hook": "hook.mp3",
+ "judul": [
+  "Karyawan Baru",
+  "Nanya?"
+ ],
+ "kartu": {
+  "emoji": "🙋",
+  "label": "absen *gimana?*"
+ },
+ "logo": 4.72,
+ "teks": [
+  [
+   "Karyawan baru nanya,",
+   0
+  ],
+  [
+   "\"Pak, absennya gimana?\"",
+   1.52
+  ],
+  [
+   "Gampang...",
+   3.36
+  ],
+  [
+   "cuma butuh beberapa klik.",
+   4.72
+  ]
+ ]
+}
